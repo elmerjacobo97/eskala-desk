@@ -16,8 +16,16 @@ vi.mock("../actions", () => ({
 }));
 vi.mock("../hooks/use-board-realtime", () => ({ useBoardRealtime: vi.fn() }));
 vi.mock("./column-view", () => ({
-  ColumnView: ({ columnId, tickets }: { columnId: string; tickets: Ticket[] }) => (
-    <ul>
+  ColumnView: ({
+    columnId,
+    tickets,
+    dragDisabled,
+  }: {
+    columnId: string;
+    tickets: Ticket[];
+    dragDisabled?: boolean;
+  }) => (
+    <ul data-drag-disabled={String(Boolean(dragDisabled))}>
       {tickets
         .filter((ticket) => ticket.column === columnId)
         .map((ticket) => (
@@ -261,5 +269,61 @@ describe("ProjectBoard stale-ticket interval", () => {
     );
 
     expect(setIntervalSpy).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ProjectBoard mobile drag-and-drop", () => {
+  const originalMatchMedia = window.matchMedia;
+
+  afterEach(() => {
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: originalMatchMedia,
+    });
+  });
+
+  it("passes dragDisabled to columns on mobile viewports and enables drag on desktop", () => {
+    let matches = true;
+    const listeners = new Set<() => void>();
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        get matches() {
+          return matches;
+        },
+        addEventListener: (_event: string, cb: () => void) => listeners.add(cb),
+        removeEventListener: (_event: string, cb: () => void) => listeners.delete(cb),
+      }),
+    });
+
+    const project: Project = {
+      id: "project-1",
+      name: "Forge",
+      description: "Dev tools",
+      status: "in_progress",
+      createdAt: "2026-09-23T00:00:00.000Z",
+    };
+
+    const { container } = render(
+      <ProjectBoard
+        project={project}
+        userId="user-1"
+        initialColumns={initialColumns}
+        initialTicket={null}
+      />,
+    );
+
+    const lists = [...container.querySelectorAll("ul")];
+    expect(lists).toHaveLength(COLUMNS.length);
+    expect(lists.every((list) => list.getAttribute("data-drag-disabled") === "true")).toBe(true);
+
+    act(() => {
+      matches = false;
+      for (const listener of listeners) listener();
+    });
+
+    expect(lists.every((list) => list.getAttribute("data-drag-disabled") === "false")).toBe(true);
   });
 });

@@ -29,9 +29,10 @@ function isBelowOverItem(event: DragOverEvent | DragEndEvent): boolean {
 interface UseBoardDragOptions {
   tickets: Ticket[];
   commitMove: (plan: TicketMovePlan, staleSessionMs: number | null) => void;
+  disabled?: boolean;
 }
 
-export function useBoardDrag({ tickets, commitMove }: UseBoardDragOptions) {
+export function useBoardDrag({ tickets, commitMove, disabled = false }: UseBoardDragOptions) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
   const [dragTickets, setDragTickets] = useState<Ticket[] | null>(null);
@@ -49,6 +50,7 @@ export function useBoardDrag({ tickets, commitMove }: UseBoardDragOptions) {
   }
 
   function handleDragStart(event: DragStartEvent) {
+    if (disabled) return;
     const id = String(event.active.id);
     setActiveId(id);
     originTicketsRef.current = tickets;
@@ -58,6 +60,7 @@ export function useBoardDrag({ tickets, commitMove }: UseBoardDragOptions) {
   }
 
   function handleDragOver(event: DragOverEvent) {
+    if (disabled) return;
     const overIdStr = event.over ? String(event.over.id) : null;
     setOverId(overIdStr);
     if (!overIdStr) return;
@@ -96,6 +99,10 @@ export function useBoardDrag({ tickets, commitMove }: UseBoardDragOptions) {
   }
 
   function handleDragEnd(event: DragEndEvent) {
+    if (disabled) {
+      resetDrag();
+      return;
+    }
     const { active, over } = event;
     const currentTickets = dragTicketsRef.current ?? tickets;
     const originTickets = originTicketsRef.current ?? tickets;
@@ -168,10 +175,10 @@ export function useBoardDrag({ tickets, commitMove }: UseBoardDragOptions) {
     commitMove(plan, staleSessionMsForMove(originTicket, targetColumn));
   }
 
-  const visibleTickets = dragTickets ?? tickets;
-  const activeTicket = activeId ? findTicket(visibleTickets, activeId) : undefined;
+  const visibleTickets = disabled ? tickets : (dragTickets ?? tickets);
+  const activeTicket = !disabled && activeId ? findTicket(visibleTickets, activeId) : undefined;
   const overColumn: ColumnId | null = (() => {
-    if (!overId) return null;
+    if (disabled || !overId) return null;
     if (isColumnId(overId)) return overId;
     return findTicket(visibleTickets, overId)?.column ?? null;
   })();

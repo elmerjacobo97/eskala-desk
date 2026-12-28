@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToString } from "react-dom/server";
 import { fireEvent, render, waitFor } from "@testing-library/react";
-import { DndContext } from "@dnd-kit/core";
+import { DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 
 import { noopTicketActions } from "@/test/ticket-actions";
 import type { Ticket } from "../types/board";
@@ -164,5 +164,104 @@ describe("TicketCard", () => {
 
     fireEvent.pointerDown(getByRole("button", { name: "Draggable card" }));
     expect(parentPointerDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("disables drag styles and allows normal click and scroll when dragDisabled is true", () => {
+    const onOpen = vi.fn();
+    const ticket = makeTicket({ title: "Mobile card" });
+    const { container, getByRole } = render(
+      <DndContext>
+        <TicketActionsProvider actions={{ ...noopTicketActions, onOpen }}>
+          <TicketCard
+            ticket={ticket}
+            dragDisabled
+          />
+        </TicketActionsProvider>
+      </DndContext>,
+    );
+
+    const card = container.firstElementChild as HTMLElement;
+    const titleButton = getByRole("button", { name: "Mobile card" });
+
+    expect(card.className).toContain("cursor-pointer");
+    expect(card.className).not.toContain("touch-none");
+    expect(card.className).not.toContain("cursor-grab");
+    expect(titleButton.className).toContain("cursor-pointer");
+    expect(titleButton.className).not.toContain("cursor-grab");
+
+    fireEvent.click(titleButton);
+    expect(onOpen).toHaveBeenCalledWith(ticket);
+  });
+
+  it("keeps md:touch-none scoped to desktop when drag is enabled", () => {
+    const ticket = makeTicket({ title: "Desktop card" });
+    const { container } = render(
+      <DndContext>
+        <TicketActionsProvider actions={noopTicketActions}>
+          <TicketCard ticket={ticket} />
+        </TicketActionsProvider>
+      </DndContext>,
+    );
+
+    const card = container.firstElementChild as HTMLElement;
+    expect(card.className).toContain("md:touch-none");
+    expect(card.className).not.toMatch(/(?:^|\s)touch-none(?:\s|$)/);
+  });
+
+  it("does not start a drag when dragDisabled is true or on touch pointerdown", () => {
+    const onDragStart = vi.fn();
+    const ticket = makeTicket({ title: "Drag guard" });
+
+    function Harness({ dragDisabled }: { dragDisabled: boolean }) {
+      const sensors = useSensors(useSensor(PointerSensor));
+      return (
+        <DndContext
+          sensors={sensors}
+          onDragStart={onDragStart}
+        >
+          <TicketActionsProvider actions={noopTicketActions}>
+            <TicketCard
+              ticket={ticket}
+              dragDisabled={dragDisabled}
+            />
+          </TicketActionsProvider>
+        </DndContext>
+      );
+    }
+
+    const mobileView = render(<Harness dragDisabled />);
+    fireEvent.pointerDown(mobileView.getByRole("button", { name: "Drag guard" }), {
+      isPrimary: true,
+      button: 0,
+      pointerType: "mouse",
+      clientX: 10,
+      clientY: 10,
+    });
+    expect(onDragStart).not.toHaveBeenCalled();
+    mobileView.unmount();
+
+    const desktopView = render(<Harness dragDisabled={false} />);
+    const button = desktopView.getByRole("button", { name: "Drag guard" });
+    const touchDown = new Event("pointerdown", { bubbles: true, cancelable: true });
+    Object.defineProperties(touchDown, {
+      isPrimary: { value: true },
+      button: { value: 0 },
+      pointerType: { value: "touch" },
+      clientX: { value: 10 },
+      clientY: { value: 10 },
+    });
+    fireEvent(button, touchDown);
+    expect(onDragStart).not.toHaveBeenCalled();
+
+    const mouseDown = new Event("pointerdown", { bubbles: true, cancelable: true });
+    Object.defineProperties(mouseDown, {
+      isPrimary: { value: true },
+      button: { value: 0 },
+      pointerType: { value: "mouse" },
+      clientX: { value: 10 },
+      clientY: { value: 10 },
+    });
+    fireEvent(button, mouseDown);
+    expect(onDragStart).toHaveBeenCalledTimes(1);
   });
 });
