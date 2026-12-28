@@ -120,4 +120,20 @@ describe("CommandPalette", () => {
       screen.getByText("Docs, tickets, and posts could not be searched. Try again."),
     ).toBeTruthy();
   });
+
+  it("uses 16px mobile input text and inset dialog layout to prevent mobile zoom and overflow", () => {
+    renderPalette();
+
+    const input = screen.getByPlaceholderText("Search docs, tickets, posts, projects…");
+    expect(input.className).toContain("text-base");
+    expect(input.className).toContain("md:text-sm");
+    expect(input.className).toContain("min-w-0");
+
+    const dialog = document.querySelector("[data-slot='dialog-content']");
+    expect(dialog).toBeTruthy();
+    expect(dialog?.className).toContain("inset-x-4");
+    expect(dialog?.className).toContain("translate-x-0");
+    expect(dialog?.className).toContain("overflow-hidden");
+    expect(dialog?.querySelector("[data-slot='dialog-header']")).toBeTruthy();
+  });
 });
