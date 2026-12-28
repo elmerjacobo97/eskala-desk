@@ -19,6 +19,7 @@ interface ColumnViewProps {
   columnId: ColumnId;
   tickets: Ticket[];
   isHighlighted: boolean;
+  dragDisabled?: boolean;
   onAddTicket: () => void;
   totalTickets: number;
   hasNextPage: boolean;
@@ -30,13 +31,14 @@ export function ColumnView({
   columnId,
   tickets,
   isHighlighted,
+  dragDisabled = false,
   onAddTicket,
   totalTickets,
   hasNextPage,
   isFetchingNextPage,
   onLoadMore,
 }: ColumnViewProps) {
-  const { setNodeRef } = useDroppable({ id: columnId });
+  const { setNodeRef } = useDroppable({ id: columnId, disabled: dragDisabled });
 
   const colTickets = useMemo(
     () => tickets.filter((t) => t.column === columnId).sort(compareTickets),
@@ -83,11 +85,13 @@ export function ColumnView({
             id={columnId}
             items={colTickets.map((t) => t.id)}
             strategy={verticalListSortingStrategy}
+            disabled={dragDisabled}
           >
             {colTickets.map((ticket) => (
               <TicketCard
                 key={ticket.id}
                 ticket={ticket}
+                dragDisabled={dragDisabled}
               />
             ))}
           </SortableContext>

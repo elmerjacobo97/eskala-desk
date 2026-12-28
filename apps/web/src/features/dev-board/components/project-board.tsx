@@ -16,6 +16,7 @@ import { BOARD_VIEWPORT_CLASS } from "@/lib/board-layout";
 import { cn } from "@/lib/utils";
 import { useBoardRealtime } from "../hooks/use-board-realtime";
 import { useBoardDrag } from "../hooks/use-board-drag";
+import { useBoardDragDisabled } from "../hooks/use-board-drag-disabled";
 import { useBoardMutations, type MovePrompt } from "../hooks/use-board-mutations";
 import { useBoardRemote } from "../hooks/use-board-remote";
 import { useStaleTicketAlerts } from "../hooks/use-stale-ticket-alerts";
@@ -87,6 +88,7 @@ export function ProjectBoard({
       onStaleMove: setMovePrompt,
       refreshBoard,
     });
+  const isDragDisabled = useBoardDragDisabled();
   const {
     visibleTickets,
     activeTicket,
@@ -95,7 +97,7 @@ export function ProjectBoard({
     handleDragOver,
     handleDragEnd,
     handleDragCancel,
-  } = useBoardDrag({ tickets, commitMove });
+  } = useBoardDrag({ tickets, commitMove, disabled: isDragDisabled });
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -197,6 +199,7 @@ export function ProjectBoard({
                 columnId={columnId}
                 tickets={visibleTickets}
                 isHighlighted={overColumn === columnId}
+                dragDisabled={isDragDisabled}
                 onAddTicket={openNewTicket}
                 totalTickets={columns[columnId].total}
                 hasNextPage={columns[columnId].nextCursor !== null}

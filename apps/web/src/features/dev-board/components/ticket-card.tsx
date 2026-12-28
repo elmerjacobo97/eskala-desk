@@ -19,17 +19,19 @@ import {
 
 interface TicketCardProps {
   ticket: Ticket;
+  dragDisabled?: boolean;
 }
 
-export function TicketCard({ ticket }: TicketCardProps) {
+export function TicketCard({ ticket, dragDisabled = false }: TicketCardProps) {
   const { onOpen } = useTicketActions();
   const sortable = useSortable({
     id: ticket.id,
+    disabled: dragDisabled,
   });
   const wasDraggingRef = useRef(false);
 
   useEffect(() => {
-    if (sortable.isDragging) {
+    if (!dragDisabled && sortable.isDragging) {
       wasDraggingRef.current = true;
       return;
     }
@@ -39,12 +41,14 @@ export function TicketCard({ ticket }: TicketCardProps) {
       wasDraggingRef.current = false;
     });
     return () => cancelAnimationFrame(frame);
-  }, [sortable.isDragging]);
+  }, [dragDisabled, sortable.isDragging]);
 
-  const style = {
-    transform: CSS.Translate.toString(sortable.transform),
-    transition: sortable.transition,
-  };
+  const style = dragDisabled
+    ? undefined
+    : {
+        transform: CSS.Translate.toString(sortable.transform),
+        transition: sortable.transition,
+      };
 
   const {
     timerRunning,
@@ -61,12 +65,18 @@ export function TicketCard({ ticket }: TicketCardProps) {
     <div
       ref={sortable.setNodeRef}
       style={style}
-      onPointerDown={(event) => {
-        sortable.listeners?.onPointerDown?.(event);
-      }}
+      onPointerDown={
+        dragDisabled
+          ? undefined
+          : (event) => {
+              if (event.pointerType === "touch") return;
+              sortable.listeners?.onPointerDown?.(event);
+            }
+      }
       className={cn(
-        "group relative cursor-grab touch-none overflow-hidden rounded-lg border border-input/50 bg-card px-3 py-2.5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-foreground/15 hover:shadow-sm active:cursor-grabbing",
-        sortable.isDragging && "opacity-30",
+        "group relative overflow-hidden rounded-lg border border-input/50 bg-card px-3 py-2.5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-foreground/15 hover:shadow-sm",
+        dragDisabled ? "cursor-pointer" : "cursor-grab md:touch-none active:cursor-grabbing",
+        !dragDisabled && sortable.isDragging && "opacity-30",
         timerRunning && "border-primary/40 bg-primary/5",
       )}
     >
@@ -75,9 +85,12 @@ export function TicketCard({ ticket }: TicketCardProps) {
           {/* The ::after layer makes the whole card clickable without nesting buttons. */}
           <button
             type="button"
-            className="min-w-0 flex-1 cursor-grab text-left text-[13px] leading-snug font-medium wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset active:cursor-grabbing"
+            className={cn(
+              "min-w-0 flex-1 text-left text-[13px] leading-snug font-medium wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset",
+              dragDisabled ? "cursor-pointer" : "cursor-grab active:cursor-grabbing",
+            )}
             onClick={() => {
-              if (wasDraggingRef.current) return;
+              if (!dragDisabled && wasDraggingRef.current) return;
               onOpen(ticket);
             }}
           >

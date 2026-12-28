@@ -259,4 +259,47 @@ describe("useBoardDrag", () => {
       null,
     );
   });
+
+  it("ignores drag events and never commits when disabled", () => {
+    const ticket = makeTicket("ticket-1", "backlog", 0);
+    const commitMove = vi.fn();
+    const { result } = renderHook(() =>
+      useBoardDrag({ tickets: [ticket], commitMove, disabled: true }),
+    );
+
+    act(() => {
+      result.current.handleDragStart(dragStart(ticket.id));
+      result.current.handleDragOver(dragOver(ticket.id, "todo"));
+      result.current.handleDragEnd(dragEnd(ticket.id, "todo"));
+    });
+
+    expect(result.current.activeTicket).toBeUndefined();
+    expect(result.current.overColumn).toBeNull();
+    expect(result.current.visibleTickets).toEqual([ticket]);
+    expect(commitMove).not.toHaveBeenCalled();
+  });
+
+  it("clears active drag preview state when disabled mid-drag", () => {
+    const ticket = makeTicket("ticket-1", "backlog", 0);
+    const commitMove = vi.fn();
+    const { result, rerender } = renderHook(
+      ({ disabled }: { disabled: boolean }) =>
+        useBoardDrag({ tickets: [ticket], commitMove, disabled }),
+      { initialProps: { disabled: false } },
+    );
+
+    act(() => {
+      result.current.handleDragStart(dragStart(ticket.id));
+      result.current.handleDragOver(dragOver(ticket.id, "todo"));
+    });
+
+    expect(result.current.activeTicket?.id).toBe(ticket.id);
+    expect(result.current.overColumn).toBe("todo");
+
+    rerender({ disabled: true });
+
+    expect(result.current.activeTicket).toBeUndefined();
+    expect(result.current.overColumn).toBeNull();
+    expect(result.current.visibleTickets[0]?.column).toBe("backlog");
+  });
 });
