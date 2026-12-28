@@ -56,7 +56,9 @@ function PaletteItem({ value, icon, label, hint, onSelect }: PaletteItemProps) {
       />
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {hint ? (
-        <CommandShortcut className="max-w-2/5 truncate tracking-normal">{hint}</CommandShortcut>
+        <CommandShortcut className="max-w-2/5 min-w-0 truncate tracking-normal">
+          {hint}
+        </CommandShortcut>
       ) : null}
     </CommandItem>
   );
@@ -82,7 +84,7 @@ export function CommandPalette({
       onOpenChange={onOpenChange}
       title="Search"
       description="Search docs, tickets, posts, projects, and actions"
-      className="top-4 max-w-[calc(100%-2rem)] sm:top-1/4 sm:max-w-xl"
+      className="top-4 sm:top-1/4 sm:max-w-xl"
     >
       <PaletteContent
         projects={projects}
@@ -133,7 +135,7 @@ function PaletteContent({ projects, onClose, onOpenQuickLog }: PaletteContentPro
         value={query}
         onValueChange={setQuery}
       />
-      <CommandList className="max-h-[60dvh]">
+      <CommandList className="max-h-[min(60dvh,calc(100dvh-6rem))]">
         {results.tickets.length > 0 ? (
           <CommandGroup heading="Tickets">
             {results.tickets.map((ticket) => (
