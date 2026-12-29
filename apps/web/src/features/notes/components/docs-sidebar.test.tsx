@@ -105,6 +105,18 @@ describe("DocsSidebar", () => {
     expect(await screen.findByRole("dialog", { name: "Delete note?" })).toBeTruthy();
   });
 
+  it("copies the doc id from the row menu", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    renderSidebar();
+
+    fireEvent.click(screen.getByRole("button", { name: "Actions for Spec 34 Docs" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Copy ID" }));
+
+    expect(writeText).toHaveBeenCalledWith(projectSpec.id);
+    vi.unstubAllGlobals();
+  });
+
   it("offers the same actions on right click", async () => {
     renderSidebar();
 

@@ -190,6 +190,7 @@ export function DocWorkspace({ doc, comments, onBackToList, onEditStart }: DocWo
               <ActionsMenuTrigger label={`Actions for ${doc.title}`} />
               <DropdownMenuContent align="end">
                 <DocActionItems
+                  docId={doc.id}
                   Item={DropdownMenuItem}
                   Separator={DropdownMenuSeparator}
                   onAction={setAction}

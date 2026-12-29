@@ -92,6 +92,7 @@ function DocRow({ doc, isSelected, onSelect }: DocRowProps) {
           />
           <DropdownMenuContent align="end">
             <DocActionItems
+              docId={doc.id}
               Item={DropdownMenuItem}
               Separator={DropdownMenuSeparator}
               onAction={setAction}
@@ -101,6 +102,7 @@ function DocRow({ doc, isSelected, onSelect }: DocRowProps) {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <DocActionItems
+          docId={doc.id}
           Item={ContextMenuItem}
           Separator={ContextMenuSeparator}
           onAction={setAction}
