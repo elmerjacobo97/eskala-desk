@@ -1,4 +1,13 @@
-import type { Note, Post, Project, Resource, Ticket, WorkLog } from "./types.js";
+import type {
+  Note,
+  Post,
+  Project,
+  PrototypeDevice,
+  PrototypeSummary,
+  Resource,
+  Ticket,
+  WorkLog,
+} from "./types.js";
 
 export const FORGE_WEB_URL = "https://forge.elmerjacobo.dev";
 
@@ -48,4 +57,35 @@ export function postPath({ id, scheduledOn }: Pick<Post, "id" | "scheduledOn">):
 
 export function postForgeUrl(post: Pick<Post, "id" | "scheduledOn">): string {
   return `${FORGE_WEB_URL}${postPath(post)}`;
+}
+
+export function prototypePath(
+  prototype: Pick<PrototypeSummary, "id" | "projectId">,
+  view?: { screen?: string; state?: string; device?: PrototypeDevice },
+): string {
+  const base = `/dev-board/${encodeURIComponent(prototype.projectId)}/prototypes/${encodeURIComponent(prototype.id)}`;
+  const params = new URLSearchParams();
+  if (view?.screen) params.set("screen", view.screen);
+  if (view?.state) params.set("state", view.state);
+  if (view?.device) params.set("device", view.device);
+  const query = params.toString();
+  return query ? `${base}?${query}` : base;
+}
+
+export function prototypeForgeUrl(
+  prototype: Pick<PrototypeSummary, "id" | "projectId">,
+  view?: { screen?: string; state?: string; device?: PrototypeDevice },
+): string {
+  return `${FORGE_WEB_URL}${prototypePath(prototype, view)}`;
+}
+
+export function sharedPrototypePath(token: string): string {
+  return `/s/proto/${encodeURIComponent(token)}`;
+}
+
+export function prototypeShareUrl(
+  prototype: Pick<PrototypeSummary, "shareToken" | "sharedAt">,
+): string | null {
+  if (!prototype.sharedAt || !prototype.shareToken) return null;
+  return `${FORGE_WEB_URL}${sharedPrototypePath(prototype.shareToken)}`;
 }

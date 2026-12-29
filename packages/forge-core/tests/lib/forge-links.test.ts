@@ -6,6 +6,9 @@ import {
   postPath,
   projectForgeUrl,
   projectShareUrl,
+  prototypeForgeUrl,
+  prototypePath,
+  prototypeShareUrl,
   resourceForgeUrl,
   ticketForgeUrl,
   workLogForgeUrl,
@@ -14,9 +17,7 @@ import {
 describe("forge-links", () => {
   it("builds direct URLs for projects, tickets, resources, docs, and work logs", () => {
     expect(projectForgeUrl({ id: "p1" })).toBe("https://forge.elmerjacobo.dev/dev-board/p1");
-    expect(ticketForgeUrl({ projectId: "p1" })).toBe(
-      "https://forge.elmerjacobo.dev/dev-board/p1",
-    );
+    expect(ticketForgeUrl({ projectId: "p1" })).toBe("https://forge.elmerjacobo.dev/dev-board/p1");
     expect(resourceForgeUrl({ title: "React docs" })).toBe(
       "https://forge.elmerjacobo.dev/resources?q=React%20docs",
     );
@@ -43,10 +44,24 @@ describe("forge-links", () => {
       "https://forge.elmerjacobo.dev/s/abc123",
     );
     expect(docShareUrl({ shareToken: "abc123", sharedAt: null })).toBeNull();
-    expect(
-      projectShareUrl({ shareToken: "abc123", sharedAt: "2026-12-18T18:00:00.000Z" }),
-    ).toBe("https://forge.elmerjacobo.dev/s/p/abc123");
+    expect(projectShareUrl({ shareToken: "abc123", sharedAt: "2026-12-18T18:00:00.000Z" })).toBe(
+      "https://forge.elmerjacobo.dev/s/p/abc123",
+    );
     expect(projectShareUrl({ shareToken: "abc123", sharedAt: null })).toBeNull();
     expect(docShareUrl({ shareToken: null, sharedAt: "2026-12-18T18:00:00.000Z" })).toBeNull();
+
+    expect(
+      prototypePath(
+        { id: "proto-1", projectId: "p1" },
+        { screen: "preview", state: "errors", device: "phone" },
+      ),
+    ).toBe("/dev-board/p1/prototypes/proto-1?screen=preview&state=errors&device=phone");
+    expect(prototypeForgeUrl({ id: "proto-1", projectId: "p1" })).toBe(
+      "https://forge.elmerjacobo.dev/dev-board/p1/prototypes/proto-1",
+    );
+    expect(prototypeShareUrl({ shareToken: "abc123", sharedAt: "2026-12-29T10:00:00.000Z" })).toBe(
+      "https://forge.elmerjacobo.dev/s/proto/abc123",
+    );
+    expect(prototypeShareUrl({ shareToken: "abc123", sharedAt: null })).toBeNull();
   });
 });

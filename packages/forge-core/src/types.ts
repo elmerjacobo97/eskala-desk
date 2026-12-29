@@ -247,8 +247,11 @@ export type ResourceListOptions = ListOptions & {
 export const DOC_KINDS = ["note", "spec", "meeting", "decision"] as const;
 export type DocKind = (typeof DOC_KINDS)[number];
 
-export const DOC_STATUSES = ["draft", "in_review", "approved"] as const;
-export type DocStatus = (typeof DOC_STATUSES)[number];
+export const REVIEW_STATUSES = ["draft", "in_review", "approved"] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+
+export const DOC_STATUSES = REVIEW_STATUSES;
+export type DocStatus = ReviewStatus;
 
 export interface Note {
   id: string;
@@ -468,3 +471,195 @@ export interface PostListOptions extends ListOptions {
   to?: string;
   q?: string;
 }
+
+export const PROTOTYPE_STATUSES = REVIEW_STATUSES;
+export type PrototypeStatus = ReviewStatus;
+
+export const PROTOTYPE_DEVICES = ["phone", "tablet", "desktop"] as const;
+export type PrototypeDevice = (typeof PROTOTYPE_DEVICES)[number];
+
+export const PROTOTYPE_THEMES = ["light", "dark"] as const;
+export type PrototypeTheme = (typeof PROTOTYPE_THEMES)[number];
+
+export const PROTOTYPE_MODES = ["view", "edit", "comment"] as const;
+export type PrototypeMode = (typeof PROTOTYPE_MODES)[number];
+
+export const PROTOTYPE_CONTRACT_VERSION = 1 as const;
+export const PROTOTYPE_MESSAGE_CHANNEL = "forge-prototype" as const;
+export const PROTOTYPE_MAX_HTML_BYTES = 512 * 1024;
+export const PROTOTYPE_MAX_OVERRIDES_BYTES = 64 * 1024;
+
+export const PROTOTYPE_DEVICE_DIMENSIONS: Record<
+  PrototypeDevice,
+  { width: number; height: number; label: string }
+> = {
+  phone: { width: 390, height: 800, label: "Phone" },
+  tablet: { width: 820, height: 1080, label: "Tablet" },
+  desktop: { width: 1280, height: 800, label: "Desktop" },
+};
+
+export interface PrototypeScreenState {
+  id: string;
+  label: string;
+}
+
+export interface PrototypeScreen {
+  id: string;
+  label: string;
+  states: PrototypeScreenState[];
+}
+
+export interface PrototypeDesignSummary {
+  sourcePath?: string;
+  colors?: string[];
+  font?: string;
+  radius?: string;
+}
+
+export interface PrototypeManifest {
+  contractVersion: 1;
+  defaultTheme: PrototypeTheme;
+  devices: PrototypeDevice[];
+  initial: {
+    screen: string;
+    state: string;
+  };
+  screens: PrototypeScreen[];
+  design?: PrototypeDesignSummary;
+  editableKeys?: string[];
+}
+
+export interface PrototypeSummary {
+  id: string;
+  projectId: string;
+  title: string;
+  version: string;
+  status: PrototypeStatus;
+  manifest: PrototypeManifest;
+  screenCount: number;
+  openCommentCount: number;
+  shareToken: string | null;
+  sharedAt: string | null;
+  commentsEnabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Prototype extends PrototypeSummary {
+  html: string;
+  textOverrides: Record<string, string>;
+  orphanedOverrideKeys: string[];
+  warnings?: string[];
+}
+
+export interface PrototypeCreateInput {
+  projectId: string;
+  title: string;
+  version?: string;
+  status?: PrototypeStatus;
+  html: string;
+}
+
+export interface PrototypeUpdateInput {
+  title?: string;
+  version?: string;
+  status?: PrototypeStatus;
+  html?: string;
+  textOverrides?: Record<string, string>;
+  expectedUpdatedAt?: string;
+}
+
+export interface PrototypeListOptions extends ListOptions {
+  projectId?: string;
+  status?: PrototypeStatus;
+  q?: string;
+}
+
+export interface PrototypeShareOptions {
+  regenerate?: boolean;
+  commentsEnabled?: boolean;
+}
+
+export interface PrototypeComment {
+  id: string;
+  prototypeId: string;
+  pinNumber: number;
+  authorName: string;
+  body: string;
+  screenId: string;
+  stateId: string;
+  device: PrototypeDevice;
+  xPct: number;
+  yPct: number;
+  resolvedAt: string | null;
+  createdAt: string;
+}
+
+export interface PrototypeCommentCreateInput {
+  authorName: string;
+  body: string;
+  screenId: string;
+  stateId: string;
+  device: PrototypeDevice;
+  xPct: number;
+  yPct: number;
+}
+
+export type SharedPrototypeCommentInput = PrototypeCommentCreateInput;
+
+export interface SharedPrototype {
+  id: string;
+  title: string;
+  version: string;
+  status: PrototypeStatus;
+  html: string;
+  manifest: PrototypeManifest;
+  textOverrides: Record<string, string>;
+  projectName: string | null;
+  updatedAt: string;
+  commentsEnabled: boolean;
+  comments: Omit<PrototypeComment, "prototypeId">[];
+}
+
+export interface PrototypeHostMessage {
+  channel: typeof PROTOTYPE_MESSAGE_CHANNEL;
+  version: typeof PROTOTYPE_CONTRACT_VERSION;
+  type: "forge:state";
+  payload: {
+    screen: string;
+    state: string;
+    theme: PrototypeTheme;
+    mode: PrototypeMode;
+    overrides: Record<string, string>;
+    selectedKey: string | null;
+  };
+}
+
+export type PrototypeIframeMessage =
+  | {
+      channel: typeof PROTOTYPE_MESSAGE_CHANNEL;
+      version: typeof PROTOTYPE_CONTRACT_VERSION;
+      type: "forge:ready";
+      payload: {
+        keys?: string[];
+      };
+    }
+  | {
+      channel: typeof PROTOTYPE_MESSAGE_CHANNEL;
+      version: typeof PROTOTYPE_CONTRACT_VERSION;
+      type: "forge:select-text";
+      payload: {
+        key: string;
+        currentText: string;
+        defaultText: string;
+      };
+    }
+  | {
+      channel: typeof PROTOTYPE_MESSAGE_CHANNEL;
+      version: typeof PROTOTYPE_CONTRACT_VERSION;
+      type: "forge:navigate";
+      payload: {
+        screen: string;
+        state?: string;
+      };
+    };
