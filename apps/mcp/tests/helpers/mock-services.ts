@@ -3,6 +3,8 @@ import type {
   DocComment,
   Note,
   Project,
+  Prototype,
+  PrototypeComment,
   Resource,
   Ticket,
   TicketComment,
@@ -54,6 +56,23 @@ export interface MockServices {
     addSharedDocComment: Mock;
   };
   posts: { list: Mock; get: Mock; create: Mock; update: Mock; delete: Mock };
+  prototypes: {
+    list: Mock;
+    get: Mock;
+    find: Mock;
+    create: Mock;
+    update: Mock;
+    updateIfUnmodified: Mock;
+    delete: Mock;
+    enableShare: Mock;
+    disableShare: Mock;
+    listComments: Mock;
+    addComment: Mock;
+    resolveComment: Mock;
+    deleteComment: Mock;
+    getSharedPrototype: Mock;
+    addSharedPrototypeComment: Mock;
+  };
   workLogs: { list: Mock; get: Mock; create: Mock; update: Mock; delete: Mock };
 }
 
@@ -114,6 +133,23 @@ export function createMockServices(): MockServices {
       create: vi.fn(),
       update: vi.fn(),
       delete: vi.fn(),
+    },
+    prototypes: {
+      list: vi.fn(),
+      get: vi.fn(),
+      find: vi.fn(),
+      create: vi.fn(),
+      update: vi.fn(),
+      updateIfUnmodified: vi.fn(),
+      delete: vi.fn(),
+      enableShare: vi.fn(),
+      disableShare: vi.fn(),
+      listComments: vi.fn(),
+      addComment: vi.fn(),
+      resolveComment: vi.fn(),
+      deleteComment: vi.fn(),
+      getSharedPrototype: vi.fn(),
+      addSharedPrototypeComment: vi.fn(),
     },
     workLogs: {
       list: vi.fn(),
@@ -280,6 +316,62 @@ export function post(id: string, overrides: Partial<Post> = {}): Post {
     shares: null,
     createdAt: "2026-12-01T00:00:00.000Z",
     updatedAt: "2026-12-01T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+export function prototype(id: string, overrides: Partial<Prototype> = {}): Prototype {
+  const manifest = {
+    contractVersion: 1 as const,
+    defaultTheme: "light" as const,
+    devices: ["phone" as const, "desktop" as const],
+    initial: { screen: "home", state: "default" },
+    screens: [
+      {
+        id: "home",
+        label: "Home",
+        states: [{ id: "default", label: "Default" }],
+      },
+    ],
+  };
+  return {
+    id,
+    projectId: "92acfbba-6bc4-456a-96eb-965ce5b090fd",
+    title: `prototype ${id}`,
+    version: "v0.1",
+    status: "draft",
+    manifest,
+    screenCount: 1,
+    openCommentCount: 0,
+    shareToken: null,
+    sharedAt: null,
+    commentsEnabled: true,
+    html: `<!doctype html><html><head><script type="application/json" id="forge-prototype-manifest">${JSON.stringify(manifest)}</script></head><body><h1 data-k="home.title">Home</h1></body></html>`,
+    textOverrides: {},
+    orphanedOverrideKeys: [],
+    createdAt: "2026-12-29T10:00:00.000Z",
+    updatedAt: "2026-12-29T12:00:00.000Z",
+    ...overrides,
+  };
+}
+
+export function prototypeComment(
+  id: string,
+  overrides: Partial<PrototypeComment> = {},
+): PrototypeComment {
+  return {
+    id,
+    prototypeId: "pr1",
+    pinNumber: 1,
+    authorName: "Ada Lovelace",
+    body: "Make the CTA clearer.",
+    screenId: "home",
+    stateId: "default",
+    device: "phone",
+    xPct: 50,
+    yPct: 80,
+    resolvedAt: null,
+    createdAt: "2026-12-29T12:30:00.000Z",
     ...overrides,
   };
 }

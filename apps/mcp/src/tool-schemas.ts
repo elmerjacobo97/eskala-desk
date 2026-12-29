@@ -11,6 +11,9 @@ import {
   postStatusSchema,
   postUpdateSchema,
   projectCreateSchema,
+  prototypeCreateSchema,
+  prototypeStatusSchema,
+  prototypeUpdateSchema,
   resourceCreateSchema,
   ticketCreateSchema,
   ticketUpdateSchema,
@@ -479,3 +482,78 @@ export const updatePostInput = z
       Object.entries(value).some(([key, field]) => key !== "postId" && field !== undefined),
     { message: "Provide at least one field to update." },
   );
+
+const prototypeIdSchema = z.string().trim().min(1, "Prototype id is required.");
+const prototypeCreateShape = prototypeCreateSchema.shape;
+const prototypeUpdateShape = prototypeUpdateSchema.shape;
+
+export const listPrototypesInput = z
+  .strictObject({
+    projectId: z.uuid("Project id must be a valid UUID.").optional(),
+    status: prototypeStatusSchema.optional(),
+    q: z.string().trim().min(1, "Search text must not be empty.").optional(),
+    limit: z.number().int().min(1).optional(),
+    offset: z.number().int().min(0).optional(),
+  })
+  .refine((value) => value.offset === undefined || value.limit !== undefined, {
+    message: "Offset requires limit.",
+    path: ["offset"],
+  });
+
+export const prototypeIdInput = {
+  prototypeId: prototypeIdSchema,
+};
+
+export const createPrototypeInput = {
+  projectId: prototypeCreateShape.projectId,
+  title: prototypeCreateShape.title,
+  version: prototypeCreateShape.version,
+  status: prototypeCreateShape.status,
+  html: prototypeCreateShape.html,
+};
+
+export const updatePrototypeInput = z
+  .strictObject({
+    prototypeId: prototypeIdSchema,
+    title: prototypeUpdateShape.title,
+    version: prototypeUpdateShape.version,
+    status: prototypeUpdateShape.status,
+    html: prototypeUpdateShape.html,
+    textOverrides: prototypeUpdateShape.textOverrides,
+    expectedUpdatedAt: prototypeUpdateShape.expectedUpdatedAt,
+  })
+  .refine(
+    (value) =>
+      value.title !== undefined ||
+      value.version !== undefined ||
+      value.status !== undefined ||
+      value.html !== undefined ||
+      value.textOverrides !== undefined,
+    { message: "Provide at least one field to update." },
+  );
+
+export const sharePrototypeInput = z
+  .object({
+    prototypeId: prototypeIdSchema,
+    enabled: z.boolean(),
+    regenerate: z.boolean().optional(),
+    commentsEnabled: z.boolean().optional(),
+  })
+  .refine((value) => value.enabled || !value.regenerate, {
+    message: "Cannot regenerate share token while disabling sharing.",
+    path: ["regenerate"],
+  })
+  .refine((value) => value.enabled || value.commentsEnabled === undefined, {
+    message: "Cannot change comments while disabling sharing.",
+    path: ["commentsEnabled"],
+  });
+
+export const listPrototypeCommentsInput = {
+  prototypeId: prototypeIdSchema,
+  status: z.enum(["all", "open", "resolved"]).optional(),
+};
+
+export const resolvePrototypeCommentInput = {
+  commentId: z.uuid("Comment id must be a valid UUID."),
+  resolved: z.boolean().default(true),
+};

@@ -5,6 +5,7 @@ import {
   createNotesService,
   createPostsService,
   createProjectsService,
+  createPrototypesService,
   createResourcesService,
   createWorkLogsService,
 } from "@forge/core";
@@ -19,6 +20,7 @@ export function createForgeServices(config: ForgeConfig, accessToken: string) {
     resources: createResourcesService({ client }),
     notes: createNotesService({ client }),
     posts: createPostsService({ client }),
+    prototypes: createPrototypesService({ client }),
     workLogs: createWorkLogsService({ client }),
   };
 }

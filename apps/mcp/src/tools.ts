@@ -8,6 +8,8 @@ import {
   postForgeUrl,
   projectForgeUrl,
   projectShareUrl,
+  prototypeForgeUrl,
+  prototypeShareUrl,
   resolveReportWindow,
   resourceForgeUrl,
   ticketForgeUrl,
@@ -31,6 +33,12 @@ import type {
   PostUpdateInput,
   Project,
   ProjectCreateInput,
+  Prototype,
+  PrototypeComment,
+  PrototypeCreateInput,
+  PrototypeListOptions,
+  PrototypeSummary,
+  PrototypeUpdateInput,
   Resource,
   ResourceCategory,
   ResourceCreateInput,
@@ -90,6 +98,17 @@ const withPostUrl = (post: Post): WithForgeUrl<Post> => ({
   ...post,
   forgeUrl: postForgeUrl(post),
 });
+
+type WithPrototypeUrls = WithShareUrls<Prototype>;
+
+const withPrototypeUrl = (prototype: Prototype): WithPrototypeUrls => {
+  const shareUrl = prototypeShareUrl(prototype);
+  return {
+    ...prototype,
+    forgeUrl: prototypeForgeUrl(prototype),
+    ...(shareUrl ? { shareUrl } : {}),
+  };
+};
 
 export interface TicketReportArgs {
   days: number;
@@ -439,6 +458,59 @@ export function createToolHandlers(services: ForgeServices) {
       await services.posts.delete(postId);
       return { id: postId };
     },
+
+    listPrototypes: (input: PrototypeListOptions): Promise<PrototypeSummary[]> =>
+      services.prototypes.list(input),
+
+    getPrototype: async ({ prototypeId }: { prototypeId: string }): Promise<WithPrototypeUrls> =>
+      withPrototypeUrl(await services.prototypes.get(prototypeId)),
+
+    createPrototype: async (input: PrototypeCreateInput): Promise<WithPrototypeUrls> =>
+      withPrototypeUrl(await services.prototypes.create(input)),
+
+    updatePrototype: async ({
+      prototypeId,
+      ...input
+    }: { prototypeId: string } & PrototypeUpdateInput): Promise<WithPrototypeUrls> =>
+      withPrototypeUrl(await services.prototypes.update(prototypeId, input)),
+
+    deletePrototype: async ({ prototypeId }: { prototypeId: string }): Promise<{ id: string }> => {
+      await services.prototypes.delete(prototypeId);
+      return { id: prototypeId };
+    },
+
+    sharePrototype: async ({
+      prototypeId,
+      enabled,
+      regenerate,
+      commentsEnabled,
+    }: {
+      prototypeId: string;
+      enabled: boolean;
+      regenerate?: boolean;
+      commentsEnabled?: boolean;
+    }): Promise<WithPrototypeUrls> =>
+      withPrototypeUrl(
+        enabled
+          ? await services.prototypes.enableShare(prototypeId, { regenerate, commentsEnabled })
+          : await services.prototypes.disableShare(prototypeId),
+      ),
+
+    listPrototypeComments: ({
+      prototypeId,
+      status,
+    }: {
+      prototypeId: string;
+      status?: "all" | "open" | "resolved";
+    }): Promise<PrototypeComment[]> => services.prototypes.listComments(prototypeId, { status }),
+
+    resolvePrototypeComment: ({
+      commentId,
+      resolved = true,
+    }: {
+      commentId: string;
+      resolved?: boolean;
+    }): Promise<PrototypeComment> => services.prototypes.resolveComment(commentId, resolved),
   };
 }
 

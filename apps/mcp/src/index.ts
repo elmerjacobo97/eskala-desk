@@ -11,6 +11,7 @@ import {
   addTicketCommentInput,
   createDocInput,
   createProjectInput,
+  createPrototypeInput,
   createNoteInput,
   createResourceInput,
   createTicketInput,
@@ -23,6 +24,8 @@ import {
   listDocsInput,
   listNotesInput,
   listPostsInput,
+  listPrototypeCommentsInput,
+  listPrototypesInput,
   listResourcesInput,
   listTicketTimeEntriesInput,
   listTicketsInput,
@@ -31,14 +34,18 @@ import {
   nextTicketInput,
   noteIdInput,
   postIdInput,
+  prototypeIdInput,
   resolveDocCommentInput,
+  resolvePrototypeCommentInput,
   resourceIdInput,
   shareDocInput,
   shareProjectInput,
+  sharePrototypeInput,
   ticketIdInput,
   updateDocInput,
   updateNoteInput,
   updatePostInput,
+  updatePrototypeInput,
   updateResourceInput,
   updateTicketInput,
   updateWorkLogInput,
@@ -359,7 +366,8 @@ export class ForgeMcp extends McpAgent<Env, Record<string, never>, ForgeMcpProps
     this.server.registerTool(
       "forge_list_doc_comments",
       {
-        description: "List review comments on a Forge doc, oldest first. sectionTitle is the heading the comment is about (sectionId is its anchor); both are null when it is about the whole doc.",
+        description:
+          "List review comments on a Forge doc, oldest first. sectionTitle is the heading the comment is about (sectionId is its anchor); both are null when it is about the whole doc.",
         inputSchema: listDocCommentsInput,
       },
       (args) => run((handlers) => handlers.listDocComments(args)),
@@ -456,7 +464,8 @@ export class ForgeMcp extends McpAgent<Env, Record<string, never>, ForgeMcpProps
     this.server.registerTool(
       "forge_delete_work_log",
       {
-        description: "Delete a Forge work log entry by workLogId. Returns the deleted id. Cannot be undone.",
+        description:
+          "Delete a Forge work log entry by workLogId. Returns the deleted id. Cannot be undone.",
         inputSchema: workLogIdInput,
       },
       (args) => run((handlers) => handlers.deleteWorkLog(args)),
@@ -505,11 +514,90 @@ export class ForgeMcp extends McpAgent<Env, Record<string, never>, ForgeMcpProps
     this.server.registerTool(
       "forge_delete_post",
       {
-        description:
-          "Delete a TikTok post by postId. Returns the deleted id. Cannot be undone.",
+        description: "Delete a TikTok post by postId. Returns the deleted id. Cannot be undone.",
         inputSchema: postIdInput,
       },
       (args) => run((handlers) => handlers.deletePost(args)),
+    );
+
+    this.server.registerTool(
+      "forge_list_prototypes",
+      {
+        description:
+          "List Forge HTML prototypes as summaries (without html), ordered by updatedAt descending. Includes screenCount and openCommentCount. Optional filters: projectId, status (draft|in_review|approved), q (title or version), limit, offset (offset requires limit).",
+        inputSchema: listPrototypesInput,
+      },
+      (args) => run((handlers) => handlers.listPrototypes(args)),
+    );
+
+    this.server.registerTool(
+      "forge_get_prototype",
+      {
+        description:
+          "Get a Forge prototype by prototypeId including its self-contained html, parsed manifest, textOverrides (user copy edits keyed by data-k), orphanedOverrideKeys, and forgeUrl (plus shareUrl when shared).",
+        inputSchema: prototypeIdInput,
+      },
+      (args) => run((handlers) => handlers.getPrototype(args)),
+    );
+
+    this.server.registerTool(
+      "forge_create_prototype",
+      {
+        description:
+          'Create a Forge HTML prototype for a project. Requires projectId, title (2-200 chars), and self-contained html (max 512 KB) containing a valid <script type="application/json" id="forge-prototype-manifest"> (contractVersion: 1). version defaults to v0.1 and status to draft. Result includes forgeUrl: give it to the user.',
+        inputSchema: createPrototypeInput,
+      },
+      (args) => run((handlers) => handlers.createPrototype(args)),
+    );
+
+    this.server.registerTool(
+      "forge_update_prototype",
+      {
+        description:
+          "Update a Forge prototype by prototypeId. Supported fields: title, version, status (draft|in_review|approved), html (max 512 KB with valid forge-prototype-manifest), textOverrides (Record<data-k, string>; pass {} after folding edits into html), and expectedUpdatedAt (optimistic conflict check). Updating html preserves existing textOverrides and returns orphanedOverrideKeys + warnings if any edited keys disappeared. At least one field is required.",
+        inputSchema: updatePrototypeInput,
+      },
+      (args) => run((handlers) => handlers.updatePrototype(args)),
+    );
+
+    this.server.registerTool(
+      "forge_delete_prototype",
+      {
+        description:
+          "Delete a Forge prototype by prototypeId (cascades its comments). Returns the deleted id. Cannot be undone.",
+        inputSchema: prototypeIdInput,
+      },
+      (args) => run((handlers) => handlers.deletePrototype(args)),
+    );
+
+    this.server.registerTool(
+      "forge_share_prototype",
+      {
+        description:
+          "Enable, disable, or regenerate the public read-only share link (/s/proto/[token]) for a Forge prototype. enabled=true creates or keeps a 48-char hex token (regenerate=true rotates it); enabled=false revokes public access immediately. commentsEnabled (only with enabled=true) turns public comments on or off. Result includes forgeUrl and shareUrl when enabled.",
+        inputSchema: sharePrototypeInput,
+      },
+      (args) => run((handlers) => handlers.sharePrototype(args)),
+    );
+
+    this.server.registerTool(
+      "forge_list_prototype_comments",
+      {
+        description:
+          "List pinned review comments on a Forge prototype, oldest first. Each comment includes pinNumber, screenId, stateId, device, xPct, yPct, authorName, body, and resolvedAt. Optional status filter: all, open, or resolved.",
+        inputSchema: listPrototypeCommentsInput,
+      },
+      (args) => run((handlers) => handlers.listPrototypeComments(args)),
+    );
+
+    this.server.registerTool(
+      "forge_resolve_prototype_comment",
+      {
+        description:
+          "Resolve (resolved=true, default) or reopen (resolved=false) a review comment on a Forge prototype.",
+        inputSchema: resolvePrototypeCommentInput,
+      },
+      (args) => run((handlers) => handlers.resolvePrototypeComment(args)),
     );
   }
 }
