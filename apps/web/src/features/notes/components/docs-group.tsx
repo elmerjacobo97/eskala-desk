@@ -24,9 +24,10 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { SidebarMenuSub, SidebarMenuSubItem } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import type { DocStatus, DocSummary } from "../types";
-import type { DocGroup } from "../utils/doc-groups";
+import type { DocGroup, DocKindGroup } from "../utils/doc-groups";
 import { DOC_STATUS_LABELS } from "../utils/doc-meta";
 import { DocActionDialogs, DocActionItems, type DocAction } from "./doc-actions";
 
@@ -68,7 +69,7 @@ function DocRow({ doc, isSelected, onSelect }: DocRowProps) {
           title={label}
           aria-label={label}
           aria-current={isSelected ? "true" : undefined}
-          className="flex h-10 min-w-0 flex-1 items-center gap-2 pr-1 pl-6 text-left text-sm lg:h-8 lg:text-xs"
+          className="flex h-10 min-w-0 flex-1 items-center gap-2 pr-1 pl-2 text-left text-sm lg:h-8 lg:text-xs"
         >
           <HugeiconsIcon
             icon={doc.status ? STATUS_ICONS[doc.status] : Note01Icon}
@@ -114,6 +115,41 @@ function DocRow({ doc, isSelected, onSelect }: DocRowProps) {
   );
 }
 
+interface DocKindSectionProps {
+  section: DocKindGroup;
+  selectedDocId: string | null;
+  onSelectDoc: (docId: string) => void;
+}
+
+function DocKindSection({ section, selectedDocId, onSelectDoc }: DocKindSectionProps) {
+  return (
+    <Collapsible defaultOpen>
+      <CollapsibleTrigger className="group flex h-9 w-full items-center gap-2 rounded-md pr-1.5 pl-4 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 lg:h-7">
+        <HugeiconsIcon
+          icon={ArrowRight01Icon}
+          strokeWidth={2}
+          className="size-3 shrink-0 transition-transform group-data-panel-open:rotate-90"
+        />
+        <span className="min-w-0 flex-1 truncate">{section.label}</span>
+        <span className="font-mono text-[11px] font-normal">{section.docs.length}</span>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <SidebarMenuSub className="mr-0 ml-5.5 gap-px pr-0 pl-1.5">
+          {section.docs.map((doc) => (
+            <SidebarMenuSubItem key={doc.id}>
+              <DocRow
+                doc={doc}
+                isSelected={doc.id === selectedDocId}
+                onSelect={onSelectDoc}
+              />
+            </SidebarMenuSubItem>
+          ))}
+        </SidebarMenuSub>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
 interface DocsGroupProps {
   group: DocGroup;
   selectedDocId: string | null;
@@ -143,21 +179,20 @@ export function DocsGroup({
         />
         <span className="min-w-0 flex-1 truncate">{group.label}</span>
         <span className="font-mono text-[11px] font-normal text-muted-foreground">
-          {group.docs.length}
+          {group.docCount}
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <ul className="flex flex-col gap-px pb-1.5">
-          {group.docs.map((doc) => (
-            <li key={doc.id}>
-              <DocRow
-                doc={doc}
-                isSelected={doc.id === selectedDocId}
-                onSelect={onSelectDoc}
-              />
-            </li>
+        <div className="flex flex-col gap-px pb-1.5">
+          {group.kinds.map((section) => (
+            <DocKindSection
+              key={section.kind}
+              section={section}
+              selectedDocId={selectedDocId}
+              onSelectDoc={onSelectDoc}
+            />
           ))}
-        </ul>
+        </div>
       </CollapsibleContent>
     </Collapsible>
   );

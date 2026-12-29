@@ -42,6 +42,34 @@ describe("groupDocs", () => {
       ],
       projects,
     );
-    expect(group.docs.map((doc) => doc.title)).toEqual(["S1-2 Login", "S1-11 Users", "S2-1 Fees"]);
+    expect(group.kinds[0].docs.map((doc) => doc.title)).toEqual([
+      "S1-2 Login",
+      "S1-11 Users",
+      "S2-1 Fees",
+    ]);
+  });
+
+  it("splits a project by kind in a fixed order and skips the empty ones", () => {
+    const [group] = groupDocs(
+      [
+        makeDoc("a", "p-web"),
+        { ...makeDoc("b", "p-web"), kind: "spec" },
+        { ...makeDoc("c", "p-web"), kind: "meeting" },
+      ],
+      projects,
+    );
+    expect(group.kinds.map((section) => section.label)).toEqual(["Meetings", "Specs", "Notes"]);
+    expect(group.docCount).toBe(3);
+  });
+
+  it("lists the newest meeting first", () => {
+    const [group] = groupDocs(
+      [
+        { ...makeDoc("Alpha", "p-web"), kind: "meeting" },
+        { ...makeDoc("Zulu", "p-web"), kind: "meeting", createdAt: "2026-12-20T10:00:00.000Z" },
+      ],
+      projects,
+    );
+    expect(group.kinds[0].docs.map((doc) => doc.title)).toEqual(["Zulu", "Alpha"]);
   });
 });
