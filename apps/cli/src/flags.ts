@@ -56,6 +56,7 @@ export const BOOLEAN_FLAGS = new Set([
   "--enable",
   "--disable",
   "--regenerate",
+  "--clear-overrides",
 ]);
 
 export function getPositionals(args: string[]): string[] {

@@ -5,6 +5,7 @@ import { runLogin } from "./commands/login.js";
 import { runLogout } from "./commands/logout.js";
 import { runPost } from "./commands/post.js";
 import { runProject } from "./commands/project.js";
+import { runPrototype } from "./commands/prototype.js";
 import { runResource } from "./commands/resource.js";
 import { runTicket } from "./commands/ticket.js";
 import { runWhoami } from "./commands/whoami.js";
@@ -30,6 +31,7 @@ Commands:
   log       Manage work logs (add|list|get|update|delete)
   post      Manage TikTok posts (create|list|get|update|delete)
   project   Manage Dev Board projects (create|list|get|update|share|delete)
+  prototype Manage HTML prototypes (create|list|get|update|delete|share|comments)
   ticket    Manage Dev Board tickets (create|list|get|update|delete|move|next|comment|comments|report)
 
 Options:
@@ -83,6 +85,9 @@ async function main(argv: string[]): Promise<void> {
       return;
     case "project":
       await runProject(rest);
+      return;
+    case "prototype":
+      await runPrototype(rest);
       return;
     case "ticket":
       await runTicket(rest);

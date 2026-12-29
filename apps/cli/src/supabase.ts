@@ -5,6 +5,7 @@ import {
   createNotesService,
   createPostsService,
   createProjectsService,
+  createPrototypesService,
   createResourcesService,
   createWorkLogsService,
 } from "@forge/core";
@@ -109,6 +110,11 @@ export async function createAuthedDevBoardService() {
 export async function createAuthedProjectsService() {
   const { client } = await createAuthedClient();
   return createProjectsService({ client });
+}
+
+export async function createAuthedPrototypesService() {
+  const { client } = await createAuthedClient();
+  return createPrototypesService({ client });
 }
 
 export async function createEmailPasswordSession(params: {

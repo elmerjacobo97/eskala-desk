@@ -4,6 +4,8 @@ import {
   postForgeUrl,
   projectForgeUrl,
   projectShareUrl,
+  prototypeForgeUrl,
+  prototypeShareUrl,
   resourceForgeUrl,
   ticketForgeUrl,
   toPostSummary,
@@ -15,6 +17,9 @@ import type {
   Note,
   Post,
   Project,
+  Prototype,
+  PrototypeComment,
+  PrototypeSummary,
   Resource,
   Ticket,
   TicketComment,
@@ -416,8 +421,7 @@ export function formatMinutesLabel(minutes: number | null): string {
 }
 
 export function formatWorkLogText(workLog: WorkLog): string {
-  const participants =
-    workLog.participants.length > 0 ? workLog.participants.join(", ") : "(none)";
+  const participants = workLog.participants.length > 0 ? workLog.participants.join(", ") : "(none)";
   const lines = [
     `id:           ${workLog.id}`,
     `kind:         ${workLog.kind}`,
@@ -456,9 +460,7 @@ export function formatWorkLogListJson(workLogs: WorkLog[]): string {
 }
 
 export function writeWorkLogOutput(workLog: WorkLog, json: boolean): void {
-  process.stdout.write(
-    json ? formatWorkLogJson(workLog) : `${formatWorkLogText(workLog)}\n`,
-  );
+  process.stdout.write(json ? formatWorkLogJson(workLog) : `${formatWorkLogText(workLog)}\n`);
 }
 
 export function writeWorkLogListOutput(workLogs: WorkLog[], json: boolean): void {
@@ -536,5 +538,117 @@ export function writePostListOutput(posts: Post[], json: boolean): void {
   }
   process.stdout.write(
     posts.length === 0 ? "No posts.\n" : `${posts.map(formatPostSummaryText).join("\n\n")}\n`,
+  );
+}
+
+function withPrototypeUrls<T extends PrototypeSummary>(prototype: T) {
+  const shareUrl = prototypeShareUrl(prototype);
+  return {
+    ...prototype,
+    forgeUrl: prototypeForgeUrl(prototype),
+    ...(shareUrl ? { shareUrl } : {}),
+  };
+}
+
+export function formatPrototypeSummaryText(prototype: PrototypeSummary): string {
+  const shareUrl = prototypeShareUrl(prototype);
+  const lines = [
+    `id:           ${prototype.id}`,
+    `projectId:    ${prototype.projectId}`,
+    `title:        ${prototype.title}`,
+    `version:      ${prototype.version}`,
+    `status:       ${prototype.status}`,
+    `screens:      ${prototype.screenCount}`,
+    `devices:      ${prototype.manifest.devices.join(", ")}`,
+    `openComments: ${prototype.openCommentCount}`,
+    `forge:        ${prototypeForgeUrl(prototype)}`,
+  ];
+  if (shareUrl) {
+    lines.push(`share:        ${shareUrl}`);
+    lines.push(`comments:     ${prototype.commentsEnabled ? "on" : "off"}`);
+  }
+  lines.push(`updatedAt:    ${prototype.updatedAt}`);
+  return lines.join("\n");
+}
+
+export function formatPrototypeText(prototype: Prototype, savedOutPath?: string): string {
+  const lines = [formatPrototypeSummaryText(prototype)];
+  const overrideEntries = Object.entries(prototype.textOverrides);
+  if (overrideEntries.length > 0) {
+    lines.push(`overrides:    ${overrideEntries.length}`);
+    for (const [key, value] of overrideEntries) {
+      const orphaned = prototype.orphanedOverrideKeys.includes(key) ? " [orphaned]" : "";
+      lines.push(`  ${key}${orphaned}: ${value}`);
+    }
+  }
+  if (prototype.orphanedOverrideKeys.length > 0) {
+    lines.push(`orphanedKeys: ${prototype.orphanedOverrideKeys.join(", ")}`);
+  }
+  if (prototype.warnings && prototype.warnings.length > 0) {
+    for (const warning of prototype.warnings) {
+      lines.push(`warning:      ${warning}`);
+    }
+  }
+  if (savedOutPath) {
+    lines.push(`savedHtml:    ${savedOutPath}`);
+  }
+  return lines.join("\n");
+}
+
+export function writePrototypeOutput(
+  prototype: Prototype,
+  json: boolean,
+  savedOutPath?: string,
+): void {
+  if (json) {
+    const payload = {
+      ...withPrototypeUrls(prototype),
+      ...(savedOutPath ? { savedHtmlPath: savedOutPath } : {}),
+    };
+    process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+    return;
+  }
+  process.stdout.write(`${formatPrototypeText(prototype, savedOutPath)}\n`);
+}
+
+export function writePrototypeListOutput(prototypes: PrototypeSummary[], json: boolean): void {
+  if (json) {
+    process.stdout.write(`${JSON.stringify(prototypes.map(withPrototypeUrls), null, 2)}\n`);
+    return;
+  }
+  process.stdout.write(
+    prototypes.length === 0
+      ? "No prototypes.\n"
+      : `${prototypes.map(formatPrototypeSummaryText).join("\n\n")}\n`,
+  );
+}
+
+export function formatPrototypeCommentText(comment: PrototypeComment): string {
+  return [
+    `id:        ${comment.id}`,
+    `pin:       #${comment.pinNumber}`,
+    `author:    ${comment.authorName}`,
+    `location:  ${comment.screenId} / ${comment.stateId} (${comment.device} @ ${comment.xPct}%, ${comment.yPct}%)`,
+    `status:    ${comment.resolvedAt ? `resolved (${comment.resolvedAt})` : "open"}`,
+    `body:      ${comment.body}`,
+    `createdAt: ${comment.createdAt}`,
+  ].join("\n");
+}
+
+export function writePrototypeCommentOutput(comment: PrototypeComment, json: boolean): void {
+  process.stdout.write(
+    json ? `${JSON.stringify(comment, null, 2)}\n` : `${formatPrototypeCommentText(comment)}\n`,
+  );
+}
+
+export function writePrototypeCommentListOutput(comments: PrototypeComment[], json: boolean): void {
+  if (json) {
+    process.stdout.write(`${JSON.stringify(comments, null, 2)}\n`);
+    return;
+  }
+  process.stdout.write(
+    comments.length === 0
+      ? "No comments.\n"
+      : `${comments.map(formatPrototypeCommentText).join("\n\n")}\n`,
   );
 }
