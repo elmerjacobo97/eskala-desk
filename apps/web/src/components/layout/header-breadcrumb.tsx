@@ -11,7 +11,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import type { Project } from "@/features/dev-board/types/project";
-import { findProjectByPath, getProjectSections } from "@/lib/project-navigation";
+import {
+  findProjectByPath,
+  getProjectSections,
+  matchesProjectSection,
+} from "@/lib/project-navigation";
 import { getToolByPath, tools } from "@/lib/tools";
 
 interface Crumb {
@@ -25,7 +29,7 @@ function buildCrumbs(path: string, projects: Project[]): Crumb[] {
   if (!project) return [tool];
 
   const [home, ...sections] = getProjectSections(project.id);
-  const section = sections.find((item) => item.path === path);
+  const section = sections.find((item) => matchesProjectSection(item, path, false));
   return [tool, { name: project.name, path: home.path }, ...(section ? [section] : [])];
 }
 

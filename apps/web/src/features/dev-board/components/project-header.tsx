@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { LinkButton } from "@/components/link-button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import { getProjectSections } from "@/lib/project-navigation";
+import { getProjectSections, matchesProjectSection } from "@/lib/project-navigation";
 
 interface ProjectHeaderProps {
   project: { id: string; name: string };
@@ -37,8 +37,8 @@ export function ProjectHeader({ project, description, badge, actions }: ProjectH
       <div className="flex flex-wrap items-center justify-between gap-2">
         <nav aria-label="Project sections">
           <ButtonGroup>
-            {getProjectSections(project.id).map((section) => {
-              const isCurrent = section.path === pathname;
+            {getProjectSections(project.id).map((section, index) => {
+              const isCurrent = matchesProjectSection(section, pathname, index === 0);
               return (
                 <LinkButton
                   key={section.path}

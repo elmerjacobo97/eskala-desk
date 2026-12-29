@@ -1,3 +1,4 @@
+import { REVIEW_STATUS_BADGE_CLASSES, REVIEW_STATUS_LABELS } from "@/lib/review-status";
 import type { NoteFilters } from "../schemas/note-filters";
 import type { DocKind, DocStatus } from "../types";
 
@@ -8,11 +9,7 @@ export const DOC_KIND_LABELS: Record<DocKind, string> = {
   decision: "Decision",
 };
 
-export const DOC_STATUS_LABELS: Record<DocStatus, string> = {
-  draft: "Draft",
-  in_review: "In review",
-  approved: "Approved",
-};
+export const DOC_STATUS_LABELS: Record<DocStatus, string> = REVIEW_STATUS_LABELS;
 
 export const DOC_KIND_BADGE_CLASSES: Record<DocKind, string> = {
   note: "bg-secondary text-secondary-foreground",
@@ -21,11 +18,7 @@ export const DOC_KIND_BADGE_CLASSES: Record<DocKind, string> = {
   decision: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30",
 };
 
-export const DOC_STATUS_BADGE_CLASSES: Record<DocStatus, string> = {
-  draft: "bg-muted text-muted-foreground border-border",
-  in_review: "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30",
-  approved: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
-};
+export const DOC_STATUS_BADGE_CLASSES: Record<DocStatus, string> = REVIEW_STATUS_BADGE_CLASSES;
 
 export const EMPTY_DOC_FILTERS = {
   kind: "all",

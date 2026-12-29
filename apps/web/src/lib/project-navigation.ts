@@ -9,8 +9,18 @@ export function getProjectSections(projectId: string): ProjectSection[] {
   return [
     { name: "Board", path: home },
     { name: "Docs", path: `${home}/docs` },
+    { name: "Prototypes", path: `${home}/prototypes` },
     { name: "Analytics", path: `${home}/analytics` },
   ];
+}
+
+export function matchesProjectSection(
+  section: ProjectSection,
+  path: string,
+  isHome: boolean,
+): boolean {
+  if (isHome) return path === section.path;
+  return path === section.path || path.startsWith(`${section.path}/`);
 }
 
 export function findProjectByPath<T extends { id: string }>(
@@ -18,6 +28,8 @@ export function findProjectByPath<T extends { id: string }>(
   path: string,
 ): T | undefined {
   return projects.find((project) =>
-    getProjectSections(project.id).some((section) => section.path === path),
+    getProjectSections(project.id).some((section, index) =>
+      matchesProjectSection(section, path, index === 0),
+    ),
   );
 }

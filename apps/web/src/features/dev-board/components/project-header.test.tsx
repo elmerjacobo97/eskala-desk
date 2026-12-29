@@ -23,6 +23,7 @@ it("links back to projects and to every section, and marks the current one", () 
   expect(sections.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
     "/dev-board/project-1",
     "/dev-board/project-1/docs",
+    "/dev-board/project-1/prototypes",
     "/dev-board/project-1/analytics",
   ]);
   expect(sections.getByRole("link", { current: "page" }).textContent).toBe("Docs");

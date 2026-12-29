@@ -4,6 +4,7 @@ import {
   Calendar03Icon,
   Clock01Icon,
   Folder01Icon,
+  Layout01Icon,
   Note01Icon,
   Sun01Icon,
 } from "@hugeicons/core-free-icons";
@@ -51,6 +52,14 @@ export const tools: ToolDef[] = [
     name: "Docs",
     description: "Specs, notes, meeting summaries, and decisions with shareable review",
     icon: Note01Icon,
+  },
+  {
+    id: "prototypes",
+    path: "/prototypes",
+    name: "Prototypes",
+    description:
+      "Isolated HTML screen prototypes with pinned comments, copy edits, and share links",
+    icon: Layout01Icon,
   },
   {
     id: "resources",

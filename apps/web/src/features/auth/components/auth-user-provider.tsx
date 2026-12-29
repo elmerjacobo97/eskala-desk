@@ -16,6 +16,10 @@ export function AuthUserProvider({
   return <AuthUserContext value={user}>{children}</AuthUserContext>;
 }
 
+export function useOptionalAuthUser(): AuthUser | null {
+  return use(AuthUserContext);
+}
+
 export function useAuthUser(): AuthUser {
   const user = use(AuthUserContext);
   if (!user) throw new Error("useAuthUser must be used inside AuthUserProvider");
