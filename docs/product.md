@@ -26,10 +26,11 @@ Hoy el objetivo no es ser un producto SaaS, sino la herramienta diaria del autor
 - **Work Log:** trabajo fuera de tickets (reuniones, revisiones, soporte, hitos) y reporte semanal.
 - **Posts:** calendario y tablero de contenido para TikTok.
 - **Docs:** notas, specs, reuniones y decisiones en markdown, con tags y proyecto opcional. Un doc o un proyecto se puede compartir con un enlace público de solo lectura, con comentarios opcionales. Usa la tabla `notes`.
+- **Prototypes:** prototipos de pantallas en HTML autocontenido por proyecto, aislados en `iframe` con marcos de dispositivo, tema independiente, vista _All screens_, enlaces públicos de solo lectura (`/s/proto/[token]`), comentarios con pin numerado y edición de textos `data-k` aparte del HTML. Usa `prototypes` y `prototype_comments`.
 
 ### CLI (`forge-cli`)
 
-Opera proyectos, tickets, docs, posts, work logs y recursos. `bookmark` queda como alias de `resource`.
+Opera proyectos, tickets, docs, prototipos, posts, work logs y recursos. `bookmark` queda como alias de `resource`.
 
 ### MCP remoto
 

@@ -1,6 +1,6 @@
 # Forge
 
-Forge is a personal developer workspace: **Today** (daily home), **Projects** (Kanban, Review Inbox, timers & analytics), **Work Log** (off-ticket work & Weekly Summary), **Posts** (TikTok content calendar), **Docs & Specs** (notes, specs, shareable `/s/[token]` review links), and **Resources** (bookmarks). Web, CLI, and MCP share the same Supabase backend.
+Forge is a personal developer workspace: **Today** (daily home), **Projects** (Kanban, Review Inbox, timers & analytics), **Work Log** (off-ticket work & Weekly Summary), **Posts** (TikTok content calendar), **Docs & Specs** (notes, specs, shareable `/s/[token]` review links), **Prototypes** (isolated HTML screen prototypes with pinned comments, text overrides, and `/s/proto/[token]` share links), and **Resources** (bookmarks). Web, CLI, and MCP share the same Supabase backend.
 
 ## Stack
 
@@ -14,8 +14,8 @@ Forge is a personal developer workspace: **Today** (daily home), **Projects** (K
 
 ```
 apps/web              Next.js 16: routes in src/app, features in src/features
-apps/cli              forge-cli: projects, tickets, docs, posts, work logs, and resources
-apps/mcp              Remote MCP: Dev Board, docs/notes, posts, work logs, and resources tools
+apps/cli              forge-cli: projects, tickets, docs, prototypes, posts, work logs, and resources
+apps/mcp              Remote MCP: Dev Board, docs/notes, prototypes, posts, work logs, and resources tools
 packages/forge-core   Shared Supabase schemas, services, and helpers (runtime-agnostic)
 skills/forge          Agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity
 supabase/migrations   Supabase schema (tables, RLS, RPCs)
@@ -48,6 +48,7 @@ To run a single web test: `pnpm --filter @forge/web exec vitest run --config tes
 - **Projects (`/dev-board`, `/dev-board/inbox`):** Multi-project Kanban with timers, editable time sessions, handoff fields, Review Inbox, and analytics.
 - **Work Log (`/work-log`):** Off-ticket entries (meetings, reviews, support, milestones) and Weekly Summary export.
 - **Docs & Specs (`/docs`, `/dev-board/[projectId]/docs`, `/s/[token]`):** Markdown docs, specs, meeting notes, decisions, and optional read-only public review links with client comments.
+- **Prototypes (`/prototypes`, `/dev-board/[projectId]/prototypes`, `/s/proto/[token]`):** Isolated HTML screen prototypes inside device frames with light/dark theme toggle, All screens view, pinned review comments, editable `data-k` text overrides, and read-only share links.
 - **Posts (`/posts`):** Content calendar and board for TikTok posts, with copy buttons for the title, description, and pinned comment.
 - **Resources (`/resources`):** Categorized developer links and bookmarks.
 
@@ -62,6 +63,7 @@ forge-cli ticket report --days 7 --json
 forge-cli log add "Weekly sync" --kind meeting --duration 30m
 forge-cli post list --status scheduled
 forge-cli doc list --q router
+forge-cli prototype list --project-id <id> --json
 forge-cli resource list --json             # alias: bookmark
 ```
 
@@ -89,15 +91,16 @@ The argument is `claude`, `cursor`, `codex`, `antigravity`, or `opencode`. Run i
 
 ### Available skills & use cases
 
-| Skill | Purpose | Example prompt |
-| --- | --- | --- |
-| `forge-tickets` | End-to-end Dev Board ticket workflow: start work (`in_progress` + branch), pick next pending ticket, log/adjust human time estimates, hand off to `validation` with agent comments, and track spec groups. | *"Work on ticket `<id>`"*, *"Pick the next pending ticket in Forge"*, *"Add 45m to ticket `<id>` for Tuesday"* |
-| `forge-projects` | Create, list, read, rename, or delete empty Dev Board projects. | *"Create a new Forge project called `MyApp`"* |
-| `forge-work-log` | Log, list, update, or delete off-ticket work (meetings, PR reviews, support, milestones) synced with `/today` and `/work-log`. | *"Log a 30m meeting with Ana about auth architecture"*, *"Update my last work log to 45m"* |
-| `forge-posts` | Plan, list, create, reschedule, update, or delete TikTok posts of the `/posts` calendar, with the exact title, caption, and pinned comment. | *"Add this carousel to Forge for Friday at 12:30"*, *"What posts do I have scheduled this week?"* |
-| `forge-notes` | Manage Docs & Specs (`note`, `spec`, `meeting`, `decision`), search personal knowledge before answering from memory, manage `/s/[token]` public review links, and resolve client comments. | *"Search my Forge docs for GitHub OAuth setup"*, *"Save this spec to Forge and enable a public share link"* |
-| `forge-weekly` | Read-only Friday weekly activity report combining Dev Board tickets and Work Log entries into concise, speakable bullets (no hours or raw IDs). | *"Build my weekly Forge report for Friday's meeting"* |
-| `forge-resources` | Save, list, search, update, or delete categorized developer links (`docs`, `git`, `tool`, `article`, `other`). | *"Save `https://reactbits.dev` as a `docs` resource tagged `react,ui`"* |
+| Skill              | Purpose                                                                                                                                                                                                    | Example prompt                                                                                                 |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `forge-tickets`    | End-to-end Dev Board ticket workflow: start work (`in_progress` + branch), pick next pending ticket, log/adjust human time estimates, hand off to `validation` with agent comments, and track spec groups. | _"Work on ticket `<id>`"_, _"Pick the next pending ticket in Forge"_, _"Add 45m to ticket `<id>` for Tuesday"_ |
+| `forge-projects`   | Create, list, read, rename, or delete empty Dev Board projects.                                                                                                                                            | _"Create a new Forge project called `MyApp`"_                                                                  |
+| `forge-work-log`   | Log, list, update, or delete off-ticket work (meetings, PR reviews, support, milestones) synced with `/today` and `/work-log`.                                                                             | _"Log a 30m meeting with Ana about auth architecture"_, _"Update my last work log to 45m"_                     |
+| `forge-posts`      | Plan, list, create, reschedule, update, or delete TikTok posts of the `/posts` calendar, with the exact title, caption, and pinned comment.                                                                | _"Add this carousel to Forge for Friday at 12:30"_, _"What posts do I have scheduled this week?"_              |
+| `forge-notes`      | Manage Docs & Specs (`note`, `spec`, `meeting`, `decision`), search personal knowledge before answering from memory, manage `/s/[token]` public review links, and resolve client comments.                 | _"Search my Forge docs for GitHub OAuth setup"_, _"Save this spec to Forge and enable a public share link"_    |
+| `forge-prototypes` | Upload, inspect, update, share (`/s/proto/[token]`), and pull pinned review comments and `data-k` text overrides from isolated HTML screen prototypes.                                                     | _"Upload this prototype HTML to Forge for project `<id>`"_, _"Fetch open prototype comments and text edits"_   |
+| `forge-weekly`     | Read-only Friday weekly activity report combining Dev Board tickets and Work Log entries into concise, speakable bullets (no hours or raw IDs).                                                            | _"Build my weekly Forge report for Friday's meeting"_                                                          |
+| `forge-resources`  | Save, list, search, update, or delete categorized developer links (`docs`, `git`, `tool`, `article`, `other`).                                                                                             | _"Save `https://reactbits.dev` as a `docs` resource tagged `react,ui`"_                                        |
 
 ## Documentation
 
