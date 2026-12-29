@@ -33,22 +33,6 @@ describe("groupDocs", () => {
     expect(groups.map((group) => group.label)).toEqual(["Personal", "Api", "Web"]);
   });
 
-  it("sorts titles by the number inside them", () => {
-    const [group] = groupDocs(
-      [
-        makeDoc("S1-11 Users", "p-web"),
-        makeDoc("S2-1 Fees", "p-web"),
-        makeDoc("S1-2 Login", "p-web"),
-      ],
-      projects,
-    );
-    expect(group.kinds[0].docs.map((doc) => doc.title)).toEqual([
-      "S1-2 Login",
-      "S1-11 Users",
-      "S2-1 Fees",
-    ]);
-  });
-
   it("splits a project by kind in a fixed order and skips the empty ones", () => {
     const [group] = groupDocs(
       [
@@ -62,14 +46,8 @@ describe("groupDocs", () => {
     expect(group.docCount).toBe(3);
   });
 
-  it("lists the newest meeting first", () => {
-    const [group] = groupDocs(
-      [
-        { ...makeDoc("Alpha", "p-web"), kind: "meeting" },
-        { ...makeDoc("Zulu", "p-web"), kind: "meeting", createdAt: "2026-12-20T10:00:00.000Z" },
-      ],
-      projects,
-    );
+  it("keeps the order of the list inside each kind", () => {
+    const [group] = groupDocs([makeDoc("Zulu", "p-web"), makeDoc("Alpha", "p-web")], projects);
     expect(group.kinds[0].docs.map((doc) => doc.title)).toEqual(["Zulu", "Alpha"]);
   });
 });

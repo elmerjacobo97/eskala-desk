@@ -136,7 +136,7 @@ export const notesService = {
     }
 
     const [docsResult, tagsResult] = await Promise.all([
-      query.order("updated_at", { ascending: false }).order("id", { ascending: false }),
+      query.order("created_at", { ascending: false }).order("id", { ascending: false }),
       supabase.from("notes").select("tags"),
     ]);
     if (docsResult.error) throw failure(docsResult.error, "Failed to load docs.");
