@@ -54,15 +54,14 @@ import {
 import { toToolError, toToolResult } from "./tool-result.js";
 import { createToolHandlers, type ToolHandlers } from "./tools.js";
 
-// Keep class name `ForgeMcp` to match the deployed Durable Object binding in wrangler.jsonc.
-export class ForgeMcp extends McpAgent<Env, Record<string, never>, DeskMcpProps> {
+export class DeskMcp extends McpAgent<Env, Record<string, never>, DeskMcpProps> {
   server = new McpServer({ name: "desk-mcp", version: "0.1.0" });
 
   async init() {
     const props = this.props;
     const session = createDeskSession({
       config: { url: this.env.SUPABASE_URL, anonKey: this.env.SUPABASE_PUBLISHABLE_KEY },
-      seedRefreshToken: props?.supabaseRefreshToken ?? this.env.FORGE_REFRESH_TOKEN,
+      seedRefreshToken: props?.supabaseRefreshToken,
       initialAccessToken: props?.supabaseAccessToken,
       initialExpiresAt: props?.supabaseExpiresAt,
       store: {
@@ -607,7 +606,7 @@ export class ForgeMcp extends McpAgent<Env, Record<string, never>, DeskMcpProps>
 
 export default new OAuthProvider({
   apiRoute: "/mcp",
-  apiHandler: ForgeMcp.serve("/mcp"),
+  apiHandler: DeskMcp.serve("/mcp"),
   defaultHandler: supabaseAuthHandler,
   authorizeEndpoint: "/authorize",
   tokenEndpoint: "/token",

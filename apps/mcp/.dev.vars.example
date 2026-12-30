@@ -1,4 +1,2 @@
 SUPABASE_URL="https://<project>.supabase.co"
 SUPABASE_PUBLISHABLE_KEY="sb_publishable_..."
-# Kept as FORGE_REFRESH_TOKEN to match the deployed Worker secret name.
-FORGE_REFRESH_TOKEN=""

@@ -1,12 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Keep deployed Worker name, Durable Object class/migration, and KV id unchanged:
-  // renaming them would create a new Worker or drop sessions of connected MCP clients.
-  "name": "forge-mcp",
+  "name": "eskala-desk-mcp",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-22",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [
     {
       "pattern": "desk-mcp.eskala.dev",
@@ -18,14 +16,14 @@
     "bindings": [
       {
         "name": "MCP_OBJECT",
-        "class_name": "ForgeMcp",
+        "class_name": "DeskMcp",
       },
     ],
   },
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["ForgeMcp"],
+      "new_sqlite_classes": ["DeskMcp"],
     },
   ],
   "observability": {

@@ -57,7 +57,7 @@ describe("supabaseAuthHandler", () => {
     const { env, oauthProvider } = createEnv();
 
     const authResponse = await supabaseAuthHandler.fetch(
-      new Request("https://forge-mcp.example.workers.dev/authorize?client_id=client-1"),
+      new Request("https://desk-mcp.example.workers.dev/authorize?client_id=client-1"),
       env,
     );
 
@@ -70,7 +70,7 @@ describe("supabaseAuthHandler", () => {
     expect(location.searchParams.get("code_challenge")).toBeTruthy();
 
     expect(location.searchParams.get("redirect_to")).toBe(
-      "https://forge-mcp.example.workers.dev/callback",
+      "https://desk-mcp.example.workers.dev/callback",
     );
 
     const cookie = authResponse.headers.get("set-cookie")!;
@@ -95,7 +95,7 @@ describe("supabaseAuthHandler", () => {
 
     const callbackResponse = await supabaseAuthHandler.fetch(
       new Request(
-        "https://forge-mcp.example.workers.dev/callback?code=supabase-pkce-code",
+        "https://desk-mcp.example.workers.dev/callback?code=supabase-pkce-code",
         { headers: { cookie: `__Host-CONSENTED_STATE=${state}` } },
       ),
       env,
@@ -124,7 +124,7 @@ describe("supabaseAuthHandler", () => {
     const { env, oauthProvider } = createEnv();
 
     const authResponse = await supabaseAuthHandler.fetch(
-      new Request("https://forge-mcp.example.workers.dev/authorize?client_id=client-1"),
+      new Request("https://desk-mcp.example.workers.dev/authorize?client_id=client-1"),
       env,
     );
     const cookie = authResponse.headers.get("set-cookie")!;
@@ -147,7 +147,7 @@ describe("supabaseAuthHandler", () => {
 
     const callbackResponse = await supabaseAuthHandler.fetch(
       new Request(
-        "https://forge-mcp.example.workers.dev/callback?code=supabase-pkce-code",
+        "https://desk-mcp.example.workers.dev/callback?code=supabase-pkce-code",
         { headers: { cookie: `__Host-CONSENTED_STATE=${state}` } },
       ),
       env,
@@ -161,13 +161,13 @@ describe("supabaseAuthHandler", () => {
     const { env } = createEnv();
 
     const missingCookie = await supabaseAuthHandler.fetch(
-      new Request("https://forge-mcp.example.workers.dev/callback?code=123"),
+      new Request("https://desk-mcp.example.workers.dev/callback?code=123"),
       env,
     );
     expect(missingCookie.status).toBe(400);
 
     const unknownState = await supabaseAuthHandler.fetch(
-      new Request("https://forge-mcp.example.workers.dev/callback?code=123", {
+      new Request("https://desk-mcp.example.workers.dev/callback?code=123", {
         headers: { cookie: "__Host-CONSENTED_STATE=unknown" },
       }),
       env,

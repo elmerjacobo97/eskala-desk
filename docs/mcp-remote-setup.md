@@ -8,7 +8,7 @@ Guía para levantar el servidor MCP remoto por primera vez: Cloudflare, login co
 Claude, Claude Code, opencode, Cursor o MCP Inspector
         │  OAuth 2.1 (GitHub vía Supabase Auth, allowlist)
         ▼
-Worker forge-mcp (Cloudflare, desk-mcp.eskala.dev)  ──  Durable Object (sesión de Supabase por cliente)
+Worker eskala-desk-mcp (Cloudflare, desk-mcp.eskala.dev)  ──  Durable Object (sesión de Supabase por cliente)
         │
         ▼
 @desk/core services  →  Supabase (RLS de tu cuenta)
@@ -40,11 +40,11 @@ En `apps/mcp/wrangler.jsonc`, ajusta las `vars` (ninguna es secreta):
 - `ALLOWED_GITHUB_LOGIN`: el único usuario de GitHub que puede entrar.
 - `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`: las mismas de la web.
 
-El nombre del Worker (`forge-mcp`), la clase del Durable Object (`ForgeMcp`) y el `id` del KV se conservan para no romper sesiones de clientes ya conectados; el dominio personalizado `desk-mcp.eskala.dev` convive con `workers_dev: true`.
+El Worker `eskala-desk-mcp` solo responde en el dominio personalizado `desk-mcp.eskala.dev`; la dirección de `workers.dev` está desactivada (`workers_dev: false`).
 
 Para desarrollo local, copia `apps/mcp/.dev.vars.example` a `apps/mcp/.dev.vars` (ignorado por git) y completa las dos variables de Supabase.
 
-El Worker no necesita secrets en Cloudflare. `FORGE_REFRESH_TOKEN` es opcional: solo respalda a clientes autorizados antes del login con Supabase.
+El Worker no necesita secrets en Cloudflare.
 
 ## 4. KV namespace (estado OAuth)
 
@@ -63,11 +63,10 @@ Copia el `id` que imprime en `kv_namespaces`, dentro de `apps/mcp/wrangler.jsonc
 2. En **Supabase → Authentication → URL Configuration → Redirect URLs**, agrega:
    ```
    https://desk-mcp.eskala.dev/callback
-   https://forge-mcp.<tu-subdominio>.workers.dev/callback
    http://localhost:8787/callback
    ```
 
-El callback se construye dinámicamente desde el origen de cada solicitud (`/callback`), así que tanto el dominio personalizado (`desk-mcp.eskala.dev`) como la dirección anterior de `workers.dev` siguen funcionando. El callback va en Supabase, no en la GitHub OAuth App.
+El callback se construye dinámicamente desde el origen de cada solicitud (`/callback`), así que funciona igual en producción y en local. El callback va en Supabase, no en la GitHub OAuth App.
 
 ## 6. Verificación sin navegador
 
@@ -96,10 +95,9 @@ Sigue **Connecting clients** en [`apps/mcp/README.md`](../apps/mcp/README.md#con
 
 ## Valores de esta instalación
 
-| Dato                  | Valor                                                                  |
-| --------------------- | ---------------------------------------------------------------------- |
-| Endpoint principal    | `https://desk-mcp.eskala.dev/mcp`                                      |
-| Endpoint anterior     | `https://forge-mcp.ejacobotiniano.workers.dev/mcp` (sigue funcionando) |
-| Worker (identidad CF) | `forge-mcp`                                                            |
-| KV `OAUTH_KV`         | `cfdedac087224487ba75c3e84e8e92d9`                                     |
-| Allowlist             | `elmerjacobo97`                                                        |
+| Dato                  | Valor                              |
+| --------------------- | ---------------------------------- |
+| Endpoint principal    | `https://desk-mcp.eskala.dev/mcp`  |
+| Worker (identidad CF) | `eskala-desk-mcp`                  |
+| KV `OAUTH_KV`         | `cfdedac087224487ba75c3e84e8e92d9` |
+| Allowlist             | `elmerjacobo97`                    |

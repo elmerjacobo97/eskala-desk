@@ -2,9 +2,9 @@
 
 Cloudflare Worker that exposes Eskala Desk to MCP clients (Claude web/mobile, Claude Code, opencode, Cursor, MCP Inspector) over a remote Model Context Protocol endpoint. Tools read and write projects, tickets, docs, prototypes, posts, work logs, and resources with the owner's Supabase session, including deletes.
 
-- Production endpoint: `https://desk-mcp.eskala.dev/mcp` (legacy `https://forge-mcp.ejacobotiniano.workers.dev/mcp` continues to work)
+- Production endpoint: `https://desk-mcp.eskala.dev/mcp`
 - Auth: OAuth 2.1 via Supabase Auth with GitHub (`@cloudflare/workers-oauth-provider`) with a single allowed login (`ALLOWED_GITHUB_LOGIN`)
-- Runtime: `agents/mcp` (`ForgeMcp` Durable Object, kept unchanged to preserve existing sessions) over the shared `@desk/core` services
+- Runtime: `agents/mcp` (`DeskMcp` Durable Object) over the shared `@desk/core` services
 
 From-scratch setup (Cloudflare account, GitHub login, KV, deploy): [`docs/mcp-remote-setup.md`](../../docs/mcp-remote-setup.md) (Spanish).
 
@@ -77,7 +77,7 @@ Business errors come back as `isError: true` with the exact core message (for ex
 Single unified OAuth flow via **Supabase Auth (GitHub provider)** + `@cloudflare/workers-oauth-provider`:
 
 1. **Browser OAuth (`/authorize` → Supabase GitHub OAuth → `/callback`):** The Worker starts a PKCE (`S256`) flow against `${SUPABASE_URL}/auth/v1/authorize?provider=github`, validates the state cookie (`__Host-CONSENTED_STATE`), exchanges the PKCE code for a Supabase session, checks that the GitHub username matches `ALLOWED_GITHUB_LOGIN`, and stores that client's independent Supabase session (`access_token`, `refresh_token`, `expires_at`) in `OAuthProvider` props.
-2. **Per-client cached session:** Each MCP client (Claude, Cursor, OpenCode, Antigravity) holds its own independent Supabase session, so clients never collide with each other or with `eskala-desk`. The Worker caches the JWT until 60 seconds before expiry and deduplicates concurrent refreshes with an in-flight lock. No `FORGE_REFRESH_TOKEN` or `GITHUB_CLIENT_SECRET` secret is required in Cloudflare.
+2. **Per-client cached session:** Each MCP client (Claude, Cursor, OpenCode, Antigravity) holds its own independent Supabase session, so clients never collide with each other or with `eskala-desk`. The Worker caches the JWT until 60 seconds before expiry and deduplicates concurrent refreshes with an in-flight lock. No secret is required in Cloudflare.
 
 ## Local development
 
@@ -87,8 +87,6 @@ Create `apps/mcp/.dev.vars` (ignored by git, see `.dev.vars.example`):
 SUPABASE_URL="https://<project>.supabase.co"
 SUPABASE_PUBLISHABLE_KEY="sb_publishable_..."
 ```
-
-`FORGE_REFRESH_TOKEN` is an optional fallback for clients authorized before the Supabase login; new setups leave it empty.
 
 Commands:
 
@@ -104,7 +102,7 @@ Non-secret values (allowed login, Supabase URL and publishable key) live in `wra
 
 1. `pnpm --filter @desk/mcp exec wrangler login`
 2. KV namespace: `pnpm --filter @desk/mcp exec wrangler kv namespace create OAUTH_KV` and copy the id into `wrangler.jsonc`.
-3. Supabase Dashboard → **Authentication → URL Configuration → Redirect URLs**: add `https://desk-mcp.eskala.dev/callback`, `https://forge-mcp.<account>.workers.dev/callback` (legacy workers.dev URL, kept working), and `http://localhost:8787/callback` for local dev.
+3. Supabase Dashboard → **Authentication → URL Configuration → Redirect URLs**: add `https://desk-mcp.eskala.dev/callback` and `http://localhost:8787/callback` for local dev.
 4. `pnpm --filter @desk/mcp exec wrangler deploy`
 
 ## Connecting clients

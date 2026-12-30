@@ -1,10 +1,9 @@
 import { createDeskClient } from "@desk/core";
 import type { DeskConfig } from "@desk/core";
 
-// Keep Durable Object storage keys unchanged so already-connected MCP sessions survive deploys.
-export const REFRESH_TOKEN_KEY = "forge.refreshToken";
-export const ACCESS_TOKEN_KEY = "forge.accessToken";
-export const EXPIRES_AT_KEY = "forge.expiresAt";
+export const REFRESH_TOKEN_KEY = "desk.refreshToken";
+export const ACCESS_TOKEN_KEY = "desk.accessToken";
+export const EXPIRES_AT_KEY = "desk.expiresAt";
 
 const REFRESH_BUFFER_MS = 60_000;
 const FALLBACK_TTL_MS = 50 * 60_000;
