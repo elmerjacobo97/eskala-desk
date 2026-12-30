@@ -5,7 +5,7 @@ import { LoginForm } from "@/features/auth/components/login-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to access your Forge developer workspace.",
+  description: "Sign in to access your Eskala Desk developer workspace.",
 };
 
 async function LoginContent({ searchParams }: PageProps<"/login">) {

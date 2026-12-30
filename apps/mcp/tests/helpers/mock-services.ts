@@ -12,8 +12,8 @@ import type {
   TicketTimeEntry,
   WorkLog,
   Post,
-} from "@forge/core";
-import type { ForgeServices } from "../../src/services.js";
+} from "@desk/core";
+import type { DeskServices } from "../../src/services.js";
 
 export interface MockServices {
   projects: {
@@ -161,8 +161,8 @@ export function createMockServices(): MockServices {
   };
 }
 
-export function asForgeServices(services: MockServices): ForgeServices {
-  return services as unknown as ForgeServices;
+export function asDeskServices(services: MockServices): DeskServices {
+  return services as unknown as DeskServices;
 }
 
 export function project(id: string, name = id): Project {

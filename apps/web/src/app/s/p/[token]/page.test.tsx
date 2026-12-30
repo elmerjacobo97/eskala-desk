@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import type { SharedDoc, SharedProject } from "@forge/core";
+import { render, screen, within } from "@testing-library/react";
+import type { SharedDoc, SharedProject } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   notFound: vi.fn(() => {
@@ -70,8 +70,13 @@ describe("shared project pages (/s/p/[token])", () => {
     render(await SharedProjectPage({ params: Promise.resolve({ token: projectToken }) }));
 
     expect(screen.getByRole("heading", { level: 1, name: "Events" })).toBeTruthy();
-    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    const hrefs = within(screen.getByRole("main"))
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(docTokens.map((token) => `/s/p/${projectToken}/${token}`));
+    expect(screen.getByRole("link", { name: "Eskala" }).getAttribute("href")).toBe(
+      "https://eskala.dev",
+    );
   });
 
   it("hides malformed and disabled project links", async () => {

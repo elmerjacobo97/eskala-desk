@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { shareTokenSchema } from "@forge/core";
+import { shareTokenSchema } from "@desk/core";
 
 import { SharedProjectView } from "@/features/notes/components/shared-project-view";
 import { sharedDocService } from "@/features/notes/services/shared-doc-service";

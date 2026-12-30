@@ -3,8 +3,8 @@ import {
   docStatusSchema,
   parseNoteCreateInput,
   parseNoteUpdateInput,
-} from "@forge/core";
-import type { NoteListOptions } from "@forge/core";
+} from "@desk/core";
+import type { NoteListOptions } from "@desk/core";
 import {
   getFlagValue,
   getPositionals,
@@ -24,8 +24,8 @@ import {
 import { createAuthedNotesService } from "../supabase.js";
 
 const DOC_HELP = `Usage:
-  forge-cli doc <command> [options]
-  forge-cli note <command> [options]    (alias for doc)
+  eskala-desk doc <command> [options]
+  eskala-desk note <command> [options]    (alias for doc)
 
 Commands:
   add       Add a doc (note|spec|meeting|decision)
@@ -78,11 +78,11 @@ comments options:
   --delete <comment-id>        Delete a comment
 
 Examples:
-  forge-cli doc add --title "Auth Spec" --content "# Overview" --kind spec --project-id <id>
-  forge-cli doc list --kind spec --status in_review --json
-  forge-cli doc share <id> --enable
-  forge-cli doc share <id> --enable --comments off
-  forge-cli doc comments <id> --resolve <comment-id>
+  eskala-desk doc add --title "Auth Spec" --content "# Overview" --kind spec --project-id <id>
+  eskala-desk doc list --kind spec --status in_review --json
+  eskala-desk doc share <id> --enable
+  eskala-desk doc share <id> --enable --comments off
+  eskala-desk doc comments <id> --resolve <comment-id>
 `;
 
 function fail(message: string, json: boolean): void {
@@ -164,7 +164,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing doc id.\n\nUsage: forge-cli doc get <id>", json);
+    fail("Missing doc id.\n\nUsage: eskala-desk doc get <id>", json);
     return;
   }
 
@@ -176,7 +176,7 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing doc id.\n\nUsage: forge-cli doc update <id> [--title …]", json);
+    fail("Missing doc id.\n\nUsage: eskala-desk doc update <id> [--title …]", json);
     return;
   }
 
@@ -210,7 +210,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing doc id.\n\nUsage: forge-cli doc delete <id>", json);
+    fail("Missing doc id.\n\nUsage: eskala-desk doc delete <id>", json);
     return;
   }
 
@@ -223,7 +223,7 @@ async function runShare(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing doc id.\n\nUsage: forge-cli doc share <id> --enable|--disable [--regenerate] [--comments on|off]", json);
+    fail("Missing doc id.\n\nUsage: eskala-desk doc share <id> --enable|--disable [--regenerate] [--comments on|off]", json);
     return;
   }
 
@@ -282,7 +282,7 @@ async function runComments(args: string[]): Promise<void> {
   }
 
   if (!id) {
-    fail("Missing doc id.\n\nUsage: forge-cli doc comments <id>", json);
+    fail("Missing doc id.\n\nUsage: eskala-desk doc comments <id>", json);
     return;
   }
 

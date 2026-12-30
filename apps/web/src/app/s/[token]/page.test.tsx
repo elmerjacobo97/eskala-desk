@@ -26,7 +26,7 @@ vi.mock("@/features/notes/components/doc-public-comment-form", () => ({
   ),
 }));
 
-import type { SharedDoc } from "@forge/core";
+import type { SharedDoc } from "@desk/core";
 import SharedDocPage from "./page";
 
 const validToken = "a".repeat(48);
@@ -152,7 +152,9 @@ describe("SharedDocPage (/s/[token])", () => {
     const { container } = render(element);
 
     expect(container.querySelector("script")).toBeNull();
-    expect(container.querySelector("img")).toBeNull();
+    // The page header has its own logo images; nothing from the document may add one.
+    expect(container.querySelector('img:not([src*="/brand/eskala-desk-logo"])')).toBeNull();
+    expect(container.querySelector("[onerror]")).toBeNull();
     expect(screen.getByText('<script>alert("xss")</script>')).toBeTruthy();
     expect(screen.getByText("<b>Attacker</b>")).toBeTruthy();
   });

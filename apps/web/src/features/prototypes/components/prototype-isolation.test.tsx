@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { parsePrototypeManifest, preparePrototypeHtml, type Prototype } from "@forge/core";
+import { parsePrototypeManifest, preparePrototypeHtml, type Prototype } from "@desk/core";
 import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -102,7 +102,7 @@ function buildProto(id: string, title: string, html: string): Prototype {
 }
 
 describe("two visually distinct prototypes (IBC and Gastly)", () => {
-  it("renders IBC (3 devices, light) and Gastly (phone-only, dark) in isolated iframes without leaking styles into Forge", () => {
+  it("renders IBC (3 devices, light) and Gastly (phone-only, dark) in isolated iframes without leaking styles into Eskala Desk", () => {
     const ibc = buildProto("pr-ibc", "S3-11 Importer", ibcHtml);
     const gastly = buildProto("pr-gastly", "Mobile movements", gastlyHtml);
 

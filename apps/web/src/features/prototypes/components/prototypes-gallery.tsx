@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { PROTOTYPE_STATUSES, type PrototypeStatus } from "@forge/core";
+import { PROTOTYPE_STATUSES, type PrototypeStatus } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Layout01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 
@@ -199,7 +199,7 @@ export function PrototypesGallery({
             <EmptyDescription>
               {hasActiveFilters
                 ? "Try clearing one of the active filters."
-                : "Upload a self-contained HTML prototype here, or push one from your AI agent with MCP or forge-cli."}
+                : "Upload a self-contained HTML prototype here, or push one from your AI agent with MCP or eskala-desk."}
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>

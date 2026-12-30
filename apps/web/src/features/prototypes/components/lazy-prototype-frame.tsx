@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PrototypeDevice, PrototypeMode, PrototypeTheme } from "@forge/core";
+import type { PrototypeDevice, PrototypeMode, PrototypeTheme } from "@desk/core";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { getDeviceFrameSpec } from "../utils/device-frame";

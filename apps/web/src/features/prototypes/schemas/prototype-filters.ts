@@ -9,7 +9,7 @@ import {
   type PrototypeMode,
   type PrototypeStatus,
   type PrototypeTheme,
-} from "@forge/core";
+} from "@desk/core";
 
 export interface PrototypeGalleryFilters {
   project: string; // "all" or UUID

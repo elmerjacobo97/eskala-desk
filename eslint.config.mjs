@@ -21,7 +21,7 @@ export default defineConfig([
     "pnpm-lock.yaml",
   ]),
 
-  // Next.js app (@forge/web)
+  // Next.js app (@desk/web)
   {
     files: ["apps/web/**/*.{js,jsx,mjs,cjs,ts,tsx}"],
     extends: [...nextVitals, ...nextTs],
@@ -32,7 +32,7 @@ export default defineConfig([
     },
   },
 
-  // CLI (@codigoconelmer/forge-cli) — Node/TypeScript, no React
+  // CLI (@eskaladev/desk) — Node/TypeScript, no React
   {
     files: ["apps/cli/**/*.{js,mjs,cjs,ts}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -43,13 +43,13 @@ export default defineConfig([
     },
   },
 
-  // MCP Worker (@forge/mcp) — Cloudflare Workers runtime
+  // MCP Worker (@desk/mcp) — Cloudflare Workers runtime
   {
     files: ["apps/mcp/**/*.{js,mjs,cjs,ts}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
   },
 
-  // Shared core (@forge/core) — TypeScript, no React
+  // Shared core (@desk/core) — TypeScript, no React
   {
     files: ["packages/**/*.{js,mjs,cjs,ts}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { sharedProjectPath, type SharedDoc } from "@forge/core";
+import { sharedProjectPath, type SharedDoc } from "@desk/core";
 import { format } from "date-fns";
 
 import { BackLink } from "@/components/back-link";
+import { EskalaSignature } from "@/components/eskala-signature";
 import { Badge } from "@/components/ui/badge";
 import { getCommentSection } from "../utils/comment-section";
 import { extractHeadings } from "../utils/extract-headings";
@@ -39,7 +40,7 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SharedPageHeader aside={`Updated ${format(new Date(doc.updatedAt), "MMM d, yyyy")}`}>
         {projectContext ? (
           <Link
@@ -53,7 +54,7 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
         )}
       </SharedPageHeader>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <div className="mb-8 space-y-3 border-b border-border pb-6">
           <div className="flex flex-wrap items-center gap-2">
             <DocMetaBadges
@@ -144,6 +145,11 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
           ) : null}
         </div>
       </main>
+      <footer className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-6 py-4">
+          <EskalaSignature />
+        </div>
+      </footer>
     </div>
   );
 }

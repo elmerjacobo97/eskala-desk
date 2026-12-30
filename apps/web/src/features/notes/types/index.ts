@@ -1,4 +1,4 @@
-import type { Note } from "@forge/core";
+import type { Note } from "@desk/core";
 
 export {
   DOC_KINDS,
@@ -11,7 +11,7 @@ export {
   type SharedDoc,
   type SharedProject,
   type SharedProjectDoc,
-} from "@forge/core";
+} from "@desk/core";
 
 /** A doc as the list shows it. The text loads only when the doc opens. */
 export type DocSummary = Omit<Note, "content">;

@@ -1,9 +1,9 @@
-export type ForgeConfig = {
+export type DeskConfig = {
   url: string;
   anonKey: string;
 };
 
-export type ForgeSession = {
+export type DeskSession = {
   userId: string;
   accessToken: string;
   refreshToken: string;
@@ -485,6 +485,7 @@ export const PROTOTYPE_MODES = ["view", "edit", "comment"] as const;
 export type PrototypeMode = (typeof PROTOTYPE_MODES)[number];
 
 export const PROTOTYPE_CONTRACT_VERSION = 1 as const;
+/** Preserved prototype contract channel: saved prototypes post and listen on this identifier. */
 export const PROTOTYPE_MESSAGE_CHANNEL = "forge-prototype" as const;
 export const PROTOTYPE_MAX_HTML_BYTES = 512 * 1024;
 export const PROTOTYPE_MAX_OVERRIDES_BYTES = 64 * 1024;
@@ -621,6 +622,7 @@ export interface SharedPrototype {
   comments: Omit<PrototypeComment, "prototypeId">[];
 }
 
+/** Preserved prototype contract message types (`forge:*`): saved HTML prototypes depend on them. */
 export interface PrototypeHostMessage {
   channel: typeof PROTOTYPE_MESSAGE_CHANNEL;
   version: typeof PROTOTYPE_CONTRACT_VERSION;

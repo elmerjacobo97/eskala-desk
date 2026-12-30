@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { postPath } from "@forge/core";
+import { postPath } from "@desk/core";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
   Calendar03Icon,

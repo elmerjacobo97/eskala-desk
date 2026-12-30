@@ -7,7 +7,7 @@ import {
   type SharedDoc,
   type SharedDocCommentInput,
   type SharedProject,
-} from "@forge/core";
+} from "@desk/core";
 import { createClient } from "@supabase/supabase-js";
 
 import { supabaseEnv } from "@/lib/supabase/config";

@@ -37,7 +37,7 @@ export function TodayFocusSection({ inProgressTickets, reviewInbox }: TodayFocus
       <div className="flex items-center justify-between gap-2">
         <h2
           id="today-focus-heading"
-          className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
+          className="text-sm font-semibold text-muted-foreground"
         >
           In focus now
         </h2>

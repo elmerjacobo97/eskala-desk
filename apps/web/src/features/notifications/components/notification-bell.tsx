@@ -199,9 +199,7 @@ export function NotificationBell({ userId, initialData }: NotificationBellProps)
       >
         <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2.5">
           <div className="flex items-center gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Notifications
-            </h2>
+            <h2 className="text-xs font-semibold text-muted-foreground">Notifications</h2>
             {state.unreadCount > 0 ? (
               <Badge
                 variant="secondary"

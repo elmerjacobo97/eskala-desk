@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { WorkLog } from "@forge/core";
+import type { WorkLog } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   createAuthedWorkLogsService: vi.fn(),
@@ -57,7 +57,7 @@ afterEach(() => {
   process.exitCode = 0;
 });
 
-describe("forge-cli log", () => {
+describe("eskala-desk log", () => {
   it("adds a work log parsing duration, normalized participants, project, and occurredAt", async () => {
     await runLog([
       "add",

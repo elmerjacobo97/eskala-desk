@@ -1,19 +1,17 @@
 import { chmod, readFile, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ensureForgeDir, getForgeDir } from "./config.js";
-import type { ForgeSession } from "@forge/core";
-
-const SESSION_PATH = join(getForgeDir(), "session.json");
+import { ensureDeskDir, getDeskDir } from "./config.js";
+import type { DeskSession } from "@desk/core";
 
 export function getSessionPath(): string {
-  return SESSION_PATH;
+  return join(getDeskDir(), "session.json");
 }
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function parseSession(value: unknown): ForgeSession {
+export function parseSession(value: unknown): DeskSession {
   if (typeof value !== "object" || value === null) {
     throw new Error("Invalid session: expected an object.");
   }
@@ -38,9 +36,9 @@ export function parseSession(value: unknown): ForgeSession {
   };
 }
 
-export async function readSession(): Promise<ForgeSession | null> {
+export async function readSession(): Promise<DeskSession | null> {
   try {
-    const raw = await readFile(SESSION_PATH, "utf8");
+    const raw = await readFile(getSessionPath(), "utf8");
     return parseSession(JSON.parse(raw) as unknown);
   } catch (error) {
     if (
@@ -55,20 +53,21 @@ export async function readSession(): Promise<ForgeSession | null> {
   }
 }
 
-export async function writeSession(session: ForgeSession): Promise<string> {
+export async function writeSession(session: DeskSession): Promise<string> {
   const parsed = parseSession(session);
-  await ensureForgeDir();
-  await writeFile(SESSION_PATH, `${JSON.stringify(parsed, null, 2)}\n`, {
+  await ensureDeskDir();
+  const sessionPath = getSessionPath();
+  await writeFile(sessionPath, `${JSON.stringify(parsed, null, 2)}\n`, {
     encoding: "utf8",
     mode: 0o600,
   });
-  await chmod(SESSION_PATH, 0o600);
-  return SESSION_PATH;
+  await chmod(sessionPath, 0o600);
+  return sessionPath;
 }
 
 export async function clearSession(): Promise<void> {
   try {
-    await unlink(SESSION_PATH);
+    await unlink(getSessionPath());
   } catch (error) {
     if (
       typeof error === "object" &&

@@ -1,18 +1,18 @@
-# `@codigoconelmer/forge-cli` (`forge-cli`)
+# `@eskaladev/desk` (`eskala-desk`)
 
-Node CLI for Forge resources, notes, and Dev Board against the linked Forge Supabase project.
+Node CLI for Eskala Desk resources, notes, and Dev Board against the linked Eskala Desk Supabase project.
 
-npm package: **`@codigoconelmer/forge-cli`**. Binary name is **`forge-cli`** (not `forge`) to avoid clashing with Laravel Forge CLI / Herd.
+npm package: **`@eskaladev/desk`**. Binary name is **`eskala-desk`** (distinct from Laravel Forge CLI / Herd).
 
 ## Install (npm)
 
 ```bash
-npm install -g @codigoconelmer/forge-cli
-forge-cli --version
-forge-cli --help
+npm install -g @eskaladev/desk
+eskala-desk --version
+eskala-desk --help
 ```
 
-Package page: https://www.npmjs.com/package/@codigoconelmer/forge-cli
+Package page: https://www.npmjs.com/package/@eskaladev/desk
 
 ## Setup (from this monorepo)
 
@@ -21,19 +21,19 @@ Package page: https://www.npmjs.com/package/@codigoconelmer/forge-cli
 pnpm install
 pnpm --filter ./apps/cli build
 
-# optional: put forge-cli on your PATH
+# optional: put eskala-desk on your PATH
 cd apps/cli && pnpm link --global
 ```
 
 Or run without a global link:
 
 ```bash
-pnpm --filter ./apps/cli forge-cli -- --help
+pnpm --filter ./apps/cli eskala-desk -- --help
 ```
 
 ## npm Trusted Publishing (one-time setup)
 
-Releases publish `@codigoconelmer/forge-cli` from GitHub Actions via
+Releases publish `@eskaladev/desk` from GitHub Actions via
 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). No
 long-lived `NPM_TOKEN` is required for the happy path.
 
@@ -43,7 +43,7 @@ Configure once on npm (package or scope settings → **Trusted Publisher**):
 | -------------------- | ----------------- |
 | Provider             | GitHub Actions    |
 | Organization or user | `elmerjacobo97`   |
-| Repository           | `forge`           |
+| Repository           | `eskala-desk`     |
 | Workflow filename    | `publish-cli.yml` |
 | Environment name     | _(leave empty)_   |
 
@@ -74,9 +74,9 @@ or other feature branches — the workflow rejects tags whose commit is not on
    provenance.
 5. Confirm with:
    ```bash
-   npm install -g @codigoconelmer/forge-cli
-   forge-cli --version
-   forge-cli --help
+   npm install -g @eskaladev/desk
+   eskala-desk --version
+   eskala-desk --help
    ```
 
 Local check before tagging:
@@ -92,18 +92,18 @@ From this monorepo, `init` can read `NEXT_PUBLIC_SUPABASE_URL` and
 equivalents from `apps/web/.env`):
 
 ```bash
-forge-cli init --from-web-env
+eskala-desk init --from-web-env
 # or interactive with detected defaults
-forge-cli init
+eskala-desk init
 # or explicit values
-forge-cli init --url https://project.supabase.co --publishable-key <key>
+eskala-desk init --url https://project.supabase.co --publishable-key <key>
 
-forge-cli login --email you@example.com
-forge-cli whoami
-forge-cli logout
+eskala-desk login --email you@example.com
+eskala-desk whoami
+eskala-desk logout
 ```
 
-Config and session live under `~/.forge/` with `0600` file modes. Config stores
+Config and session live under `~/.eskala-desk/` with `0600` file modes (on first run, existing files under `~/.forge/` are copied once without modifying the originals). Config stores
 the Supabase project URL and publishable key. Session stores user ID plus Node/mobile
 access and refresh tokens; authenticated commands refresh and rotate these
 tokens before database access.
@@ -111,21 +111,21 @@ tokens before database access.
 ## Resources
 
 ```bash
-forge-cli resource create \
+eskala-desk resource create \
   --title "React docs" \
   --url "https://react.dev" \
   --category docs \
   --description "Official React documentation" \
   --tags react,docs
 
-forge-cli resource list
-forge-cli resource list --json
-forge-cli resource get <id> --json
-forge-cli resource update <id> --title "New title"
-forge-cli resource delete <id>
+eskala-desk resource list
+eskala-desk resource list --json
+eskala-desk resource get <id> --json
+eskala-desk resource update <id> --title "New title"
+eskala-desk resource delete <id>
 
 # Backward-compatible alias; shares the same resources table
-forge-cli bookmark list --json
+eskala-desk bookmark list --json
 ```
 
 Categories: `docs` | `git` | `tool` | `article` | `other`.
@@ -137,18 +137,18 @@ Both commands access the same Supabase `resources` rows shown in web `/resources
 ## Notes
 
 ```bash
-forge-cli note add \
+eskala-desk note add \
   --title "Expo SDK 52 router" \
   --content "Use expo-router v4 layout" \
   --tags expo,rn-0.76 \
   --project-id <id>            # optional; omit for a global note
 
-forge-cli note list --q router --tag expo
-forge-cli note list --project-id <id> --json
-forge-cli note get <id> --json
-forge-cli note update <id> --tags ""      # clears the tags
-forge-cli note update <id> --clear-project
-forge-cli note delete <id>
+eskala-desk note list --q router --tag expo
+eskala-desk note list --project-id <id> --json
+eskala-desk note get <id> --json
+eskala-desk note update <id> --tags ""      # clears the tags
+eskala-desk note update <id> --clear-project
+eskala-desk note delete <id>
 ```
 
 `--content` is markdown. Tags are stored lowercase. `list --q` searches title,
@@ -158,12 +158,12 @@ content and exact tag. Notes sync to the Supabase `notes` table (same as the web
 ## Posts
 
 ```bash
-forge-cli post list --status scheduled --from 2027-01-01
-forge-cli post get <id> --json
-forge-cli post create "ripgrep" --account @name --date 2027-01-17 --time 12:30 --scheduled
-forge-cli post create --input post.json --json   # exact captions; "-" reads stdin
-forge-cli post update <id> --date 2027-01-20 --clear music
-forge-cli post delete <id>
+eskala-desk post list --status scheduled --from 2027-01-01
+eskala-desk post get <id> --json
+eskala-desk post create "ripgrep" --account @name --date 2027-01-17 --time 12:30 --scheduled
+eskala-desk post create --input post.json --json   # exact captions; "-" reads stdin
+eskala-desk post update <id> --date 2027-01-20 --clear music
+eskala-desk post delete <id>
 ```
 
 TikTok posts of the web `/posts` calendar. A post is an idea or scheduled;
@@ -174,13 +174,13 @@ and unknown names fail.
 ## Dev Board projects
 
 ```bash
-forge-cli project create --name "Forge"
-forge-cli project create --name "Forge" --description "Dev tools"
-forge-cli project list
-forge-cli project list --json
-forge-cli project get <id>
-forge-cli project update <id> --name "New name"
-forge-cli project delete <id>
+eskala-desk project create --name "Eskala Desk"
+eskala-desk project create --name "Eskala Desk" --description "Dev tools"
+eskala-desk project list
+eskala-desk project list --json
+eskala-desk project get <id>
+eskala-desk project update <id> --name "New name"
+eskala-desk project delete <id>
 ```
 
 `--name` is required on create (1-80). `--description` defaults to `""` (max
@@ -190,36 +190,36 @@ forge-cli project delete <id>
 ## Dev Board tickets
 
 ```bash
-forge-cli ticket create --project-id <projectId> --title "Ship CLI tickets"
-forge-cli ticket create --project-id <projectId> --title "WIP" --column in_progress --priority high
-forge-cli ticket create --project-id <projectId> --title "Plan release" --complexity high --start-date "2026-09-28T21:29:00-06:00" --due-date "2026-10-02T17:00:00-06:00"
-forge-cli ticket create --project-id <projectId> --title "Write meeting recap" --responsible "Alex"
-forge-cli ticket list --project-id <projectId>
-forge-cli ticket list --project-id <projectId> --column todo --json
-forge-cli ticket get <id>
-forge-cli ticket update <id> --title "New title" --priority med
-forge-cli ticket update <id> --complexity medium --start-date "2026-09-28T21:29:00-06:00"
-forge-cli ticket update <id> --clear-complexity --clear-start-date --clear-due-date
-forge-cli ticket update <id> --branch dev/handoff --pr-url "https://github.com/acme/forge/pull/17"
-forge-cli ticket update <id> --responsible "Alex"
-forge-cli ticket update <id> --clear-responsible
-forge-cli ticket update <id> --clear-branch --clear-pr-url
-forge-cli ticket move <id> --column in_progress
-forge-cli ticket move <id> --column validation
-forge-cli ticket move <id> --column review --branch dev/handoff --pr-url "https://github.com/acme/forge/pull/17"
-forge-cli ticket adjust-time <id> --set 1h30m
-forge-cli ticket adjust-time <id> --set-total 20m
-forge-cli ticket adjust-time <id> --remove-last
-forge-cli ticket adjust-time <id> --stop-at now
-forge-cli ticket adjust-time <id> --stop-with 3h
-forge-cli ticket next
-forge-cli ticket next --project-id <projectId> --json
-forge-cli ticket comment <id> --body "Handoff notes" --author agent
-forge-cli ticket comments <id> --json
-forge-cli ticket report
-forge-cli ticket report --days 7 --json
-forge-cli ticket report --column review --column done
-forge-cli ticket delete <id> --json
+eskala-desk ticket create --project-id <projectId> --title "Ship CLI tickets"
+eskala-desk ticket create --project-id <projectId> --title "WIP" --column in_progress --priority high
+eskala-desk ticket create --project-id <projectId> --title "Plan release" --complexity high --start-date "2026-09-28T21:29:00-06:00" --due-date "2026-10-02T17:00:00-06:00"
+eskala-desk ticket create --project-id <projectId> --title "Write meeting recap" --responsible "Alex"
+eskala-desk ticket list --project-id <projectId>
+eskala-desk ticket list --project-id <projectId> --column todo --json
+eskala-desk ticket get <id>
+eskala-desk ticket update <id> --title "New title" --priority med
+eskala-desk ticket update <id> --complexity medium --start-date "2026-09-28T21:29:00-06:00"
+eskala-desk ticket update <id> --clear-complexity --clear-start-date --clear-due-date
+eskala-desk ticket update <id> --branch dev/handoff --pr-url "https://github.com/acme/desk/pull/17"
+eskala-desk ticket update <id> --responsible "Alex"
+eskala-desk ticket update <id> --clear-responsible
+eskala-desk ticket update <id> --clear-branch --clear-pr-url
+eskala-desk ticket move <id> --column in_progress
+eskala-desk ticket move <id> --column validation
+eskala-desk ticket move <id> --column review --branch dev/handoff --pr-url "https://github.com/acme/desk/pull/17"
+eskala-desk ticket adjust-time <id> --set 1h30m
+eskala-desk ticket adjust-time <id> --set-total 20m
+eskala-desk ticket adjust-time <id> --remove-last
+eskala-desk ticket adjust-time <id> --stop-at now
+eskala-desk ticket adjust-time <id> --stop-with 3h
+eskala-desk ticket next
+eskala-desk ticket next --project-id <projectId> --json
+eskala-desk ticket comment <id> --body "Handoff notes" --author agent
+eskala-desk ticket comments <id> --json
+eskala-desk ticket report
+eskala-desk ticket report --days 7 --json
+eskala-desk ticket report --column review --column done
+eskala-desk ticket delete <id> --json
 ```
 
 `--project-id` is required on `create` and `list` and optional on `next`
@@ -304,9 +304,9 @@ row/RPC response mapping. They do not call the live backend.
 
 ## Agent skills
 
-The `forge-*` skills (bookmarks, resources, projects, tickets, weekly) live in the global agent skill directory, not in this repo:
+The `desk-*` skills (notes, posts, projects, prototypes, resources, tickets, weekly, work-log) live in `skills/desk/` and can be installed globally or per-project:
 
-- Source of truth: `~/.agents/skills/forge-<area>/`
-- Claude Code symlinks: `~/.claude/skills/forge-<area>`
+- Source of truth: `~/.agents/skills/desk-<area>/`
+- Claude Code symlinks: `~/.claude/skills/desk-<area>`
 
-They drive the global `forge-cli` binary, so they work from any directory.
+They drive the global `eskala-desk` binary, so they work from any directory.

@@ -46,7 +46,7 @@ export function DeletePostDialog({ post, open, onOpenChange }: DeletePostDialogP
         <DialogHeader>
           <DialogTitle>Delete post?</DialogTitle>
           <DialogDescription>
-            {post ? `"${post.title}" will be permanently removed from Forge.` : null}
+            {post ? `"${post.title}" will be permanently removed from Eskala Desk.` : null}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

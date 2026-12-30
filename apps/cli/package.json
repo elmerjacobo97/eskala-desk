@@ -1,11 +1,11 @@
 {
-  "name": "@codigoconelmer/forge-cli",
-  "version": "0.20.0",
-  "description": "CLI for Forge resources, notes, and Dev Board against Supabase",
+  "name": "@eskaladev/desk",
+  "version": "1.0.0",
+  "description": "CLI for Eskala Desk resources, notes, and Dev Board against Supabase",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "forge-cli": "./bin/forge-cli.js"
+    "eskala-desk": "./bin/eskala-desk.js"
   },
   "files": [
     "bin",
@@ -16,12 +16,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/elmerjacobo97/forge.git",
+    "url": "git+https://github.com/elmerjacobo97/eskala-desk.git",
     "directory": "apps/cli"
   },
-  "homepage": "https://github.com/elmerjacobo97/forge/tree/main/apps/cli#readme",
+  "homepage": "https://github.com/elmerjacobo97/eskala-desk/tree/main/apps/cli#readme",
   "bugs": {
-    "url": "https://github.com/elmerjacobo97/forge/issues"
+    "url": "https://github.com/elmerjacobo97/eskala-desk/issues"
   },
   "engines": {
     "node": ">=20"
@@ -29,7 +29,7 @@
   "scripts": {
     "build": "node ./scripts/build.mjs && tsc --noEmit",
     "check-release-tag": "node ./scripts/check-release-tag.mjs",
-    "forge-cli": "node ./bin/forge-cli.js",
+    "eskala-desk": "node ./bin/eskala-desk.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"
@@ -39,7 +39,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@forge/core": "workspace:*",
+    "@desk/core": "workspace:*",
     "@types/node": "^25.9.3",
     "@vitest/coverage-v8": "^4.1.11",
     "esbuild": "^0.28.2",

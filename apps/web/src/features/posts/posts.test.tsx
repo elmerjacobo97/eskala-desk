@@ -101,7 +101,7 @@ describe("Posts", () => {
 
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith("Link copied."));
     expect(writeText).toHaveBeenCalledWith(
-      `https://forge.elmerjacobo.dev/posts?month=2027-01&post=${post.id}`,
+      `https://desk.eskala.dev/posts?month=2027-01&post=${post.id}`,
     );
   });
 

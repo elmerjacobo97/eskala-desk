@@ -1,7 +1,16 @@
 import { ImageResponse } from "next/og";
 
+import {
+  BRAND_COLORS,
+  BRAND_MARK_ACTIVE_CARD_PATH,
+  BRAND_MARK_CARDS_PATH,
+  BRAND_MARK_VIEW_BOX,
+} from "@/lib/brand-mark";
+
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+
+const MARK_SIZE = 100;
 
 export default function AppleIcon() {
   return new ImageResponse(
@@ -12,39 +21,23 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#1d1d16",
+        background: BRAND_COLORS.canvas,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          position: "relative",
-          width: 92,
-          height: 92,
-          transform: "rotate(45deg)",
-        }}
+      <svg
+        width={MARK_SIZE}
+        height={MARK_SIZE}
+        viewBox={BRAND_MARK_VIEW_BOX}
       >
-        <div
-          style={{
-            position: "absolute",
-            left: 38,
-            top: 8,
-            width: 16,
-            height: 62,
-            background: "#fbfbf9",
-          }}
+        <path
+          fill={BRAND_COLORS.sand}
+          d={BRAND_MARK_ACTIVE_CARD_PATH}
         />
-        <div
-          style={{
-            position: "absolute",
-            left: 14,
-            top: 8,
-            width: 64,
-            height: 18,
-            background: "#fbfbf9",
-          }}
+        <path
+          fill={BRAND_COLORS.ink}
+          d={BRAND_MARK_CARDS_PATH}
         />
-      </div>
+      </svg>
     </div>,
     size,
   );

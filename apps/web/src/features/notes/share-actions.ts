@@ -5,7 +5,7 @@ import {
   shareTokenSchema,
   type DocComment,
   type DocSection,
-} from "@forge/core";
+} from "@desk/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 

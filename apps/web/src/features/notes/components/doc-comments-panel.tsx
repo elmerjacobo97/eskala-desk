@@ -66,9 +66,7 @@ export function DocCommentsPanel({
             strokeWidth={2}
             className="size-4 text-muted-foreground"
           />
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Comments
-          </h2>
+          <h2 className="text-xs font-semibold text-muted-foreground">Comments</h2>
           <Badge
             variant="secondary"
             className="h-4 px-1.5 font-mono text-[10px]"

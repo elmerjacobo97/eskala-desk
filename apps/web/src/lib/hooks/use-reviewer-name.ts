@@ -1,5 +1,6 @@
 import { setCookieValue, useCookieValue } from "@/lib/hooks/use-cookie-value";
 
+// Preserved preference cookie so reviewer names survive the rename.
 const REVIEWER_NAME_COOKIE = "forge_reviewer_name";
 
 function writeName(name: string) {

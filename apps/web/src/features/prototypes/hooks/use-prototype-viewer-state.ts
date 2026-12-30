@@ -2,12 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import type {
-  PrototypeDevice,
-  PrototypeManifest,
-  PrototypeMode,
-  PrototypeTheme,
-} from "@forge/core";
+import type { PrototypeDevice, PrototypeManifest, PrototypeMode, PrototypeTheme } from "@desk/core";
 
 import { buildPrototypeViewerQuery, type PrototypeViewerState } from "../schemas/prototype-filters";
 

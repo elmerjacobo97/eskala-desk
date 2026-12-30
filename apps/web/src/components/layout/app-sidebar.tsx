@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 
-import { ForgeLogo } from "@/components/forge-logo";
+import { DeskLogo } from "@/components/desk-logo";
+import { DeskMark } from "@/components/desk-mark";
+import { EskalaSignature } from "@/components/eskala-signature";
 import { NavMain } from "@/components/layout/nav-main";
 import {
   Sidebar,
@@ -31,22 +33,19 @@ export function AppSidebar({ activePath, version }: AppSidebarProps) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              tooltip="Forge"
+              tooltip="Eskala Desk"
+              className="hover:bg-transparent active:bg-transparent"
               render={
                 <Link
                   href="/"
-                  aria-label="Forge"
+                  aria-label="Eskala Desk"
                   onClick={() => setOpenMobile(false)}
                 />
               }
             >
-              <ForgeLogo />
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-pixel text-base tracking-wide">Forge</span>
-                <span className="truncate font-mono text-[11px] text-muted-foreground">
-                  dev toolkit
-                </span>
-              </div>
+              <DeskLogo className="group-data-[collapsible=icon]:hidden" />
+              {/* The menu button forces 16px on every icon inside it. */}
+              <DeskMark className="mx-auto hidden size-[22px]! group-data-[collapsible=icon]:block" />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -55,9 +54,10 @@ export function AppSidebar({ activePath, version }: AppSidebarProps) {
         <NavMain activePath={activePath} />
       </SidebarContent>
       <SidebarFooter>
-        <span className="w-full px-2 text-center font-mono text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-          v{version}
-        </span>
+        <div className="flex items-center justify-between gap-2 px-1 pb-1 group-data-[collapsible=icon]:hidden">
+          <EskalaSignature />
+          <span className="text-xs tabular-nums text-muted-foreground">v{version}</span>
+        </div>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

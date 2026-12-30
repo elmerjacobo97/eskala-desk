@@ -7,7 +7,7 @@ import {
   prototypeUpdateSchema,
   shareTokenSchema,
   textOverridesSchema,
-} from "@forge/core";
+} from "@desk/core";
 import { z } from "zod";
 
 import { getCurrentUser } from "@/features/auth/server";

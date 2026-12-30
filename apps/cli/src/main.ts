@@ -9,18 +9,19 @@ import { runPrototype } from "./commands/prototype.js";
 import { runResource } from "./commands/resource.js";
 import { runTicket } from "./commands/ticket.js";
 import { runWhoami } from "./commands/whoami.js";
+import { migrateLegacyConfig } from "./config.js";
 import { writeErrorOutput } from "./format.js";
 import { getCliVersion } from "./version.js";
 
-const HELP = `forge-cli — Forge CLI
+const HELP = `eskala-desk — Eskala Desk CLI
 
 Usage:
-  forge-cli --help
-  forge-cli --version
-  forge-cli <command>
+  eskala-desk --help
+  eskala-desk --version
+  eskala-desk <command>
 
 Commands:
-  init      Write Supabase config to ~/.forge/config.json
+  init      Write Supabase config to ~/.eskala-desk/config.json
   login     Sign in with email/password
   logout    Sign out and clear local session
   whoami    Show the authenticated user
@@ -55,6 +56,8 @@ async function main(argv: string[]): Promise<void> {
   }
 
   const [command, ...rest] = args;
+
+  await migrateLegacyConfig();
 
   switch (command) {
     case "init":

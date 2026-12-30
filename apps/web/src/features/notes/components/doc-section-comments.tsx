@@ -1,6 +1,6 @@
 "use client";
 
-import type { DocSection } from "@forge/core";
+import type { DocSection } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Message01Icon } from "@hugeicons/core-free-icons";
 

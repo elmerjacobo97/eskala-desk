@@ -44,7 +44,7 @@ export function KeyboardShortcuts({ open, onOpenChange }: KeyboardShortcutsProps
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>Quick ways to move around Forge.</DialogDescription>
+          <DialogDescription>Quick ways to move around Eskala Desk.</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-1">

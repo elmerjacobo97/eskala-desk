@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { shareTokenSchema } from "@forge/core";
+import { shareTokenSchema } from "@desk/core";
 import { z } from "zod";
 
 import { getCurrentUser } from "@/features/auth/server";

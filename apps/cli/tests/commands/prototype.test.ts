@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Prototype, PrototypeComment } from "@forge/core";
+import type { Prototype, PrototypeComment } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   createAuthedPrototypesService: vi.fn(),
@@ -87,7 +87,7 @@ let stderrChunks: string[];
 beforeEach(async () => {
   vi.clearAllMocks();
   process.exitCode = 0;
-  tempDir = await mkdtemp(join(tmpdir(), "forge-proto-cli-"));
+  tempDir = await mkdtemp(join(tmpdir(), "desk-proto-cli-"));
   stdoutChunks = [];
   stderrChunks = [];
 
@@ -132,8 +132,8 @@ afterEach(async () => {
   await rm(tempDir, { recursive: true, force: true });
 });
 
-describe("forge-cli prototype", () => {
-  it("creates a prototype from a local HTML file and emits JSON with forgeUrl", async () => {
+describe("eskala-desk prototype", () => {
+  it("creates a prototype from a local HTML file and emits JSON with deskUrl", async () => {
     const htmlPath = join(tempDir, "importer.html");
     await writeFile(htmlPath, sampleHtml, "utf8");
 
@@ -159,7 +159,7 @@ describe("forge-cli prototype", () => {
       html: sampleHtml,
     });
     const out = JSON.parse(stdoutChunks.join(""));
-    expect(out.forgeUrl).toContain(`/dev-board/${projectId}/prototypes/${prototypeId}`);
+    expect(out.deskUrl).toContain(`/dev-board/${projectId}/prototypes/${prototypeId}`);
   });
 
   it("rejects creating a prototype whose HTML has an invalid manifest", async () => {

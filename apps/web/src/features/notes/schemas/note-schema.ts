@@ -1,4 +1,4 @@
-import { DOC_KINDS, DOC_STATUSES, resolveDefaultDocStatus } from "@forge/core";
+import { DOC_KINDS, DOC_STATUSES, resolveDefaultDocStatus } from "@desk/core";
 import { z } from "zod";
 
 export const NO_PROJECT = "none";

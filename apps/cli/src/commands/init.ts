@@ -1,12 +1,12 @@
 import { writeConfig } from "../config.js";
 import { getFlagValue, hasFlag, promptSecret, promptText } from "../flags.js";
-import type { ForgeConfig } from "@forge/core";
+import type { DeskConfig } from "@desk/core";
 import { loadConfigFromWebEnv } from "../web-env.js";
 
 const INIT_HELP = `Usage:
-  forge-cli init
-  forge-cli init --from-web-env
-  forge-cli init --url <url> --publishable-key <key>
+  eskala-desk init
+  eskala-desk init --from-web-env
+  eskala-desk init --url <url> --publishable-key <key>
 
 With no flags, prompts interactively. If apps/web/.env.local or apps/web/.env is
 found in the monorepo, values are offered as defaults (press Enter to accept).
@@ -49,7 +49,7 @@ export async function runInit(args: string[]): Promise<void> {
   if (fromWebEnv) {
     if (!webEnv) {
       process.stderr.write(
-        "Could not find apps/web/.env.local or apps/web/.env. Run from the forge monorepo, or pass flags.\n",
+        "Could not find apps/web/.env.local or apps/web/.env. Run from the Eskala Desk monorepo, or pass flags.\n",
       );
       process.exitCode = 1;
       return;
@@ -70,18 +70,18 @@ export async function runInit(args: string[]): Promise<void> {
   if (!url || !anonKey) {
     process.stderr.write(
       "url and publishable key are required.\n" +
-        "Tip: run forge-cli init --from-web-env or pass --url and --publishable-key.\n",
+        "Tip: run eskala-desk init --from-web-env or pass --url and --publishable-key.\n",
     );
     process.exitCode = 1;
     return;
   }
 
-  const config: ForgeConfig = { url, anonKey };
+  const config: DeskConfig = { url, anonKey };
   const path = await writeConfig(config);
   process.stdout.write(
     `Wrote config to ${path}\n` +
       `  url: ${config.url}\n` +
       "  publishableKey: configured\n\n" +
-      "Next: forge-cli login\n",
+      "Next: eskala-desk login\n",
   );
 }

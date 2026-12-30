@@ -1,8 +1,8 @@
 import { createAuthedClient } from "../supabase.js";
-import { throwIfError } from "@forge/core";
+import { throwIfError } from "@desk/core";
 
 const WHOAMI_HELP = `Usage:
-  forge-cli whoami
+  eskala-desk whoami
 
 Shows the currently authenticated Supabase user.
 

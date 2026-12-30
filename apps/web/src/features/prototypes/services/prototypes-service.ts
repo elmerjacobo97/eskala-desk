@@ -10,7 +10,7 @@ import {
   type PrototypeShareOptions,
   type PrototypeSummary,
   type PrototypeUpdateInput,
-} from "@forge/core";
+} from "@desk/core";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 

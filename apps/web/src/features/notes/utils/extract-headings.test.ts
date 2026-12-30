@@ -50,14 +50,14 @@ describe("extractHeadings", () => {
 
   it("strips inline markdown formatting without mangling snake_case identifiers", () => {
     const md = [
-      "## Using `forge-cli` & **Docs** ([guide](https://example.com))",
+      "## Using `eskala-desk` & **Docs** ([guide](https://example.com))",
       "## `get_shared_doc` & add_shared_doc_comment",
     ].join("\n");
 
     expect(extractHeadings(md)).toEqual([
       {
-        id: "using-forge-cli-docs-guide",
-        text: "Using forge-cli & Docs (guide)",
+        id: "using-eskala-desk-docs-guide",
+        text: "Using eskala-desk & Docs (guide)",
         level: 2,
       },
       {

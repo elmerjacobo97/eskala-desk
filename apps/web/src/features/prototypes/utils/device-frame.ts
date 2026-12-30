@@ -1,4 +1,4 @@
-import { PROTOTYPE_DEVICE_DIMENSIONS, type PrototypeDevice } from "@forge/core";
+import { PROTOTYPE_DEVICE_DIMENSIONS, type PrototypeDevice } from "@desk/core";
 
 export interface DeviceFrameSpec {
   width: number;

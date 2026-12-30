@@ -1,4 +1,4 @@
-import { PROTOTYPE_MAX_HTML_BYTES } from "@forge/core";
+import { PROTOTYPE_MAX_HTML_BYTES } from "@desk/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -55,7 +55,7 @@ const validHtml = `<!doctype html><html><head>
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.getCurrentUser.mockResolvedValue({ id: "u1", email: "dev@forge.test", name: "Dev" });
+  mocks.getCurrentUser.mockResolvedValue({ id: "u1", email: "dev@desk.test", name: "Dev" });
 });
 
 describe("prototypes Server Actions", () => {

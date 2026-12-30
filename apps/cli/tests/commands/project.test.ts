@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Project } from "@forge/core";
+import type { Project } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({ enableShare: vi.fn(), disableShare: vi.fn() }));
 
@@ -37,7 +37,7 @@ afterEach(() => {
   process.exitCode = 0;
 });
 
-describe("forge-cli project share", () => {
+describe("eskala-desk project share", () => {
   it("prints the project link when enabled, with the flag before or after the id", async () => {
     await runProject(["share", "p1", "--enable"]);
     expect(mocks.enableShare).toHaveBeenCalledWith("p1", { regenerate: false });

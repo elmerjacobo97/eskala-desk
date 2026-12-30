@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 
+import { EskalaSignature } from "@/components/eskala-signature";
 import { SharedPageHeader } from "@/components/shared/shared-page-header";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
@@ -53,6 +54,9 @@ export function SharedPrototypeView({ prototype, token, initialState }: SharedPr
           shareToken={token}
           fullViewport
         />
+        <footer className="border-t border-border bg-card/60 px-4 py-2 sm:px-6">
+          <EskalaSignature />
+        </footer>
       </div>
       <Toaster
         position="bottom-right"

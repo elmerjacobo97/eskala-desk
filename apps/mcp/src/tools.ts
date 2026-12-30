@@ -1,22 +1,22 @@
 import {
   buildActivityReport,
-  docForgeUrl,
+  docDeskUrl,
   docShareUrl,
   enrichWorkLogs,
   groupActivity,
   parseTicketTimeAdjustInput,
-  postForgeUrl,
-  projectForgeUrl,
+  postDeskUrl,
+  projectDeskUrl,
   projectShareUrl,
-  prototypeForgeUrl,
+  prototypeDeskUrl,
   prototypeShareUrl,
   resolveReportWindow,
-  resourceForgeUrl,
-  ticketForgeUrl,
+  resourceDeskUrl,
+  ticketDeskUrl,
   toPostSummary,
   toTicketSummary,
-  workLogForgeUrl,
-} from "@forge/core";
+  workLogDeskUrl,
+} from "@desk/core";
 import type {
   ActivityReport,
   ColumnId,
@@ -52,30 +52,30 @@ import type {
   WorkLogCreateInput,
   WorkLogListOptions,
   WorkLogUpdateInput,
-} from "@forge/core";
-import type { ForgeServices } from "./services.js";
+} from "@desk/core";
+import type { DeskServices } from "./services.js";
 
-type WithForgeUrl<T> = T & { forgeUrl: string };
+type WithDeskUrl<T> = T & { deskUrl: string };
 
-type WithShareUrls<T> = WithForgeUrl<T> & { shareUrl?: string };
+type WithShareUrls<T> = WithDeskUrl<T> & { shareUrl?: string };
 
 const withProjectUrl = (project: Project): WithShareUrls<Project> => {
   const shareUrl = projectShareUrl(project);
   return {
     ...project,
-    forgeUrl: projectForgeUrl(project),
+    deskUrl: projectDeskUrl(project),
     ...(shareUrl ? { shareUrl } : {}),
   };
 };
 
-const withTicketUrl = (ticket: Ticket): WithForgeUrl<Ticket> => ({
+const withTicketUrl = (ticket: Ticket): WithDeskUrl<Ticket> => ({
   ...ticket,
-  forgeUrl: ticketForgeUrl(ticket),
+  deskUrl: ticketDeskUrl(ticket),
 });
 
-const withResourceUrl = (resource: Resource): WithForgeUrl<Resource> => ({
+const withResourceUrl = (resource: Resource): WithDeskUrl<Resource> => ({
   ...resource,
-  forgeUrl: resourceForgeUrl(resource),
+  deskUrl: resourceDeskUrl(resource),
 });
 
 type WithDocUrls = WithShareUrls<Note>;
@@ -84,19 +84,19 @@ const withDocUrl = (note: Note): WithDocUrls => {
   const shareUrl = docShareUrl(note);
   return {
     ...note,
-    forgeUrl: docForgeUrl(note),
+    deskUrl: docDeskUrl(note),
     ...(shareUrl ? { shareUrl } : {}),
   };
 };
 
-const withWorkLogUrl = (workLog: WorkLog): WithForgeUrl<WorkLog> => ({
+const withWorkLogUrl = (workLog: WorkLog): WithDeskUrl<WorkLog> => ({
   ...workLog,
-  forgeUrl: workLogForgeUrl(workLog),
+  deskUrl: workLogDeskUrl(workLog),
 });
 
-const withPostUrl = (post: Post): WithForgeUrl<Post> => ({
+const withPostUrl = (post: Post): WithDeskUrl<Post> => ({
   ...post,
-  forgeUrl: postForgeUrl(post),
+  deskUrl: postDeskUrl(post),
 });
 
 type WithPrototypeUrls = WithShareUrls<Prototype>;
@@ -105,7 +105,7 @@ const withPrototypeUrl = (prototype: Prototype): WithPrototypeUrls => {
   const shareUrl = prototypeShareUrl(prototype);
   return {
     ...prototype,
-    forgeUrl: prototypeForgeUrl(prototype),
+    deskUrl: prototypeDeskUrl(prototype),
     ...(shareUrl ? { shareUrl } : {}),
   };
 };
@@ -163,7 +163,7 @@ export type NoteUpdateArgs = NoteUpdateInput & {
   removeTags?: string[];
 };
 
-export function createToolHandlers(services: ForgeServices) {
+export function createToolHandlers(services: DeskServices) {
   async function updateNote({
     noteId,
     addTags,
@@ -185,7 +185,7 @@ export function createToolHandlers(services: ForgeServices) {
     addTags,
     removeTags,
     ...fields
-  }: ResourceUpdateArgs): Promise<WithForgeUrl<Resource>> {
+  }: ResourceUpdateArgs): Promise<WithDeskUrl<Resource>> {
     const update: ResourceUpdateInput = fields;
     if (addTags === undefined && removeTags === undefined) {
       return withResourceUrl(await services.resources.update(resourceId, update));
@@ -271,7 +271,7 @@ export function createToolHandlers(services: ForgeServices) {
       ticketId,
     }: {
       ticketId: string;
-    }): Promise<{ ticket: WithForgeUrl<Ticket>; comments: TicketComment[] }> => ({
+    }): Promise<{ ticket: WithDeskUrl<Ticket>; comments: TicketComment[] }> => ({
       ticket: withTicketUrl(await services.board.get(ticketId)),
       comments: await services.board.listComments(ticketId),
     }),
@@ -280,10 +280,10 @@ export function createToolHandlers(services: ForgeServices) {
 
     listResources: (args: ResourceListArgs): Promise<Resource[]> => services.resources.list(args),
 
-    getResource: async ({ resourceId }: { resourceId: string }): Promise<WithForgeUrl<Resource>> =>
+    getResource: async ({ resourceId }: { resourceId: string }): Promise<WithDeskUrl<Resource>> =>
       withResourceUrl(await services.resources.get(resourceId)),
 
-    createResource: async (input: ResourceCreateInput): Promise<WithForgeUrl<Resource>> =>
+    createResource: async (input: ResourceCreateInput): Promise<WithDeskUrl<Resource>> =>
       withResourceUrl(await services.resources.create(input)),
 
     updateResource,
@@ -353,7 +353,7 @@ export function createToolHandlers(services: ForgeServices) {
 
     createTicket: async (
       input: TicketCreateInput,
-    ): Promise<WithForgeUrl<Ticket> & { projectName: string }> => {
+    ): Promise<WithDeskUrl<Ticket> & { projectName: string }> => {
       const project = await services.projects.get(input.projectId);
       const ticket = withTicketUrl(await services.board.create(input));
       return { ...ticket, projectName: project.name };
@@ -361,7 +361,7 @@ export function createToolHandlers(services: ForgeServices) {
 
     moveTicket: async (
       input: { ticketId: string; column: ColumnId } & TicketHandoffFields,
-    ): Promise<WithForgeUrl<Ticket>> =>
+    ): Promise<WithDeskUrl<Ticket>> =>
       withTicketUrl(
         await services.board.move({
           id: input.ticketId,
@@ -373,7 +373,7 @@ export function createToolHandlers(services: ForgeServices) {
     updateTicket: async ({
       ticketId,
       ...fields
-    }: { ticketId: string } & TicketUpdateFields): Promise<WithForgeUrl<Ticket>> =>
+    }: { ticketId: string } & TicketUpdateFields): Promise<WithDeskUrl<Ticket>> =>
       withTicketUrl(await services.board.update(ticketId, ticketUpdateFields(fields))),
 
     deleteTicket: async ({ ticketId }: { ticketId: string }): Promise<{ id: string }> => {
@@ -425,13 +425,13 @@ export function createToolHandlers(services: ForgeServices) {
 
     listWorkLogs: (input: WorkLogListOptions): Promise<WorkLog[]> => services.workLogs.list(input),
 
-    createWorkLog: async (input: WorkLogCreateInput): Promise<WithForgeUrl<WorkLog>> =>
+    createWorkLog: async (input: WorkLogCreateInput): Promise<WithDeskUrl<WorkLog>> =>
       withWorkLogUrl(await services.workLogs.create(input)),
 
     updateWorkLog: async ({
       workLogId,
       ...input
-    }: { workLogId: string } & WorkLogUpdateInput): Promise<WithForgeUrl<WorkLog>> =>
+    }: { workLogId: string } & WorkLogUpdateInput): Promise<WithDeskUrl<WorkLog>> =>
       withWorkLogUrl(await services.workLogs.update(workLogId, input)),
 
     deleteWorkLog: async ({ workLogId }: { workLogId: string }): Promise<{ id: string }> => {
@@ -442,16 +442,16 @@ export function createToolHandlers(services: ForgeServices) {
     listPosts: async (input: PostListOptions): Promise<PostSummary[]> =>
       (await services.posts.list(input)).map(toPostSummary),
 
-    getPost: async ({ postId }: { postId: string }): Promise<WithForgeUrl<Post>> =>
+    getPost: async ({ postId }: { postId: string }): Promise<WithDeskUrl<Post>> =>
       withPostUrl(await services.posts.get(postId)),
 
-    createPost: async (input: PostCreateInput): Promise<WithForgeUrl<Post>> =>
+    createPost: async (input: PostCreateInput): Promise<WithDeskUrl<Post>> =>
       withPostUrl(await services.posts.create(input)),
 
     updatePost: async ({
       postId,
       ...input
-    }: { postId: string } & PostUpdateInput): Promise<WithForgeUrl<Post>> =>
+    }: { postId: string } & PostUpdateInput): Promise<WithDeskUrl<Post>> =>
       withPostUrl(await services.posts.update(postId, input)),
 
     deletePost: async ({ postId }: { postId: string }): Promise<{ id: string }> => {

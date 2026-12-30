@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
+import { EskalaSignature } from "@/components/eskala-signature";
 import { sharedProjectDocPath } from "../utils/shared-project-doc-path";
 import { DocMetaBadges } from "./doc-meta-badges";
 import { SharedPageHeader } from "./shared-page-header";
@@ -12,10 +13,10 @@ export function SharedProjectView({ token, project }: SharedProjectContext) {
   const { name, docs } = project;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SharedPageHeader>Shared project</SharedPageHeader>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <div className="mb-6 space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{name}</h1>
           <p className="text-sm text-muted-foreground">
@@ -56,6 +57,11 @@ export function SharedProjectView({ token, project }: SharedProjectContext) {
           </ul>
         ) : null}
       </main>
+      <footer className="border-t border-border">
+        <div className="mx-auto max-w-5xl px-6 py-4">
+          <EskalaSignature />
+        </div>
+      </footer>
     </div>
   );
 }

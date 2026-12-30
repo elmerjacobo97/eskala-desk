@@ -1,5 +1,5 @@
 import { createAuthedProjectsService } from "../supabase.js";
-import { parseProjectCreateInput, parseProjectUpdateInput } from "@forge/core";
+import { parseProjectCreateInput, parseProjectUpdateInput } from "@desk/core";
 import { getFlagValue, getPositionals, hasFlag, parseShareFlags } from "../flags.js";
 import {
   writeDeletedOutput,
@@ -8,7 +8,7 @@ import {
   writeProjectOutput,
 } from "../format.js";
 const PROJECT_HELP = `Usage:
-  forge-cli project <command> [options]
+  eskala-desk project <command> [options]
 
 Commands:
   create    Create a project
@@ -35,14 +35,14 @@ share options:
   --regenerate                 Replace the link; the previous one stops working
 
 Examples:
-  forge-cli project create --name "Forge"
-  forge-cli project create --name "Forge" --description "Dev tools"
-  forge-cli project list
-  forge-cli project list --json
-  forge-cli project get <id>
-  forge-cli project update <id> --name "New name"
-  forge-cli project share <id> --enable
-  forge-cli project delete <id>
+  eskala-desk project create --name "Eskala Desk"
+  eskala-desk project create --name "Eskala Desk" --description "Dev tools"
+  eskala-desk project list
+  eskala-desk project list --json
+  eskala-desk project get <id>
+  eskala-desk project update <id> --name "New name"
+  eskala-desk project share <id> --enable
+  eskala-desk project delete <id>
 `;
 
 function fail(message: string, json: boolean): void {
@@ -78,7 +78,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing project id.\n\nUsage: forge-cli project get <id>", json);
+    fail("Missing project id.\n\nUsage: eskala-desk project get <id>", json);
     return;
   }
 
@@ -91,7 +91,7 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing project id.\n\nUsage: forge-cli project update <id> [--name …]", json);
+    fail("Missing project id.\n\nUsage: eskala-desk project update <id> [--name …]", json);
     return;
   }
 
@@ -118,7 +118,7 @@ async function runShare(args: string[]): Promise<void> {
   const [id] = getPositionals(args);
   if (!id) {
     fail(
-      "Missing project id.\n\nUsage: forge-cli project share <id> --enable|--disable [--regenerate]",
+      "Missing project id.\n\nUsage: eskala-desk project share <id> --enable|--disable [--regenerate]",
       json,
     );
     return;
@@ -141,7 +141,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing project id.\n\nUsage: forge-cli project delete <id>", json);
+    fail("Missing project id.\n\nUsage: eskala-desk project delete <id>", json);
     return;
   }
 

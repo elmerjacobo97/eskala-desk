@@ -2,6 +2,7 @@ import type { Ticket } from "../types/board";
 import { isTimerColumn, STALE_THRESHOLD_MS } from "../types/board";
 import { formatDuration, runningSegmentMs } from "./timer";
 
+// Preserved storage key so active browser sessions do not re-alert on rename.
 const alertedKey = "forge_devboard:alerted";
 
 export function loadAlertedTickets(): Set<string> {

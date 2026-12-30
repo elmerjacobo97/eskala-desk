@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { shareTokenSchema } from "@forge/core";
+import { shareTokenSchema } from "@desk/core";
 
 import { SharedPrototypeView } from "@/features/prototypes/components/shared-prototype-view";
 import { parsePrototypeViewerState } from "@/features/prototypes/schemas/prototype-filters";

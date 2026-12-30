@@ -1,4 +1,4 @@
-name: Publish forge-cli
+name: Publish eskala-desk
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Build, test, and publish @codigoconelmer/forge-cli
+    name: Build, test, and publish @eskaladev/desk
     runs-on: ubuntu-latest
     defaults:
       run:

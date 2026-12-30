@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { prototypePath } from "@forge/core";
+import { prototypePath } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link01Icon, Message01Icon } from "@hugeicons/core-free-icons";
 
@@ -26,7 +26,10 @@ export function PrototypeCard({ prototype, projectName }: PrototypeCardProps) {
       href={href}
       className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Card className="h-full overflow-hidden pt-0 transition-colors group-hover:border-muted-foreground/50">
+      <Card
+        size="sm"
+        className="h-full overflow-hidden pt-0 transition-colors group-hover:border-muted-foreground/50"
+      >
         <div
           className="relative flex h-36 items-end justify-center gap-3 overflow-hidden border-b border-border bg-muted/40 px-4 pt-4"
           aria-hidden="true"
@@ -49,7 +52,7 @@ export function PrototypeCard({ prototype, projectName }: PrototypeCardProps) {
         </div>
 
         <CardHeader className="gap-1.5 pb-2">
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-start justify-between gap-2">
             <CardTitle className="min-w-0 truncate text-sm font-medium">
               {prototype.title}
             </CardTitle>
@@ -65,7 +68,7 @@ export function PrototypeCard({ prototype, projectName }: PrototypeCardProps) {
           ) : null}
         </CardHeader>
 
-        <CardContent className="flex flex-wrap items-center justify-between gap-2 pt-0 text-xs text-muted-foreground">
+        <CardContent className="flex-row flex-wrap items-center justify-between gap-2 pt-0 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"

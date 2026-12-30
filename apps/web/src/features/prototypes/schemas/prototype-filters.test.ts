@@ -1,4 +1,4 @@
-import type { PrototypeManifest } from "@forge/core";
+import type { PrototypeManifest } from "@desk/core";
 import { describe, expect, it } from "vitest";
 
 import {

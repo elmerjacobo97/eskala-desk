@@ -8,7 +8,7 @@ import {
   type PrototypeMode,
   type PrototypeStatus,
   type PrototypeTheme,
-} from "@forge/core";
+} from "@desk/core";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
   Delete02Icon,

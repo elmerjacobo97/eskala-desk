@@ -1,6 +1,7 @@
-import { createForgeClient } from "@forge/core";
-import type { ForgeConfig } from "@forge/core";
+import { createDeskClient } from "@desk/core";
+import type { DeskConfig } from "@desk/core";
 
+// Keep Durable Object storage keys unchanged so already-connected MCP sessions survive deploys.
 export const REFRESH_TOKEN_KEY = "forge.refreshToken";
 export const ACCESS_TOKEN_KEY = "forge.accessToken";
 export const EXPIRES_AT_KEY = "forge.expiresAt";
@@ -19,8 +20,8 @@ export interface RefreshedSession {
   expiresAt?: number;
 }
 
-export interface ForgeSessionOptions {
-  config: ForgeConfig;
+export interface DeskSessionOptions {
+  config: DeskConfig;
   seedRefreshToken?: string;
   initialAccessToken?: string;
   initialExpiresAt?: number;
@@ -67,11 +68,11 @@ function parseRefreshedSession(value: unknown, nowMs: number): RefreshedSession 
 }
 
 async function refreshWithSdk(
-  config: ForgeConfig,
+  config: DeskConfig,
   refreshToken: string,
   nowMs: number,
 ): Promise<RefreshedSession> {
-  const client = createForgeClient(config);
+  const client = createDeskClient(config);
   const { data, error } = await client.auth.refreshSession({ refresh_token: refreshToken });
   if (error) throw new Error(error.message);
   return parseRefreshedSession(data, nowMs);
@@ -81,7 +82,7 @@ function isUsableToken(accessToken: string | undefined, expiresAt: number, nowMs
   return Boolean(accessToken) && Number.isFinite(expiresAt) && nowMs + REFRESH_BUFFER_MS < expiresAt;
 }
 
-export function createForgeSession(options: ForgeSessionOptions) {
+export function createDeskSession(options: DeskSessionOptions) {
   const now = options.now ?? (() => Date.now());
   const refresh =
     options.refresh ??
@@ -130,7 +131,7 @@ export function createForgeSession(options: ForgeSessionOptions) {
 
     if (candidates.length === 0) {
       throw new Error(
-        "Forge session is missing. Re-authenticate the Forge MCP server in your client (/mcp).",
+        "Eskala Desk session is missing. Re-authenticate the Eskala Desk MCP server in your client (/mcp).",
       );
     }
 
@@ -145,8 +146,8 @@ export function createForgeSession(options: ForgeSessionOptions) {
     }
 
     throw new Error(
-      `Forge session refresh failed: ${errorMessage(lastError)}. ` +
-        "Re-authenticate the Forge MCP server in your client (/mcp).",
+      `Eskala Desk session refresh failed: ${errorMessage(lastError)}. ` +
+        "Re-authenticate the Eskala Desk MCP server in your client (/mcp).",
     );
   }
 
@@ -167,4 +168,4 @@ export function createForgeSession(options: ForgeSessionOptions) {
   return { getAccessToken };
 }
 
-export type ForgeSession = ReturnType<typeof createForgeSession>;
+export type DeskSession = ReturnType<typeof createDeskSession>;

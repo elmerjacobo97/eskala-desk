@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { PROTOTYPE_MAX_HTML_BYTES, type PrototypeSummary } from "@forge/core";
+import { PROTOTYPE_MAX_HTML_BYTES, type PrototypeSummary } from "@desk/core";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

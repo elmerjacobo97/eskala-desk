@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { PROTOTYPE_MAX_HTML_BYTES, utf8ByteLength } from "@forge/core";
+import { PROTOTYPE_MAX_HTML_BYTES, utf8ByteLength } from "@desk/core";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";

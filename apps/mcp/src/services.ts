@@ -1,18 +1,18 @@
 import {
   createActivityService,
+  createDeskClient,
   createDevBoardService,
-  createForgeClient,
   createNotesService,
   createPostsService,
   createProjectsService,
   createPrototypesService,
   createResourcesService,
   createWorkLogsService,
-} from "@forge/core";
-import type { ForgeConfig } from "@forge/core";
+} from "@desk/core";
+import type { DeskConfig } from "@desk/core";
 
-export function createForgeServices(config: ForgeConfig, accessToken: string) {
-  const client = createForgeClient(config, accessToken);
+export function createDeskServices(config: DeskConfig, accessToken: string) {
+  const client = createDeskClient(config, accessToken);
   return {
     projects: createProjectsService({ client }),
     board: createDevBoardService({ client }),
@@ -25,4 +25,4 @@ export function createForgeServices(config: ForgeConfig, accessToken: string) {
   };
 }
 
-export type ForgeServices = ReturnType<typeof createForgeServices>;
+export type DeskServices = ReturnType<typeof createDeskServices>;

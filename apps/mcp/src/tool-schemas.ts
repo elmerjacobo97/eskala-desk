@@ -20,7 +20,7 @@ import {
   workLogCreateSchema,
   workLogKindSchema,
   workLogUpdateSchema,
-} from "@forge/core";
+} from "@desk/core";
 import { z } from "zod";
 
 const projectIdSchema = z.string().trim().min(1, "Project id is required.");

@@ -116,7 +116,7 @@ export function ProjectForm({
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      placeholder="e.g. Forge web app"
+                      placeholder="e.g. Eskala Desk web app"
                       autoComplete="off"
                       aria-invalid={isInvalid}
                     />

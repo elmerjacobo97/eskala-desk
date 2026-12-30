@@ -1,4 +1,4 @@
-import type { ActivityReport, TicketEvent } from "@forge/core";
+import type { ActivityReport, TicketEvent } from "@desk/core";
 import { formatMinutesLabel } from "./format.js";
 
 export function formatEventText(event: TicketEvent): string {

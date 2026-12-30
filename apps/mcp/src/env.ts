@@ -4,6 +4,6 @@ export interface Env {
   SUPABASE_URL: string;
   SUPABASE_PUBLISHABLE_KEY: string;
   ALLOWED_GITHUB_LOGIN: string;
-  /** Optional legacy fallback for clients authorized before Supabase OAuth. */
+  /** Optional legacy fallback kept as FORGE_REFRESH_TOKEN to match deployed Worker secrets. */
   FORGE_REFRESH_TOKEN?: string;
 }

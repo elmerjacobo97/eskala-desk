@@ -1,11 +1,11 @@
 {
-  "name": "@forge/web",
+  "name": "@desk/web",
   "private": true,
-  "version": "2.10.0",
+  "version": "2.11.0",
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm --filter @forge/core build && next build",
+    "build": "pnpm --filter @desk/core build && next build",
     "start": "next start",
     "typegen": "next typegen",
     "test": "vitest run --config tests.config.ts",
@@ -19,7 +19,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@floating-ui/dom": "^1.8.1",
-    "@forge/core": "workspace:*",
+    "@desk/core": "workspace:*",
     "@hugeicons/core-free-icons": "^4.3.5",
     "@hugeicons/react": "^1.1.10",
     "@supabase/ssr": "0.12.7",

@@ -275,7 +275,9 @@ export function TicketOwnerFields({ form, isEdit }: { form: TicketFormApi; isEdi
                 maxLength={120}
                 aria-invalid={isInvalid}
               />
-              <p className="text-xs text-muted-foreground">Text only; not a Forge account.</p>
+              <p className="text-xs text-muted-foreground">
+                Text only; not an Eskala Desk account.
+              </p>
               {isInvalid && <FieldError errors={field.state.meta.errors} />}
             </Field>
           );
@@ -318,7 +320,7 @@ export function TicketOwnerFields({ form, isEdit }: { form: TicketFormApi; isEdi
                     value={field.state.value ?? ""}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="https://github.com/acme/forge/pull/123"
+                    placeholder="https://github.com/acme/desk/pull/123"
                     autoComplete="off"
                     aria-invalid={isInvalid}
                   />

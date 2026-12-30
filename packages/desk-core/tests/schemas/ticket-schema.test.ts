@@ -255,11 +255,11 @@ describe("ticket handoff fields", () => {
     expect(
       parseTicketUpdateInput({
         branch: "spec-17-agent-ticket-loop",
-        prUrl: "https://github.com/acme/forge/pull/17",
+        prUrl: "https://github.com/acme/desk/pull/17",
       }),
     ).toEqual({
       branch: "spec-17-agent-ticket-loop",
-      prUrl: "https://github.com/acme/forge/pull/17",
+      prUrl: "https://github.com/acme/desk/pull/17",
     });
 
     expect(

@@ -185,7 +185,7 @@ export function TicketTimeHistory({
                 </div>
                 <Badge
                   variant="secondary"
-                  className="shrink-0 font-mono"
+                  className="shrink-0 font-mono tabular-nums"
                 >
                   {formatDuration(entry.durationMs)}
                 </Badge>

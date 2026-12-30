@@ -165,9 +165,7 @@ export function PrototypeCommentsPane({
               strokeWidth={2}
               className="size-3.5 text-muted-foreground"
             />
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Comments
-            </span>
+            <span className="text-xs font-medium text-muted-foreground">Comments</span>
             <Badge
               variant="secondary"
               className="h-4 px-1.5 font-mono text-[10px]"

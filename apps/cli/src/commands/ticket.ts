@@ -32,10 +32,10 @@ import {
   type ActivityReport,
   type ColumnId,
   type Ticket,
-} from "@forge/core";
+} from "@desk/core";
 
 const TICKET_HELP = `Usage:
-  forge-cli ticket <command> [options]
+  eskala-desk ticket <command> [options]
 
 Commands:
   create    Create a ticket
@@ -124,35 +124,35 @@ comment options:
   --author <author>            Optional (user | agent, default user)
 
 Examples:
-  forge-cli ticket create --project-id <id> --title "Ship CLI"
-  forge-cli ticket create --project-id <id> --title "WIP" --column in_progress --priority high
-  forge-cli ticket create --project-id <id> --title "Plan release" --complexity high --start-date 2026-09-28T21:29:00-06:00 --due-date 2026-10-02T17:00:00-06:00
-  forge-cli ticket list --project-id <id>
-  forge-cli ticket list --project-id <id> --column todo --json
-  forge-cli ticket get <id>
-  forge-cli ticket update <id> --title "New title"
-  forge-cli ticket update <id> --complexity medium --start-date 2026-09-28T21:29:00-06:00
-  forge-cli ticket update <id> --clear-complexity --clear-start-date --clear-due-date
-  forge-cli ticket update <id> --clear-branch --clear-pr-url
-  forge-cli ticket move <id> --column validation
-  forge-cli ticket move <id> --column review --branch dev/handoff --pr-url https://github.com/acme/forge/pull/17
-  forge-cli ticket adjust-time <id> --set 1h30m
-  forge-cli ticket adjust-time <id> --set-total 20m
-  forge-cli ticket adjust-time <id> --remove-last
-  forge-cli ticket adjust-time <id> --stop-at now
-  forge-cli ticket adjust-time <id> --stop-with 3h
-  forge-cli ticket time-entries <id>
-  forge-cli ticket time-entries <id> --json
-  forge-cli ticket adjust-time <id> --add 45m --date 2026-09-28
-  forge-cli ticket adjust-time <id> --update-entry <entry-id> 1h30m
-  forge-cli ticket adjust-time <id> --delete-entry <entry-id>
-  forge-cli ticket next --json
-  forge-cli ticket comment <id> --body "Moved to review" --author agent
-  forge-cli ticket comments <id> --json
-  forge-cli ticket report
-  forge-cli ticket report --days 7 --json
-  forge-cli ticket report --since 2026-09-04T15:00:00Z --project-id <id>
-  forge-cli ticket delete <id> --json
+  eskala-desk ticket create --project-id <id> --title "Ship CLI"
+  eskala-desk ticket create --project-id <id> --title "WIP" --column in_progress --priority high
+  eskala-desk ticket create --project-id <id> --title "Plan release" --complexity high --start-date 2026-09-28T21:29:00-06:00 --due-date 2026-10-02T17:00:00-06:00
+  eskala-desk ticket list --project-id <id>
+  eskala-desk ticket list --project-id <id> --column todo --json
+  eskala-desk ticket get <id>
+  eskala-desk ticket update <id> --title "New title"
+  eskala-desk ticket update <id> --complexity medium --start-date 2026-09-28T21:29:00-06:00
+  eskala-desk ticket update <id> --clear-complexity --clear-start-date --clear-due-date
+  eskala-desk ticket update <id> --clear-branch --clear-pr-url
+  eskala-desk ticket move <id> --column validation
+  eskala-desk ticket move <id> --column review --branch dev/handoff --pr-url https://github.com/acme/desk/pull/17
+  eskala-desk ticket adjust-time <id> --set 1h30m
+  eskala-desk ticket adjust-time <id> --set-total 20m
+  eskala-desk ticket adjust-time <id> --remove-last
+  eskala-desk ticket adjust-time <id> --stop-at now
+  eskala-desk ticket adjust-time <id> --stop-with 3h
+  eskala-desk ticket time-entries <id>
+  eskala-desk ticket time-entries <id> --json
+  eskala-desk ticket adjust-time <id> --add 45m --date 2026-09-28
+  eskala-desk ticket adjust-time <id> --update-entry <entry-id> 1h30m
+  eskala-desk ticket adjust-time <id> --delete-entry <entry-id>
+  eskala-desk ticket next --json
+  eskala-desk ticket comment <id> --body "Moved to review" --author agent
+  eskala-desk ticket comments <id> --json
+  eskala-desk ticket report
+  eskala-desk ticket report --days 7 --json
+  eskala-desk ticket report --since 2026-09-04T15:00:00Z --project-id <id>
+  eskala-desk ticket delete <id> --json
 `;
 
 function fail(message: string, json: boolean): void {
@@ -194,7 +194,7 @@ async function runList(args: string[]): Promise<void> {
   const projectId = getFlagValue(args, "--project-id")?.trim();
   if (!projectId) {
     fail(
-      "Project id is required (--project-id).\n\nUsage: forge-cli ticket list --project-id <id>",
+      "Project id is required (--project-id).\n\nUsage: eskala-desk ticket list --project-id <id>",
       json,
     );
     return;
@@ -221,7 +221,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket get <id>", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket get <id>", json);
     return;
   }
 
@@ -234,7 +234,7 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket update <id> [--title …]", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket update <id> [--title …]", json);
     return;
   }
 
@@ -280,7 +280,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket delete <id>", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket delete <id>", json);
     return;
   }
 
@@ -353,7 +353,7 @@ async function runTimeEntries(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket time-entries <id> [--json]", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket time-entries <id> [--json]", json);
     return;
   }
 
@@ -375,7 +375,7 @@ async function runComment(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket comment <id> --body <text>", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket comment <id> --body <text>", json);
     return;
   }
 
@@ -397,7 +397,7 @@ async function runComments(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing ticket id.\n\nUsage: forge-cli ticket comments <id>", json);
+    fail("Missing ticket id.\n\nUsage: eskala-desk ticket comments <id>", json);
     return;
   }
 

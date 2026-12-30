@@ -334,7 +334,7 @@ describe("notesService comments & public RPCs", () => {
       kind: "spec",
       status: "in_review",
       tags: ["expo"],
-      projectName: "Forge",
+      projectName: "Eskala Desk",
       updatedAt: row.updated_at,
       commentsEnabled: true,
       comments: [

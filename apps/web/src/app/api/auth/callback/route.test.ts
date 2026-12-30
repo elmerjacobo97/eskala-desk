@@ -31,20 +31,17 @@ beforeEach(() => {
 
 describe("OAuth callback", () => {
   it("exchanges the code and returns to the validated destination", async () => {
-    const request = callbackRequest(
-      "?code=oauth-code",
-      "forge_oauth_redirect=%2Fwork%3Ftab%3Dopen",
-    );
+    const request = callbackRequest("?code=oauth-code", "desk_oauth_redirect=%2Fwork%3Ftab%3Dopen");
 
     const response = await GET(request);
 
     expect(exchangeCodeForSession).toHaveBeenCalledWith("oauth-code");
     expect(response.headers.get("location")).toBe("http://localhost:3000/work?tab=open");
-    expect(response.headers.get("set-cookie")).toContain("forge_oauth_redirect=");
+    expect(response.headers.get("set-cookie")).toContain("desk_oauth_redirect=");
   });
 
   it("falls back to today when the redirect cookie is external", async () => {
-    const request = callbackRequest("?code=oauth-code", "forge_oauth_redirect=%2F%2Fevil.example");
+    const request = callbackRequest("?code=oauth-code", "desk_oauth_redirect=%2F%2Fevil.example");
 
     const response = await GET(request);
 
@@ -94,7 +91,7 @@ describe("OAuth callback", () => {
     const response = await GET(callbackRequest());
 
     expect(response.headers.get("location")).toBe("http://localhost:3000/login?error=oauth_failed");
-    expect(response.headers.get("set-cookie")).toContain("forge_oauth_redirect=");
+    expect(response.headers.get("set-cookie")).toContain("desk_oauth_redirect=");
   });
 
   it("returns a clear failure when the code exchange fails", async () => {
@@ -103,6 +100,6 @@ describe("OAuth callback", () => {
     const response = await GET(callbackRequest());
 
     expect(response.headers.get("location")).toBe("http://localhost:3000/login?error=oauth_failed");
-    expect(response.headers.get("set-cookie")).toContain("forge_oauth_redirect=");
+    expect(response.headers.get("set-cookie")).toContain("desk_oauth_redirect=");
   });
 });

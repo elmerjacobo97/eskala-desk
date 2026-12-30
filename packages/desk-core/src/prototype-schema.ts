@@ -169,6 +169,7 @@ export const prototypeCommentCreateSchema = z.object({
 
 export const sharedPrototypeCommentCreateSchema = prototypeCommentCreateSchema;
 
+// Preserved prototype contract (`forge:*` message types): saved prototypes depend on these literals.
 export const prototypeHostMessageSchema = z.object({
   channel: z.literal(PROTOTYPE_MESSAGE_CHANNEL),
   version: z.literal(PROTOTYPE_CONTRACT_VERSION),

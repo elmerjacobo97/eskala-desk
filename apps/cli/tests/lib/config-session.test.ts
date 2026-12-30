@@ -5,9 +5,9 @@ import { parseSession } from "../../src/session.js"
 describe("Supabase config and session parsing", () => {
   it("normalizes the backend URL", () => {
     expect(
-      parseConfig({ url: " https://forge.supabase.co/ ", anonKey: " anon " }),
+      parseConfig({ url: " https://desk.supabase.co/ ", anonKey: " anon " }),
     ).toEqual({
-      url: "https://forge.supabase.co",
+      url: "https://desk.supabase.co",
       anonKey: "anon",
     })
   })

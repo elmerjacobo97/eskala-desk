@@ -1,9 +1,9 @@
 import {
   PROTOTYPE_MAX_HTML_BYTES,
   PrototypeConflictError,
-  prototypeForgeUrl,
+  prototypeDeskUrl,
   prototypeShareUrl,
-} from "@forge/core";
+} from "@desk/core";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
@@ -16,7 +16,7 @@ import {
 } from "../src/tool-schemas.js";
 import { createToolHandlers } from "../src/tools.js";
 import {
-  asForgeServices,
+  asDeskServices,
   createMockServices,
   prototype,
   prototypeComment,
@@ -97,7 +97,7 @@ describe("prototype tool schemas", () => {
 });
 
 describe("prototype tool handlers", () => {
-  it("attaches forgeUrl and shareUrl and forwards all prototype operations", async () => {
+  it("attaches deskUrl and shareUrl and forwards all prototype operations", async () => {
     const services = createMockServices();
     const token = "a".repeat(48);
     const proto = prototype("pr1", {
@@ -120,10 +120,10 @@ describe("prototype tool handlers", () => {
       resolvedAt: "2026-12-29T13:00:00.000Z",
     });
 
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
     const expectedWithUrls = {
       ...proto,
-      forgeUrl: prototypeForgeUrl(proto),
+      deskUrl: prototypeDeskUrl(proto),
       shareUrl: prototypeShareUrl(proto),
     };
 
@@ -142,7 +142,7 @@ describe("prototype tool handlers", () => {
     await expect(handlers.sharePrototype({ prototypeId: "pr1", enabled: false })).resolves.toEqual({
       ...proto,
       sharedAt: null,
-      forgeUrl: prototypeForgeUrl(proto),
+      deskUrl: prototypeDeskUrl(proto),
     });
     await expect(
       handlers.listPrototypeComments({ prototypeId: "pr1", status: "open" }),

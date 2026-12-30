@@ -1,15 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   createDevBoardService,
-  createForgeClient,
+  createDeskClient,
   createNotesService,
   createPostsService,
   createProjectsService,
   createPrototypesService,
   createResourcesService,
   createWorkLogsService,
-} from "@forge/core";
-import type { ForgeConfig, ForgeSession } from "@forge/core";
+} from "@desk/core";
+import type { DeskConfig, DeskSession } from "@desk/core";
 import { readConfig } from "./config.js";
 import { readSession, writeSession } from "./session.js";
 
@@ -32,7 +32,7 @@ function parseAuthSession(
   value: unknown,
   context: string,
   fallbackRefreshToken?: string,
-): ForgeSession {
+): DeskSession {
   const record = asRecord(value, context);
   const user = asRecord(record.user, context);
   const session = asRecord(record.session, context);
@@ -46,27 +46,27 @@ function parseAuthSession(
   };
 }
 
-export async function requireConfig(): Promise<ForgeConfig> {
+export async function requireConfig(): Promise<DeskConfig> {
   const config = await readConfig();
   if (!config) {
-    throw new Error("No config found. Run: forge-cli init --from-web-env  (or forge-cli init)");
+    throw new Error("No config found. Run: eskala-desk init --from-web-env  (or eskala-desk init)");
   }
   return config;
 }
 
-export async function requireSession(): Promise<ForgeSession> {
+export async function requireSession(): Promise<DeskSession> {
   const session = await readSession();
-  if (!session) throw new Error("Not logged in. Run: forge-cli login");
+  if (!session) throw new Error("Not logged in. Run: eskala-desk login");
   return session;
 }
 
-export function createClient(config: ForgeConfig, accessToken?: string): SupabaseClient {
-  return createForgeClient(config, accessToken);
+export function createClient(config: DeskConfig, accessToken?: string): SupabaseClient {
+  return createDeskClient(config, accessToken);
 }
 
 export async function createAuthedClient(): Promise<{
-  config: ForgeConfig;
-  session: ForgeSession;
+  config: DeskConfig;
+  session: DeskSession;
   client: SupabaseClient;
 }> {
   const config = await requireConfig();
@@ -118,10 +118,10 @@ export async function createAuthedPrototypesService() {
 }
 
 export async function createEmailPasswordSession(params: {
-  config: ForgeConfig;
+  config: DeskConfig;
   email: string;
   password: string;
-}): Promise<ForgeSession> {
+}): Promise<DeskSession> {
   const client = createClient(params.config);
   const { data, error } = await client.auth.signInWithPassword({
     email: params.email,

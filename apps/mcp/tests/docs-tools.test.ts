@@ -1,4 +1,4 @@
-import { docForgeUrl, docShareUrl, projectShareUrl } from "@forge/core";
+import { docDeskUrl, docShareUrl, projectShareUrl } from "@desk/core";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
@@ -15,7 +15,7 @@ import {
   updateNoteInput,
 } from "../src/tool-schemas.js";
 import { createToolHandlers } from "../src/tools.js";
-import { asForgeServices, createMockServices, docComment, note, project } from "./helpers/mock-services.js";
+import { asDeskServices, createMockServices, docComment, note, project } from "./helpers/mock-services.js";
 
 const projectId = "92acfbba-6bc4-456a-96eb-965ce5b090fd";
 const commentId = "c1111111-1111-4111-8111-111111111111";
@@ -68,13 +68,13 @@ describe("doc tool handlers", () => {
     services.notes.create.mockResolvedValue(spec);
     services.notes.update.mockResolvedValue(spec);
     services.notes.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.listDocs({ kind: "spec", status: "draft" })).resolves.toEqual([spec]);
     await expect(handlers.listNotes({ kind: "spec", status: "draft" })).resolves.toEqual([spec]);
     expect(services.notes.list).toHaveBeenCalledTimes(2);
 
-    const specWithUrl = { ...spec, forgeUrl: docForgeUrl(spec) };
+    const specWithUrl = { ...spec, deskUrl: docDeskUrl(spec) };
     await expect(handlers.getDoc({ noteId: "n1" })).resolves.toEqual(specWithUrl);
     await expect(handlers.getNote({ noteId: "n1" })).resolves.toEqual(specWithUrl);
 
@@ -109,14 +109,14 @@ describe("doc tool handlers", () => {
     const unshared = note("n1", { shareToken: "a".repeat(48), sharedAt: null });
     services.notes.enableShare.mockResolvedValue(shared);
     services.notes.disableShare.mockResolvedValue(unshared);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const sharedWithUrls = {
       ...shared,
-      forgeUrl: docForgeUrl(shared),
+      deskUrl: docDeskUrl(shared),
       shareUrl: docShareUrl(shared),
     };
-    const unsharedWithUrl = { ...unshared, forgeUrl: docForgeUrl(unshared) };
+    const unsharedWithUrl = { ...unshared, deskUrl: docDeskUrl(unshared) };
 
     await expect(handlers.shareDoc({ noteId: "n1", enabled: true })).resolves.toEqual(
       sharedWithUrls,
@@ -146,7 +146,7 @@ describe("doc tool handlers", () => {
     };
     services.projects.enableShare.mockResolvedValue(shared);
     services.projects.disableShare.mockResolvedValue({ ...shared, sharedAt: null });
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.shareProject({ projectId: "p1", enabled: true })).resolves.toMatchObject({
       shareUrl: projectShareUrl(shared),
@@ -163,7 +163,7 @@ describe("doc tool handlers", () => {
     const resolved = docComment(commentId, { resolvedAt: "2026-12-17T13:00:00.000Z" });
     services.notes.listComments.mockResolvedValue([comment]);
     services.notes.resolveComment.mockResolvedValueOnce(resolved).mockResolvedValueOnce(comment);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.listDocComments({ noteId: "n1" })).resolves.toEqual([comment]);
     expect(services.notes.listComments).toHaveBeenCalledWith("n1");

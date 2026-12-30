@@ -40,7 +40,7 @@ import type {
   Ticket,
   TicketComment,
   TicketTimeEntry,
-} from "@forge/core";
+} from "@desk/core";
 
 const sampleTicket: Ticket = {
   id: "t1",
@@ -56,7 +56,7 @@ const sampleTicket: Ticket = {
   isPaused: false,
   lastMovedAt: "2026-07-18T13:00:00.000Z",
   branch: "spec-17-agent-ticket-loop",
-  prUrl: "https://github.com/acme/forge/pull/17",
+  prUrl: "https://github.com/acme/desk/pull/17",
   responsibleName: "Ada Lovelace",
   complexity: "high",
   startDate: "2026-09-28T21:29:00.000Z",
@@ -83,19 +83,19 @@ const sampleTimeEntries: TicketTimeEntry[] = [
 
 const sampleNextContext: NextTicketContext = {
   ticket: sampleTicket,
-  project: { id: "p1", name: "Forge" },
+  project: { id: "p1", name: "Eskala Desk" },
   comments: [sampleComment],
   inProgress: [
     {
       ticket: { ...sampleTicket, id: "t2", column: "in_progress" },
-      project: { id: "p1", name: "Forge" },
+      project: { id: "p1", name: "Eskala Desk" },
     },
   ],
 };
 
 const sampleProject: Project = {
   id: "p1",
-  name: "Forge",
+  name: "Eskala Desk",
   description: "Dev tools",
   shareToken: null,
   sharedAt: null,
@@ -178,7 +178,7 @@ describe("formatTicketText", () => {
   it("renders branch and prUrl, with (none) when empty", () => {
     expect(formatTicketText(sampleTicket)).toContain("branch:      spec-17-agent-ticket-loop");
     expect(formatTicketText(sampleTicket)).toContain(
-      "prUrl:       https://github.com/acme/forge/pull/17",
+      "prUrl:       https://github.com/acme/desk/pull/17",
     );
 
     const cleared = formatTicketText({
@@ -220,7 +220,7 @@ describe("ticket JSON formatters", () => {
     const parsed = JSON.parse(formatTicketJson(sampleTicket)) as Ticket;
     expect(parsed).toEqual({
       ...sampleTicket,
-      forgeUrl: "https://forge.elmerjacobo.dev/dev-board/p1",
+      deskUrl: "https://desk.eskala.dev/dev-board/p1",
     });
   });
 
@@ -229,7 +229,7 @@ describe("ticket JSON formatters", () => {
     expect(parsed).toEqual([
       {
         ...sampleTicket,
-        forgeUrl: "https://forge.elmerjacobo.dev/dev-board/p1",
+        deskUrl: "https://desk.eskala.dev/dev-board/p1",
       },
     ]);
   });
@@ -270,7 +270,7 @@ describe("formatNextContextText", () => {
     const text = formatNextContextText(sampleNextContext);
     expect(text).toContain("ticket:      t1");
     expect(text).toContain("title:       Ship CLI tickets");
-    expect(text).toContain("project:     Forge (p1)");
+    expect(text).toContain("project:     Eskala Desk (p1)");
     expect(text).toContain("priority:    high");
     expect(text).toContain("responsible: Ada Lovelace");
     expect(text).toContain("complexity:  high");
@@ -350,7 +350,7 @@ describe("formatProjectText", () => {
   it("renders id, name, description, and createdAt", () => {
     const text = formatProjectText(sampleProject);
     expect(text).toContain("id:          p1");
-    expect(text).toContain("name:        Forge");
+    expect(text).toContain("name:        Eskala Desk");
     expect(text).toContain("description: Dev tools");
     expect(text).toContain("createdAt:   2026-07-19T08:00:00.000Z");
   });
@@ -381,7 +381,7 @@ describe("project JSON formatters", () => {
     const parsed = JSON.parse(formatProjectJson(sampleProject)) as Project;
     expect(parsed).toEqual({
       ...sampleProject,
-      forgeUrl: "https://forge.elmerjacobo.dev/dev-board/p1",
+      deskUrl: "https://desk.eskala.dev/dev-board/p1",
     });
   });
 
@@ -390,7 +390,7 @@ describe("project JSON formatters", () => {
     expect(parsed).toEqual([
       {
         ...sampleProject,
-        forgeUrl: "https://forge.elmerjacobo.dev/dev-board/p1",
+        deskUrl: "https://desk.eskala.dev/dev-board/p1",
       },
     ]);
   });
@@ -402,7 +402,7 @@ describe("formatResourceText", () => {
     expect(text).toContain("id:          r1");
     expect(text).toContain("title:       React docs");
     expect(text).toContain("url:         https://react.dev");
-    expect(text).toContain("forge:       https://forge.elmerjacobo.dev/resources?q=React%20docs");
+    expect(text).toContain("desk:        https://desk.eskala.dev/resources?q=React%20docs");
     expect(text).toContain("category:    docs");
     expect(text).toContain("tags:        react, docs");
   });
@@ -417,12 +417,12 @@ describe("formatResourceListText", () => {
 describe("resource JSON formatters", () => {
   it("emits parseable resource JSON", () => {
     const parsed = JSON.parse(formatResourceJson(sampleResource)) as Resource;
-    expect(parsed).toEqual({ ...sampleResource, forgeUrl: expect.any(String) });
+    expect(parsed).toEqual({ ...sampleResource, deskUrl: expect.any(String) });
   });
 
   it("emits a parseable resource array", () => {
     const parsed = JSON.parse(formatResourceListJson([sampleResource])) as Resource[];
-    expect(parsed).toEqual([{ ...sampleResource, forgeUrl: expect.any(String) }]);
+    expect(parsed).toEqual([{ ...sampleResource, deskUrl: expect.any(String) }]);
   });
 });
 
@@ -431,7 +431,7 @@ describe("formatNoteText", () => {
     const text = formatNoteText(sampleNote);
     expect(text).toContain("id:          n1");
     expect(text).toContain("title:       Expo SDK 52 router");
-    expect(text).toContain("forge:       https://forge.elmerjacobo.dev/docs?doc=n1");
+    expect(text).toContain("desk:        https://desk.eskala.dev/docs?doc=n1");
     expect(text).toContain("projectId:   p1");
     expect(text).toContain("tags:        expo, rn-0.76");
     expect(text.endsWith("content:\nUse expo-router v4 layout.")).toBe(true);
@@ -454,7 +454,7 @@ describe("note JSON formatters", () => {
   it("emits parseable note JSON", () => {
     expect(JSON.parse(formatNoteJson(sampleNote)) as Note).toEqual({
       ...sampleNote,
-      forgeUrl: "https://forge.elmerjacobo.dev/docs?doc=n1",
+      deskUrl: "https://desk.eskala.dev/docs?doc=n1",
     });
   });
 
@@ -462,7 +462,7 @@ describe("note JSON formatters", () => {
     expect(JSON.parse(formatNoteListJson([sampleNote])) as Note[]).toEqual([
       {
         ...sampleNote,
-        forgeUrl: "https://forge.elmerjacobo.dev/docs?doc=n1",
+        deskUrl: "https://desk.eskala.dev/docs?doc=n1",
       },
     ]);
   });
@@ -487,7 +487,7 @@ describe("formatWorkLogText / JSON", () => {
     expect(text).toContain("id:           wl-1");
     expect(text).toContain("kind:         meeting");
     expect(text).toContain("summary:      Weekly sync");
-    expect(text).toContain("forge:        https://forge.elmerjacobo.dev/work-log?week=2026-12-16");
+    expect(text).toContain("desk:         https://desk.eskala.dev/work-log?week=2026-12-16");
     expect(text).toContain("duration:     45m");
     expect(text).toContain("participants: alice, bob");
     expect(text).toContain("notes:\nAgreed on next milestones.");
@@ -497,7 +497,7 @@ describe("formatWorkLogText / JSON", () => {
     expect(formatWorkLogListText([])).toBe("No work logs.");
     const expected = {
       ...sampleWorkLog,
-      forgeUrl: "https://forge.elmerjacobo.dev/work-log?week=2026-12-16",
+      deskUrl: "https://desk.eskala.dev/work-log?week=2026-12-16",
     };
     expect(JSON.parse(formatWorkLogJson(sampleWorkLog))).toEqual(expected);
     expect(JSON.parse(formatWorkLogListJson([sampleWorkLog]))).toEqual([expected]);

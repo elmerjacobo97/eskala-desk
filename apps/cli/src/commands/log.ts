@@ -2,8 +2,8 @@ import {
   parseWorkLogCreateInput,
   parseWorkLogUpdateInput,
   WORK_LOG_KINDS,
-} from "@forge/core";
-import type { WorkLogKind, WorkLogListOptions } from "@forge/core";
+} from "@desk/core";
+import type { WorkLogKind, WorkLogListOptions } from "@desk/core";
 import {
   getFlagValue,
   getPositionals,
@@ -21,7 +21,7 @@ import {
 import { createAuthedWorkLogsService } from "../supabase.js";
 
 const LOG_HELP = `Usage:
-  forge-cli log <command> [options]
+  eskala-desk log <command> [options]
 
 Commands:
   add       Add a work log entry
@@ -64,10 +64,10 @@ update options (at least one):
   --at <iso>
 
 Examples:
-  forge-cli log add "Weekly sync" --kind meeting --duration 30m --participants alice,bob
-  forge-cli log list --from 2026-12-14T00:00:00Z --kind meeting --json
-  forge-cli log update <id> --add-participants carlos --duration 45m
-  forge-cli log delete <id>
+  eskala-desk log add "Weekly sync" --kind meeting --duration 30m --participants alice,bob
+  eskala-desk log list --from 2026-12-14T00:00:00Z --kind meeting --json
+  eskala-desk log update <id> --add-participants carlos --duration 45m
+  eskala-desk log delete <id>
 `;
 
 function fail(message: string, json: boolean): void {
@@ -181,7 +181,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing work log id.\n\nUsage: forge-cli log get <id>", json);
+    fail("Missing work log id.\n\nUsage: eskala-desk log get <id>", json);
     return;
   }
 
@@ -193,7 +193,7 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing work log id.\n\nUsage: forge-cli log update <id> [--summary …]", json);
+    fail("Missing work log id.\n\nUsage: eskala-desk log update <id> [--summary …]", json);
     return;
   }
 
@@ -240,7 +240,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing work log id.\n\nUsage: forge-cli log delete <id>", json);
+    fail("Missing work log id.\n\nUsage: eskala-desk log delete <id>", json);
     return;
   }
 

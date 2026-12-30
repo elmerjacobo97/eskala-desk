@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { postForgeUrl } from "@forge/core";
+import { postDeskUrl } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link01Icon, PencilEdit01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
@@ -50,7 +50,7 @@ function CopyLinkButton({ post }: { post: Post }) {
     <Button
       size="sm"
       variant="outline"
-      onClick={() => void copyWithToast("Link", postForgeUrl(post))}
+      onClick={() => void copyWithToast("Link", postDeskUrl(post))}
     >
       <HugeiconsIcon
         icon={copied ? Tick02Icon : Link01Icon}

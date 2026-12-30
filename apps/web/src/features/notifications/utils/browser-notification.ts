@@ -3,6 +3,7 @@ import type { AppNotification } from "../types";
 
 export type BrowserNotificationStatus = NotificationPermission | "unsupported";
 
+// Preserved preference cookie so notification mute state survives the rename.
 const MUTED_COOKIE = "forge_browser_alerts_muted";
 
 export function getBrowserNotificationPermission(): BrowserNotificationStatus {
@@ -35,7 +36,7 @@ export async function requestBrowserNotificationPermission(): Promise<BrowserNot
 
 /**
  * Displays a native OS/browser notification only when the user has opted in,
- * has not muted alerts locally, and the Forge tab is currently hidden.
+ * has not muted alerts locally, and the Eskala Desk tab is currently hidden.
  */
 export function showBrowserNotification(
   notification: AppNotification,

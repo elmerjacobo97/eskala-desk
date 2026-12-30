@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createPostsService, DOC_KINDS } from "@forge/core";
+import { createPostsService, DOC_KINDS } from "@desk/core";
 import { z } from "zod";
 
 import { COLUMNS } from "@/features/dev-board/types/board";

@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const list = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: vi.fn() }));
-vi.mock("@forge/core", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@forge/core")>()),
+vi.mock("@desk/core", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@desk/core")>()),
   createPostsService: () => ({ list }),
 }));
 

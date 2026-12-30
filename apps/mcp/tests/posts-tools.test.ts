@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { postForgeUrl } from "@forge/core";
+import { postDeskUrl } from "@desk/core";
 import {
   createPostInput,
   listPostsInput,
@@ -8,7 +8,7 @@ import {
   updatePostInput,
 } from "../src/tool-schemas.js";
 import { createToolHandlers } from "../src/tools.js";
-import { asForgeServices, createMockServices, post } from "./helpers/mock-services.js";
+import { asDeskServices, createMockServices, post } from "./helpers/mock-services.js";
 
 const account = "@elmerjacobo.dev";
 
@@ -50,7 +50,7 @@ describe("post handlers", () => {
   it("lists summaries without the long texts", async () => {
     const services = createMockServices();
     services.posts.list.mockResolvedValue([post("p-1", { notes: "long" })]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const [summary] = await handlers.listPosts({ status: "scheduled" });
     expect(services.posts.list).toHaveBeenCalledWith({ status: "scheduled" });
@@ -62,12 +62,12 @@ describe("post handlers", () => {
   it("gets, creates, updates, and deletes through the posts service", async () => {
     const services = createMockServices();
     const entry = post("p-1");
-    const entryWithUrl = { ...entry, forgeUrl: postForgeUrl(entry) };
+    const entryWithUrl = { ...entry, deskUrl: postDeskUrl(entry) };
     services.posts.get.mockResolvedValue(entry);
     services.posts.create.mockResolvedValue(entry);
     services.posts.update.mockResolvedValue(entry);
     services.posts.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.getPost({ postId: "p-1" })).resolves.toEqual(entryWithUrl);
     await expect(handlers.createPost({ title: "ripgrep", account })).resolves.toEqual(entryWithUrl);

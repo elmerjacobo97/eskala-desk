@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 function loginErrorResponse(requestUrl: string, error: string): NextResponse {
   const response = NextResponse.redirect(new URL(`/login?error=${error}`, requestUrl));
-  response.cookies.delete("forge_oauth_redirect");
+  response.cookies.delete("desk_oauth_redirect");
   return response;
 }
 
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   if (oauthError) return loginErrorResponse(request.url, "github_cancelled");
   if (!code) return loginErrorResponse(request.url, "oauth_failed");
 
-  const redirectPath = safeRedirectPath(request.cookies.get("forge_oauth_redirect")?.value);
+  const redirectPath = safeRedirectPath(request.cookies.get("desk_oauth_redirect")?.value);
   const successResponse = NextResponse.redirect(new URL(redirectPath, request.url));
   const supabase = await createSupabaseServerClient();
 
@@ -34,6 +34,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return loginErrorResponse(request.url, "github_email_unverified");
   }
 
-  successResponse.cookies.delete("forge_oauth_redirect");
+  successResponse.cookies.delete("desk_oauth_redirect");
   return successResponse;
 }

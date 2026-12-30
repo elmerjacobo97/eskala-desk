@@ -1,4 +1,4 @@
-import { REVIEW_STATUSES, type ReviewStatus } from "@forge/core";
+import { REVIEW_STATUSES, type ReviewStatus } from "@desk/core";
 
 export { REVIEW_STATUSES, type ReviewStatus };
 

@@ -5,7 +5,7 @@ import {
   formatReportText,
   writeReportOutput,
 } from "../../src/report-format.js";
-import type { ActivityReport, Ticket, TicketComment, TicketEvent } from "@forge/core";
+import type { ActivityReport, Ticket, TicketComment, TicketEvent } from "@desk/core";
 
 const sampleTicket: Ticket = {
   id: "t1",
@@ -52,7 +52,7 @@ const sampleReport: ActivityReport = {
   tickets: [
     {
       ticket: sampleTicket,
-      project: { id: "p1", name: "Forge" },
+      project: { id: "p1", name: "Eskala Desk" },
       events: [sampleEvent],
       comments: [sampleComment],
     },
@@ -79,7 +79,7 @@ describe("formatReportText", () => {
     expect(text).toContain(
       "Window: 2026-09-04T21:00:00.000Z -> 2026-09-11T21:00:00.000Z (7 day(s))",
     );
-    expect(text).toContain("Forge - Ship CLI tickets [validation]");
+    expect(text).toContain("Eskala Desk - Ship CLI tickets [validation]");
     expect(text).toContain("  - 2026-09-08T10:00:00.000Z moved todo -> in_progress");
     expect(text).toContain("  - 2026-09-08T11:00:00.000Z [agent] Implemented; tests green");
   });
@@ -113,7 +113,7 @@ describe("formatReportText", () => {
         {
           id: "wl-1",
           projectId: "p1",
-          project: { id: "p1", name: "Forge" },
+          project: { id: "p1", name: "Eskala Desk" },
           summary: "Architecture sync",
           kind: "meeting",
           durationMinutes: 45,
@@ -126,7 +126,7 @@ describe("formatReportText", () => {
       ],
     });
     expect(text).toContain("Work Logs:");
-    expect(text).toContain("Forge");
+    expect(text).toContain("Eskala Desk");
     expect(text).toContain("[meeting]");
     expect(text).toContain("Architecture sync");
     expect(text).toContain("45m");

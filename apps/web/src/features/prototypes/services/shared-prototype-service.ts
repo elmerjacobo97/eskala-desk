@@ -5,7 +5,7 @@ import {
   type PrototypeComment,
   type SharedPrototype,
   type SharedPrototypeCommentInput,
-} from "@forge/core";
+} from "@desk/core";
 import { createClient } from "@supabase/supabase-js";
 
 import { supabaseEnv } from "@/lib/supabase/config";

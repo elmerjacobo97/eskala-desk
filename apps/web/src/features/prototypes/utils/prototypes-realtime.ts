@@ -1,4 +1,4 @@
-import { prototypeDeviceSchema, prototypeStatusSchema } from "@forge/core";
+import { prototypeDeviceSchema, prototypeStatusSchema } from "@desk/core";
 import { z } from "zod";
 
 export const PROTOTYPE_EVENT = "prototypes:prototype";

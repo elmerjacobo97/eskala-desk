@@ -25,7 +25,7 @@ beforeEach(() => {
   createSupabaseServerClient.mockResolvedValue({
     auth: { signInWithOAuth, signInWithPassword, signOut },
   });
-  process.env.NEXT_PUBLIC_APP_URL = "https://forge.example";
+  process.env.NEXT_PUBLIC_APP_URL = "https://desk.example";
   signInWithOAuth.mockResolvedValue({
     data: { url: "https://hacenycunvzfvvnqcvpo.supabase.co/auth/v1/authorize" },
     error: null,
@@ -47,8 +47,8 @@ describe("signInAction", () => {
   it("signs in and redirects only to a safe internal path", async () => {
     const credentials = { email: "dev@example.com", password: "long-password" };
 
-    await expect(signInAction(credentials, "/notes?projectId=forge")).rejects.toThrow(
-      "REDIRECT:/notes?projectId=forge",
+    await expect(signInAction(credentials, "/notes?projectId=desk")).rejects.toThrow(
+      "REDIRECT:/notes?projectId=desk",
     );
 
     expect(signInWithPassword).toHaveBeenCalledWith(credentials);
@@ -82,12 +82,12 @@ describe("signInWithGitHubAction", () => {
     expect(signInWithOAuth).toHaveBeenCalledWith({
       provider: "github",
       options: {
-        redirectTo: "https://forge.example/api/auth/callback",
+        redirectTo: "https://desk.example/api/auth/callback",
         skipBrowserRedirect: true,
       },
     });
     expect(cookieStore.set).toHaveBeenCalledWith(
-      "forge_oauth_redirect",
+      "desk_oauth_redirect",
       "/tickets?filter=open",
       expect.objectContaining({ httpOnly: true, sameSite: "lax", path: "/", maxAge: 600 }),
     );
@@ -96,7 +96,7 @@ describe("signInWithGitHubAction", () => {
   it("uses the safe default redirect for an external destination", async () => {
     await expect(signInWithGitHubAction("//evil.example")).rejects.toThrow();
     expect(cookieStore.set).toHaveBeenCalledWith(
-      "forge_oauth_redirect",
+      "desk_oauth_redirect",
       "/today",
       expect.any(Object),
     );

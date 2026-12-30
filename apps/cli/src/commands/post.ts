@@ -8,8 +8,8 @@ import {
   POST_STATUSES,
   postDateSchema,
   postStatusSchema,
-} from "@forge/core";
-import type { PostFields, PostListOptions } from "@forge/core";
+} from "@desk/core";
+import type { PostFields, PostListOptions } from "@desk/core";
 import { getFlagValue, getPositionals, hasFlag, parseListOptions } from "../flags.js";
 import {
   writeDeletedOutput,
@@ -50,7 +50,7 @@ const FIELD_FLAGS = Object.keys(FIELD_BY_FLAG) as FieldFlag[];
 const NUMBER_FLAGS: ReadonlySet<FieldFlag> = new Set(["views", "likes", "comments", "shares"]);
 
 const POST_HELP = `Usage:
-  forge-cli post <command> [options]
+  eskala-desk post <command> [options]
 
 Commands:
   create    Create a TikTok post
@@ -97,10 +97,10 @@ update options:
 A scheduled post becomes published by itself when its date passes (Lima time).
 
 Examples:
-  forge-cli post create "ripgrep" --account @name --date 2027-01-17 --time 12:30 --scheduled
-  forge-cli post create --input post.json --json
-  forge-cli post list --status idea --json
-  forge-cli post update <id> --date 2027-01-20
+  eskala-desk post create "ripgrep" --account @name --date 2027-01-17 --time 12:30 --scheduled
+  eskala-desk post create --input post.json --json
+  eskala-desk post list --status idea --json
+  eskala-desk post update <id> --date 2027-01-20
 `;
 
 type RawFields = Record<string, unknown>;
@@ -216,7 +216,7 @@ async function runList(args: string[]): Promise<void> {
 
 function readPostId(args: string[], command: string): string {
   const [id] = getPositionals(args);
-  if (!id) throw new Error(`Missing post id.\n\nUsage: forge-cli post ${command} <id>`);
+  if (!id) throw new Error(`Missing post id.\n\nUsage: eskala-desk post ${command} <id>`);
   return id;
 }
 

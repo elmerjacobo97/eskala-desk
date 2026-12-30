@@ -174,4 +174,19 @@ describe("supabaseAuthHandler", () => {
     );
     expect(unknownState.status).toBe(400);
   });
+
+  it("builds the OAuth callback from the request origin for the custom domain", async () => {
+    const { env } = createEnv();
+
+    const authResponse = await supabaseAuthHandler.fetch(
+      new Request("https://desk-mcp.eskala.dev/authorize?client_id=client-1"),
+      env,
+    );
+
+    expect(authResponse.status).toBe(302);
+    const location = new URL(authResponse.headers.get("location")!);
+    expect(location.searchParams.get("redirect_to")).toBe(
+      "https://desk-mcp.eskala.dev/callback",
+    );
+  });
 });

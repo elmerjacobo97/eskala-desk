@@ -13,7 +13,13 @@ function loadMermaid() {
   mermaidLoader ??= import("mermaid")
     .then(({ default: mermaid }) => {
       // Shared docs are public: "strict" drops scripts and unsafe links from the diagram.
-      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "neutral",
+        // Labels are measured on a canvas, which needs the real family name, not a CSS variable.
+        fontFamily: getComputedStyle(document.body).fontFamily || undefined,
+      });
       return mermaid;
     })
     .catch((error: unknown) => {

@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { PROTOTYPE_MAX_HTML_BYTES, prototypePath, utf8ByteLength } from "@forge/core";
+import { PROTOTYPE_MAX_HTML_BYTES, prototypePath, utf8ByteLength } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Upload01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";

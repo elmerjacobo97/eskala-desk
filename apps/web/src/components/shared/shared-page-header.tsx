@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ForgeLogo } from "@/components/forge-logo";
+import { DeskLogo } from "@/components/desk-logo";
 import { cn } from "@/lib/utils";
 
 interface SharedPageHeaderProps {
@@ -19,8 +19,7 @@ export function SharedPageHeader({ children, aside, fullWidth = false }: SharedP
         )}
       >
         <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-          <ForgeLogo />
-          <span className="font-pixel text-base tracking-tight text-foreground">Forge</span>
+          <DeskLogo />
           <span aria-hidden>/</span>
           {children}
         </div>

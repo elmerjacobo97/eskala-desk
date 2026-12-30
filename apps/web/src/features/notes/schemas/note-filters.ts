@@ -1,4 +1,4 @@
-import { DOC_KINDS, DOC_STATUSES } from "@forge/core";
+import { DOC_KINDS, DOC_STATUSES } from "@desk/core";
 import { z } from "zod";
 
 const qSchema = z.string().trim();

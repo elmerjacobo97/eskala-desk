@@ -7,13 +7,13 @@ describe("Supabase row mapping", () => {
     expect(
       mapRowToProject({
         id: "project-1",
-        name: "Forge",
+        name: "Eskala Desk",
         description: "Developer tools",
         created_at: "2026-07-20T00:00:00.000Z",
       }),
     ).toEqual({
       id: "project-1",
-      name: "Forge",
+      name: "Eskala Desk",
       description: "Developer tools",
       shareToken: null,
       sharedAt: null,
@@ -36,7 +36,7 @@ describe("Supabase row mapping", () => {
       is_paused: false,
       last_moved_at: "2026-07-20T00:01:00.000Z",
       branch: "spec-17-agent-ticket-loop",
-      pr_url: "https://github.com/acme/forge/pull/17",
+      pr_url: "https://github.com/acme/desk/pull/17",
       responsible_name: "Ada Lovelace",
       start_date: "2026-09-28T09:00:00.000Z",
       due_date: null,
@@ -50,7 +50,7 @@ describe("Supabase row mapping", () => {
       priority: "high",
       totalElapsedMs: 1000,
       branch: "spec-17-agent-ticket-loop",
-      prUrl: "https://github.com/acme/forge/pull/17",
+      prUrl: "https://github.com/acme/desk/pull/17",
       responsibleName: "Ada Lovelace",
       startDate: "2026-09-28T09:00:00.000Z",
       dueDate: null,

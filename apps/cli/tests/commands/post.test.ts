@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Post } from "@forge/core";
+import type { Post } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   createAuthedPostsService: vi.fn(),
@@ -86,8 +86,8 @@ afterEach(() => {
   process.exitCode = 0;
 });
 
-describe("forge-cli post", () => {
-  it("creates a scheduled post from flags and shows its Forge link", async () => {
+describe("eskala-desk post", () => {
+  it("creates a scheduled post from flags and shows its Eskala Desk link", async () => {
     await runPost([
       "create",
       "--scheduled",
@@ -114,7 +114,7 @@ describe("forge-cli post", () => {
   });
 
   it("reads exact texts from a JSON file and lets flags win", async () => {
-    const directory = await mkdtemp(join(tmpdir(), "forge-post-"));
+    const directory = await mkdtemp(join(tmpdir(), "desk-post-"));
     try {
       const path = join(directory, "post.json");
       const caption = "Uses ${TOKEN} and `code` 🧰\n\n#mcp";

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { Prototype } from "@forge/core";
+import type { Prototype } from "@desk/core";
 import { act, render, screen } from "@testing-library/react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 

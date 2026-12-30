@@ -24,9 +24,7 @@ export function PrototypeScreensPane({
   return (
     <ScrollArea className="h-full">
       <div className="p-2.5">
-        <p className="mb-2 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-          Screens
-        </p>
+        <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">Screens</p>
         <ul className="space-y-0.5">
           {screens.map((screen) => {
             const isActive = !isAllView && screen.id === activeScreenId;

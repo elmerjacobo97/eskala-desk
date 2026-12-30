@@ -7,7 +7,7 @@ import {
   type PrototypeDevice,
   type PrototypeMode,
   type PrototypeTheme,
-} from "@forge/core";
+} from "@desk/core";
 
 import { cn } from "@/lib/utils";
 import { usePrototypeBridge, type SelectedPrototypeText } from "../hooks/use-prototype-bridge";

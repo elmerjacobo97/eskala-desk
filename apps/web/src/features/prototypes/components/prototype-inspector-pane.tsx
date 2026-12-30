@@ -27,9 +27,7 @@ export function PrototypeInspectorPane({
     <ScrollArea className="h-full">
       <div className="space-y-4 p-3">
         <div>
-          <p className="mb-2 px-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            States
-          </p>
+          <p className="mb-2 px-1 text-xs font-medium text-muted-foreground">States</p>
           <ul className="space-y-0.5">
             {screen.states.map((state) => {
               const isActive = !isAllView && state.id === activeStateId;
@@ -65,9 +63,7 @@ export function PrototypeInspectorPane({
           <>
             <Separator />
             <div className="space-y-2.5">
-              <p className="px-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Design from
-              </p>
+              <p className="px-1 text-xs font-medium text-muted-foreground">Design from</p>
 
               {design.sourcePath ? (
                 <div className="flex items-center gap-2 px-1 text-xs text-foreground">

@@ -2,9 +2,9 @@ import { createClient, requireConfig } from "../supabase.js";
 import { clearSession, readSession } from "../session.js";
 
 const LOGOUT_HELP = `Usage:
-  forge-cli logout
+  eskala-desk logout
 
-Invalidates the current Supabase session (when possible) and removes ~/.forge/session.json.
+Invalidates the current Supabase session (when possible) and removes ~/.eskala-desk/session.json.
 
 Options:
   --help    Show this help

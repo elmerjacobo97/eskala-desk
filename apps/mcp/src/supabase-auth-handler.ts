@@ -4,7 +4,7 @@ import type { Env } from "./env.js";
 const STATE_TTL_SECONDS = 600;
 const STATE_COOKIE = "__Host-CONSENTED_STATE";
 
-export interface ForgeMcpProps extends Record<string, unknown> {
+export interface DeskMcpProps extends Record<string, unknown> {
   login: string;
   userId?: string;
   supabaseAccessToken?: string;
@@ -248,7 +248,7 @@ async function handleCallback(request: Request, env: OAuthEnv, url: URL): Promis
       return textResponse("This GitHub account is not allowed to use this server.", 403);
     }
 
-    const props: ForgeMcpProps = {
+    const props: DeskMcpProps = {
       login: session.githubLogin,
       userId: session.userId,
       supabaseAccessToken: session.accessToken,

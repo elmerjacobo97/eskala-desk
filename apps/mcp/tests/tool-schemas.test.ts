@@ -395,7 +395,7 @@ describe("createProjectInput", () => {
   const schema = z.object(createProjectInput);
 
   it("defaults description to empty", () => {
-    const parsed = schema.safeParse({ name: "Forge" });
+    const parsed = schema.safeParse({ name: "Eskala Desk" });
     expect(parsed.success).toBe(true);
     if (parsed.success) expect(parsed.data.description).toBe("");
   });

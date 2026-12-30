@@ -4,8 +4,8 @@ import {
   parsePrototypeCreateInput,
   parsePrototypeUpdateInput,
   prototypeStatusSchema,
-} from "@forge/core";
-import type { PrototypeListOptions } from "@forge/core";
+} from "@desk/core";
+import type { PrototypeListOptions } from "@desk/core";
 import {
   getFlagValue,
   getFlagValues,
@@ -25,7 +25,7 @@ import {
 import { createAuthedPrototypesService } from "../supabase.js";
 
 const PROTOTYPE_HELP = `Usage:
-  forge-cli prototype <command> [options]
+  eskala-desk prototype <command> [options]
 
 Commands:
   create    Create a prototype from an HTML file (or stdin with "--file -")
@@ -78,12 +78,12 @@ comments options:
   --delete <comment-id>          Delete a comment
 
 Examples:
-  forge-cli prototype create --project-id <id> --title "Importer" --file ./importer.html --json
-  forge-cli prototype list --project-id <id> --json
-  forge-cli prototype get <id> --out ./importer.html --json
-  forge-cli prototype update <id> --file ./importer-v2.html --version v0.2 --json
-  forge-cli prototype share <id> --enable --comments on --json
-  forge-cli prototype comments <id> --status open --json
+  eskala-desk prototype create --project-id <id> --title "Importer" --file ./importer.html --json
+  eskala-desk prototype list --project-id <id> --json
+  eskala-desk prototype get <id> --out ./importer.html --json
+  eskala-desk prototype update <id> --file ./importer-v2.html --version v0.2 --json
+  eskala-desk prototype share <id> --enable --comments on --json
+  eskala-desk prototype comments <id> --status open --json
 `;
 
 function fail(message: string, json: boolean): void {
@@ -176,7 +176,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing prototype id.\n\nUsage: forge-cli prototype get <id> [--out <file>]", json);
+    fail("Missing prototype id.\n\nUsage: eskala-desk prototype get <id> [--out <file>]", json);
     return;
   }
 
@@ -206,7 +206,10 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing prototype id.\n\nUsage: forge-cli prototype update <id> [--file <path> …]", json);
+    fail(
+      "Missing prototype id.\n\nUsage: eskala-desk prototype update <id> [--file <path> …]",
+      json,
+    );
     return;
   }
 
@@ -300,7 +303,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing prototype id.\n\nUsage: forge-cli prototype delete <id>", json);
+    fail("Missing prototype id.\n\nUsage: eskala-desk prototype delete <id>", json);
     return;
   }
 
@@ -314,7 +317,7 @@ async function runShare(args: string[]): Promise<void> {
   const [id] = getPositionals(args);
   if (!id) {
     fail(
-      "Missing prototype id.\n\nUsage: forge-cli prototype share <id> --enable|--disable [--regenerate] [--comments on|off]",
+      "Missing prototype id.\n\nUsage: eskala-desk prototype share <id> --enable|--disable [--regenerate] [--comments on|off]",
       json,
     );
     return;
@@ -390,7 +393,7 @@ async function runComments(args: string[]): Promise<void> {
   }
 
   if (!id) {
-    fail("Missing prototype id.\n\nUsage: forge-cli prototype comments <id>", json);
+    fail("Missing prototype id.\n\nUsage: eskala-desk prototype comments <id>", json);
     return;
   }
 

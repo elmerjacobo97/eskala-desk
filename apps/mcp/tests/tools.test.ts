@@ -1,15 +1,15 @@
 import {
   PROJECT_HAS_TICKETS_MESSAGE,
-  docForgeUrl,
-  projectForgeUrl,
-  resourceForgeUrl,
-  ticketForgeUrl,
-  workLogForgeUrl,
-} from "@forge/core";
+  docDeskUrl,
+  projectDeskUrl,
+  resourceDeskUrl,
+  ticketDeskUrl,
+  workLogDeskUrl,
+} from "@desk/core";
 import { describe, expect, it } from "vitest";
 import { createToolHandlers } from "../src/tools.js";
 import {
-  asForgeServices,
+  asDeskServices,
   comment,
   createMockServices,
   event,
@@ -23,17 +23,17 @@ import {
 describe("createToolHandlers", () => {
   it("lists projects through the projects service", async () => {
     const services = createMockServices();
-    services.projects.list.mockResolvedValue([project("p1", "Forge")]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    services.projects.list.mockResolvedValue([project("p1", "Eskala Desk")]);
+    const handlers = createToolHandlers(asDeskServices(services));
 
-    await expect(handlers.listProjects()).resolves.toEqual([project("p1", "Forge")]);
+    await expect(handlers.listProjects()).resolves.toEqual([project("p1", "Eskala Desk")]);
     expect(services.projects.list).toHaveBeenCalledTimes(1);
   });
 
   it("fetches one project and propagates business errors", async () => {
     const services = createMockServices();
     services.projects.get.mockResolvedValue(project("p1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.getProject({ projectId: "p1" });
     expect(services.projects.get).toHaveBeenCalledWith("p1");
@@ -56,7 +56,7 @@ describe("createToolHandlers", () => {
         complexity: "high",
       }),
     ]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const summaries = await handlers.listTickets({ projectId: "p1", column: "todo" });
 
@@ -85,7 +85,7 @@ describe("createToolHandlers", () => {
     const context = { ticket: null, project: null, comments: [], inProgress: [] };
     const services = createMockServices();
     services.board.next.mockResolvedValue(context);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.nextTicket()).resolves.toEqual(context);
     expect(services.board.next).toHaveBeenCalledWith({ projectId: undefined });
@@ -101,13 +101,13 @@ describe("createToolHandlers", () => {
         dueDate: "2026-10-02T23:00:00.000Z",
         complexity: "high",
       }),
-      project: { id: "p1", name: "Forge" },
+      project: { id: "p1", name: "Eskala Desk" },
       comments: [],
       inProgress: [],
     };
     const services = createMockServices();
     services.board.next.mockResolvedValue(context);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.nextTicket()).resolves.toEqual(context);
   });
@@ -124,7 +124,7 @@ describe("createToolHandlers", () => {
     services.board.listComments.mockResolvedValue([
       comment("c1", "t1", "2026-09-02T00:00:00.000Z"),
     ]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const result = await handlers.getTicket({ ticketId: "t1" });
 
@@ -140,7 +140,10 @@ describe("createToolHandlers", () => {
 
   it("builds the activity report from projects, tickets, events, and comments", async () => {
     const services = createMockServices();
-    services.projects.list.mockResolvedValue([project("p1", "Forge"), project("p2", "Tarjetly")]);
+    services.projects.list.mockResolvedValue([
+      project("p1", "Eskala Desk"),
+      project("p2", "Tarjetly"),
+    ]);
     services.board.list.mockImplementation(async (projectId: string) => {
       if (projectId === "p1") {
         return [
@@ -154,20 +157,20 @@ describe("createToolHandlers", () => {
     services.activity.listCommentsInRange.mockResolvedValue([
       comment("c1", "t2", "2026-09-10T11:00:00.000Z"),
     ]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const report = await handlers.activityReport({ days: 7 });
 
     expect(report.days).toBe(7);
     expect(report.tickets.map((entry) => entry.ticket.id)).toEqual(["t2", "t1"]);
-    expect(report.tickets[1]?.project?.name).toBe("Forge");
+    expect(report.tickets[1]?.project?.name).toBe("Eskala Desk");
     expect(services.activity.listEvents).toHaveBeenCalledWith(report.from, report.to);
     expect(services.activity.listCommentsInRange).toHaveBeenCalledWith(report.from, report.to);
   });
 
   it("scopes the report to one project and forwards the column filter", async () => {
     const services = createMockServices();
-    services.projects.get.mockResolvedValue(project("p1", "Forge"));
+    services.projects.get.mockResolvedValue(project("p1", "Eskala Desk"));
     services.board.list.mockResolvedValue([
       ticket("t1", { column: "todo" }),
       ticket("t2", { column: "done" }),
@@ -177,7 +180,7 @@ describe("createToolHandlers", () => {
       comment("c1", "t1", "2026-09-10T10:00:00.000Z"),
       comment("c2", "t2", "2026-09-10T11:00:00.000Z"),
     ]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const report = await handlers.activityReport({ days: 3, projectId: "p1", columns: ["done"] });
 
@@ -198,7 +201,7 @@ describe("createToolHandlers", () => {
     const services = createMockServices();
     services.projects.get.mockResolvedValue(project("p1", "Gastly"));
     services.board.create.mockResolvedValue(created);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.createTicket({
@@ -214,7 +217,7 @@ describe("createToolHandlers", () => {
       }),
     ).resolves.toEqual({
       ...created,
-      forgeUrl: ticketForgeUrl(created),
+      deskUrl: ticketDeskUrl(created),
       projectName: "Gastly",
     });
     expect(services.projects.get).toHaveBeenCalledWith("p1");
@@ -234,7 +237,7 @@ describe("createToolHandlers", () => {
   it("propagates Project not found and does not create", async () => {
     const services = createMockServices();
     services.projects.get.mockRejectedValue(new Error("Project not found."));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.createTicket({
@@ -248,14 +251,14 @@ describe("createToolHandlers", () => {
     expect(services.board.create).not.toHaveBeenCalled();
   });
 
-  it("returns a Forge web url that opens the ticket on its board", async () => {
+  it("returns an Eskala Desk web url that opens the ticket on its board", async () => {
     const services = createMockServices();
     services.board.get.mockResolvedValue(ticket("t1", { projectId: "p1" }));
     services.board.listComments.mockResolvedValue([]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.getTicket({ ticketId: "t1" })).resolves.toMatchObject({
-      ticket: { forgeUrl: "https://forge.elmerjacobo.dev/dev-board/p1" },
+      ticket: { deskUrl: "https://desk.eskala.dev/dev-board/p1" },
     });
   });
 
@@ -263,11 +266,11 @@ describe("createToolHandlers", () => {
     const moved = ticket("t1", { column: "in_progress", branch: "feat/mcp" });
     const services = createMockServices();
     services.board.move.mockResolvedValue(moved);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.moveTicket({ ticketId: "t1", column: "in_progress", branch: "feat/mcp" }),
-    ).resolves.toEqual({ ...moved, forgeUrl: ticketForgeUrl(moved) });
+    ).resolves.toEqual({ ...moved, deskUrl: ticketDeskUrl(moved) });
     expect(services.board.move).toHaveBeenCalledWith({
       id: "t1",
       column: "in_progress",
@@ -282,7 +285,7 @@ describe("createToolHandlers", () => {
     const updated = ticket("t1", { prUrl: "https://github.com/org/repo/pull/1" });
     const services = createMockServices();
     services.board.update.mockResolvedValue(updated);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.updateTicket({
@@ -294,7 +297,7 @@ describe("createToolHandlers", () => {
         dueDate: "2026-10-02T17:00:00-06:00",
         complexity: "high",
       }),
-    ).resolves.toEqual({ ...updated, forgeUrl: ticketForgeUrl(updated) });
+    ).resolves.toEqual({ ...updated, deskUrl: ticketDeskUrl(updated) });
     expect(services.board.update).toHaveBeenCalledWith("t1", {
       prUrl: "https://github.com/org/repo/pull/1",
       clearBranch: true,
@@ -324,7 +327,7 @@ describe("createToolHandlers", () => {
     const created = comment("c1", "t1", "2026-09-10T00:00:00.000Z");
     const services = createMockServices();
     services.board.addComment.mockResolvedValue(created);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.addTicketComment({ ticketId: "t1", body: "noted" })).resolves.toEqual(
       created,
@@ -338,7 +341,7 @@ describe("createToolHandlers", () => {
     const services = createMockServices();
     services.board.pauseTimer.mockResolvedValue(paused);
     services.board.resumeTimer.mockResolvedValue(resumed);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.pauseTicket({ ticketId: "t1" })).resolves.toEqual(paused);
     await expect(handlers.resumeTicket({ ticketId: "t1" })).resolves.toEqual(resumed);
@@ -350,7 +353,7 @@ describe("createToolHandlers", () => {
     const adjusted = ticket("t1", { isPaused: true });
     const services = createMockServices();
     services.board.adjustTime.mockResolvedValue(adjusted);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.adjustTicketTime({ ticketId: "t1", stopWith: "3h" })).resolves.toEqual(
       adjusted,
@@ -365,7 +368,7 @@ describe("createToolHandlers", () => {
   it("lists the ticket time entries through the board service", async () => {
     const services = createMockServices();
     services.board.listTimeEntries.mockResolvedValue([timeEntry("e1")]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.listTicketTimeEntries({ ticketId: "t1" })).resolves.toEqual([
       timeEntry("e1"),
@@ -382,7 +385,7 @@ describe("createToolHandlers", () => {
     const adjusted = ticket("t1", { totalElapsedMs: 2_700_000 });
     const services = createMockServices();
     services.board.adjustTime.mockResolvedValue(adjusted);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.adjustTicketTime({ ticketId: "t1", add: "45m", date: "2020-01-15" });
     expect(services.board.adjustTime).toHaveBeenCalledWith({
@@ -409,7 +412,7 @@ describe("createToolHandlers", () => {
 
   it("rejects invalid time adjustments before calling the service", async () => {
     const services = createMockServices();
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.adjustTicketTime({ ticketId: "t1", add: "0m" })).rejects.toThrow(
       "greater than zero",
@@ -428,7 +431,7 @@ describe("note handlers", () => {
   it("lists notes through the service with the given filters", async () => {
     const services = createMockServices();
     services.notes.list.mockResolvedValue([note("n1")]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.listNotes({ limit: 10, offset: 5, q: "expo", tag: "rn" }),
@@ -444,11 +447,11 @@ describe("note handlers", () => {
   it("gets a note and propagates not found", async () => {
     const services = createMockServices();
     services.notes.get.mockResolvedValue(note("n1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.getNote({ noteId: "n1" })).resolves.toEqual({
       ...note("n1"),
-      forgeUrl: docForgeUrl(note("n1")),
+      deskUrl: docDeskUrl(note("n1")),
     });
 
     services.notes.get.mockRejectedValue(new Error("Note not found."));
@@ -459,11 +462,11 @@ describe("note handlers", () => {
     const services = createMockServices();
     const input = { title: "Expo SDK 52", content: "Body", tags: ["expo"], projectId: null };
     services.notes.create.mockResolvedValue(note("n1", input));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.createNote(input)).resolves.toEqual({
       ...note("n1", input),
-      forgeUrl: docForgeUrl(note("n1", input)),
+      deskUrl: docDeskUrl(note("n1", input)),
     });
     expect(services.notes.create).toHaveBeenCalledWith(input);
   });
@@ -471,7 +474,7 @@ describe("note handlers", () => {
   it("updates fields directly when no incremental tags are given", async () => {
     const services = createMockServices();
     services.notes.update.mockResolvedValue(note("n1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.updateNote({ noteId: "n1", title: "New", projectId: null });
 
@@ -483,7 +486,7 @@ describe("note handlers", () => {
     const services = createMockServices();
     services.notes.get.mockResolvedValue(note("n1", { tags: ["expo", "rn"] }));
     services.notes.update.mockResolvedValue(note("n1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.updateNote({ noteId: "n1", addTags: ["rn", "config"], removeTags: ["expo"] });
 
@@ -493,7 +496,7 @@ describe("note handlers", () => {
   it("propagates service errors from update", async () => {
     const services = createMockServices();
     services.notes.get.mockRejectedValue(new Error("Note not found."));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.updateNote({ noteId: "missing", addTags: ["a"] })).rejects.toThrow(
       "Note not found.",
@@ -504,7 +507,7 @@ describe("note handlers", () => {
   it("deletes a note and returns its id", async () => {
     const services = createMockServices();
     services.notes.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.deleteNote({ noteId: "n1" })).resolves.toEqual({ id: "n1" });
     expect(services.notes.delete).toHaveBeenCalledWith("n1");
@@ -515,7 +518,7 @@ describe("resource handlers", () => {
   it("lists resources through the service with the given filters", async () => {
     const services = createMockServices();
     services.resources.list.mockResolvedValue([resource("r1")]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.listResources({ limit: 10, offset: 5, category: "tool" }),
@@ -530,11 +533,11 @@ describe("resource handlers", () => {
   it("gets a resource and propagates not found", async () => {
     const services = createMockServices();
     services.resources.get.mockResolvedValue(resource("r1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.getResource({ resourceId: "r1" })).resolves.toEqual({
       ...resource("r1"),
-      forgeUrl: resourceForgeUrl(resource("r1")),
+      deskUrl: resourceDeskUrl(resource("r1")),
     });
     expect(services.resources.get).toHaveBeenCalledWith("r1");
 
@@ -554,11 +557,11 @@ describe("resource handlers", () => {
     };
     const services = createMockServices();
     services.resources.create.mockResolvedValue(resource("r1", input));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.createResource(input)).resolves.toEqual({
       ...resource("r1", input),
-      forgeUrl: resourceForgeUrl(resource("r1", input)),
+      deskUrl: resourceDeskUrl(resource("r1", input)),
     });
     expect(services.resources.create).toHaveBeenCalledWith(input);
   });
@@ -566,7 +569,7 @@ describe("resource handlers", () => {
   it("updates fields directly when no incremental tags are given", async () => {
     const services = createMockServices();
     services.resources.update.mockResolvedValue(resource("r1", { title: "New" }));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.updateResource({ resourceId: "r1", title: "New", tags: ["a"] });
 
@@ -578,7 +581,7 @@ describe("resource handlers", () => {
     const services = createMockServices();
     services.resources.get.mockResolvedValue(resource("r1", { tags: ["react", "docs"] }));
     services.resources.update.mockResolvedValue(resource("r1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.updateResource({ resourceId: "r1", addTags: ["docs", "hooks"] });
 
@@ -591,7 +594,7 @@ describe("resource handlers", () => {
     const services = createMockServices();
     services.resources.get.mockResolvedValue(resource("r1", { tags: ["react"] }));
     services.resources.update.mockResolvedValue(resource("r1"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await handlers.updateResource({
       resourceId: "r1",
@@ -605,7 +608,7 @@ describe("resource handlers", () => {
   it("propagates service errors from update", async () => {
     const services = createMockServices();
     services.resources.get.mockRejectedValue(new Error("Resource not found."));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(
       handlers.updateResource({ resourceId: "missing", addTags: ["a"] }),
@@ -616,7 +619,7 @@ describe("resource handlers", () => {
   it("deletes a resource and returns its id", async () => {
     const services = createMockServices();
     services.resources.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.deleteResource({ resourceId: "r1" })).resolves.toEqual({ id: "r1" });
     expect(services.resources.delete).toHaveBeenCalledWith("r1");
@@ -624,20 +627,22 @@ describe("resource handlers", () => {
 
   it("creates a project through the projects service", async () => {
     const services = createMockServices();
-    services.projects.create.mockResolvedValue(project("p1", "Forge"));
-    const handlers = createToolHandlers(asForgeServices(services));
+    services.projects.create.mockResolvedValue(project("p1", "Eskala Desk"));
+    const handlers = createToolHandlers(asDeskServices(services));
 
-    await expect(handlers.createProject({ name: "Forge", description: "" })).resolves.toEqual({
-      ...project("p1", "Forge"),
-      forgeUrl: projectForgeUrl(project("p1", "Forge")),
-    });
-    expect(services.projects.create).toHaveBeenCalledWith({ name: "Forge", description: "" });
+    await expect(handlers.createProject({ name: "Eskala Desk", description: "" })).resolves.toEqual(
+      {
+        ...project("p1", "Eskala Desk"),
+        deskUrl: projectDeskUrl(project("p1", "Eskala Desk")),
+      },
+    );
+    expect(services.projects.create).toHaveBeenCalledWith({ name: "Eskala Desk", description: "" });
   });
 
   it("deletes a project and returns its id", async () => {
     const services = createMockServices();
     services.projects.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.deleteProject({ projectId: "p1" })).resolves.toEqual({ id: "p1" });
     expect(services.projects.delete).toHaveBeenCalledWith("p1");
@@ -646,7 +651,7 @@ describe("resource handlers", () => {
   it("propagates the error when deleting a project that still has tickets", async () => {
     const services = createMockServices();
     services.projects.delete.mockRejectedValue(new Error(PROJECT_HAS_TICKETS_MESSAGE));
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.deleteProject({ projectId: "p1" })).rejects.toThrow(
       PROJECT_HAS_TICKETS_MESSAGE,
@@ -656,7 +661,7 @@ describe("resource handlers", () => {
   it("deletes a ticket and returns its id", async () => {
     const services = createMockServices();
     services.board.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.deleteTicket({ ticketId: "t1" })).resolves.toEqual({ id: "t1" });
     expect(services.board.delete).toHaveBeenCalledWith("t1");
@@ -666,7 +671,7 @@ describe("resource handlers", () => {
 describe("work log handlers and activityReport workLogs", () => {
   it("includes enriched workLogs and summary in activityReport", async () => {
     const services = createMockServices();
-    services.projects.get.mockResolvedValue(project("p1", "Forge"));
+    services.projects.get.mockResolvedValue(project("p1", "Eskala Desk"));
     services.board.list.mockResolvedValue([]);
     services.activity.listEvents.mockResolvedValue([]);
     services.activity.listCommentsInRange.mockResolvedValue([]);
@@ -684,7 +689,7 @@ describe("work log handlers and activityReport workLogs", () => {
         updatedAt: "2026-09-10T15:00:00.000Z",
       },
     ]);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     const report = await handlers.activityReport({ days: 7, projectId: "p1" });
 
@@ -696,7 +701,7 @@ describe("work log handlers and activityReport workLogs", () => {
     expect(report.window).toEqual({ from: report.from, to: report.to, days: 7 });
     expect(report.summary).toEqual({ ticketCount: 0, workLogCount: 1, workLogMinutes: 45 });
     expect(report.workLogs).toHaveLength(1);
-    expect(report.workLogs?.[0]?.project).toEqual({ id: "p1", name: "Forge" });
+    expect(report.workLogs?.[0]?.project).toEqual({ id: "p1", name: "Eskala Desk" });
   });
 
   it("lists, creates, updates, and deletes work logs through the workLogs service", async () => {
@@ -717,14 +722,14 @@ describe("work log handlers and activityReport workLogs", () => {
     services.workLogs.create.mockResolvedValue(entry);
     services.workLogs.update.mockResolvedValue(entry);
     services.workLogs.delete.mockResolvedValue(undefined);
-    const handlers = createToolHandlers(asForgeServices(services));
+    const handlers = createToolHandlers(asDeskServices(services));
 
     await expect(handlers.listWorkLogs({ kind: "review", participant: "alice" })).resolves.toEqual([
       entry,
     ]);
     expect(services.workLogs.list).toHaveBeenCalledWith({ kind: "review", participant: "alice" });
 
-    const entryWithUrl = { ...entry, forgeUrl: workLogForgeUrl(entry) };
+    const entryWithUrl = { ...entry, deskUrl: workLogDeskUrl(entry) };
 
     await expect(
       handlers.createWorkLog({ summary: "Design review", kind: "review", participants: ["alice"] }),

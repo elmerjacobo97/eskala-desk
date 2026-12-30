@@ -94,16 +94,12 @@ export function ProjectAnalytics({
             <>
               <AnalyticsStatsCard summary={summary} />
 
-              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-                Trends
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">Trends</p>
               <Suspense fallback={<ChartsSkeleton />}>
                 <AnalyticsCharts summary={summary} />
               </Suspense>
 
-              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-                Leaderboard
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">Leaderboard</p>
               <AnalyticsLeaderboard summary={summary} />
             </>
           ) : null}

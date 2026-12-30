@@ -4,36 +4,36 @@ import { parseProjectCreateInput, parseProjectUpdateInput } from "../../src/proj
 describe("parseProjectCreateInput", () => {
   it("accepts a valid project payload", () => {
     const result = parseProjectCreateInput({
-      name: "Forge",
+      name: "Eskala Desk",
       description: "Dev tools",
     });
 
     expect(result).toEqual({
-      name: "Forge",
+      name: "Eskala Desk",
       description: "Dev tools",
     });
   });
 
   it("accepts empty description and trims name", () => {
     const result = parseProjectCreateInput({
-      name: "  Forge  ",
+      name: "  Eskala Desk  ",
       description: "",
     });
 
     expect(result).toEqual({
-      name: "Forge",
+      name: "Eskala Desk",
       description: "",
     });
   });
 
   it("trims description", () => {
     const result = parseProjectCreateInput({
-      name: "Forge",
+      name: "Eskala Desk",
       description: "  notes  ",
     });
 
     expect(result).toEqual({
-      name: "Forge",
+      name: "Eskala Desk",
       description: "notes",
     });
   });

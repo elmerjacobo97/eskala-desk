@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Ticket, TicketTimeEntry } from "@forge/core";
+import type { Ticket, TicketTimeEntry } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   createAuthedClient: vi.fn(),
@@ -24,8 +24,8 @@ vi.mock("../../src/supabase.js", () => ({
   createAuthedDevBoardService: mocks.createAuthedDevBoardService,
 }));
 
-vi.mock("@forge/core", async () => {
-  const actual = await vi.importActual<typeof import("@forge/core")>("@forge/core");
+vi.mock("@desk/core", async () => {
+  const actual = await vi.importActual<typeof import("@desk/core")>("@desk/core");
   return {
     ...actual,
     createDevBoardService: mocks.createDevBoardService,
@@ -85,8 +85,8 @@ beforeEach(() => {
   mocks.updateTicket.mockResolvedValue(sampleTicket);
   mocks.adjustTicketTime.mockResolvedValue(sampleTicket);
   mocks.listTimeEntries.mockResolvedValue([]);
-  mocks.getProject.mockResolvedValue({ id: "p1", name: "Forge" });
-  mocks.listProjects.mockResolvedValue([{ id: "p1", name: "Forge" }]);
+  mocks.getProject.mockResolvedValue({ id: "p1", name: "Eskala Desk" });
+  mocks.listProjects.mockResolvedValue([{ id: "p1", name: "Eskala Desk" }]);
   mocks.listEvents.mockResolvedValue([]);
   mocks.listCommentsInRange.mockResolvedValue([]);
   mocks.listWorkLogsInRange.mockResolvedValue([]);
@@ -335,6 +335,6 @@ describe("ticket report", () => {
     expect(parsed.window).toEqual({ from: parsed.from, to: parsed.to, days: 7 });
     expect(parsed.summary).toEqual({ ticketCount: 0, workLogCount: 1, workLogMinutes: 30 });
     expect(parsed.workLogs).toHaveLength(1);
-    expect(parsed.workLogs[0].project).toEqual({ id: "p1", name: "Forge" });
+    expect(parsed.workLogs[0].project).toEqual({ id: "p1", name: "Eskala Desk" });
   });
 });

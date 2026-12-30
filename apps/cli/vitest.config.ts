@@ -4,8 +4,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@forge/core": fileURLToPath(
-        new URL("../../packages/forge-core/src/index.ts", import.meta.url),
+      "@desk/core": fileURLToPath(
+        new URL("../../packages/desk-core/src/index.ts", import.meta.url),
       ),
     },
   },

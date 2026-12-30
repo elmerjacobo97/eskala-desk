@@ -9,7 +9,7 @@ import {
   type PrototypeScreen,
   type PrototypeScreenState,
   type PrototypeTheme,
-} from "@forge/core";
+} from "@desk/core";
 
 import type { SelectedPrototypeText } from "../hooks/use-prototype-bridge";
 import type { PrototypeViewLayout } from "../schemas/prototype-filters";
@@ -101,7 +101,7 @@ export function PrototypeStage({
       ref={canvasRef}
       tabIndex={0}
       aria-label="Prototype canvas"
-      className="size-full overflow-auto bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:18px_18px] bg-muted/35 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+      className="size-full overflow-auto bg-muted/35 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
     >
       {view === "all" ? (
         <div className="flex flex-wrap items-start justify-start gap-7 p-6">

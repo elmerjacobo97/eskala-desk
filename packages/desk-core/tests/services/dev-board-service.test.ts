@@ -49,7 +49,7 @@ function hasCall(calls: DevBoardMockCall[], table: string, method: string, args:
 }
 
 const projects = [
-  { id: "project-1", name: "Forge" },
+  { id: "project-1", name: "Eskala Desk" },
   { id: "project-2", name: "Other" },
 ];
 
@@ -69,7 +69,7 @@ describe("devBoardService.next", () => {
     const context = await createDevBoardService({ client }).next();
 
     expect(context.ticket?.id).toBe("high-new");
-    expect(context.project).toEqual({ id: "project-1", name: "Forge" });
+    expect(context.project).toEqual({ id: "project-1", name: "Eskala Desk" });
     expect(hasCall(calls, "dev_board_tickets", "order", ["position", { ascending: false }])).toBe(
       true,
     );
@@ -126,7 +126,7 @@ describe("devBoardService.next", () => {
       inProgress: [
         {
           ticket: expect.objectContaining({ id: "in-progress" }),
-          project: { id: "project-1", name: "Forge" },
+          project: { id: "project-1", name: "Eskala Desk" },
         },
       ],
     });
@@ -225,7 +225,7 @@ describe("devBoardService.next", () => {
       expect.arrayContaining([
         expect.objectContaining({
           ticket: expect.objectContaining({ id: "in-progress-1" }),
-          project: { id: "project-1", name: "Forge" },
+          project: { id: "project-1", name: "Eskala Desk" },
         }),
         expect.objectContaining({
           ticket: expect.objectContaining({ id: "in-progress-2" }),
@@ -475,7 +475,7 @@ describe("devBoardService handoff", () => {
         data: ticketRow({
           id: "ticket-1",
           branch: "dev/handoff",
-          pr_url: "https://github.com/acme/forge/pull/17",
+          pr_url: "https://github.com/acme/desk/pull/17",
         }),
         error: null,
       }),
@@ -483,7 +483,7 @@ describe("devBoardService handoff", () => {
 
     const ticket = await createDevBoardService({ client }).update("ticket-1", {
       branch: "dev/handoff",
-      prUrl: "https://github.com/acme/forge/pull/17",
+      prUrl: "https://github.com/acme/desk/pull/17",
     });
 
     expect(ticket.branch).toBe("dev/handoff");
@@ -491,7 +491,7 @@ describe("devBoardService handoff", () => {
     expect(rpcCalls[0].params).toMatchObject({
       p_ticket_id: "ticket-1",
       p_branch: "dev/handoff",
-      p_pr_url: "https://github.com/acme/forge/pull/17",
+      p_pr_url: "https://github.com/acme/desk/pull/17",
     });
   });
 
@@ -530,7 +530,7 @@ describe("devBoardService handoff", () => {
           id: "ticket-1",
           column_id: "review",
           branch: "dev/handoff",
-          pr_url: "https://github.com/acme/forge/pull/17",
+          pr_url: "https://github.com/acme/desk/pull/17",
         }),
         error: null,
       }),
@@ -540,7 +540,7 @@ describe("devBoardService handoff", () => {
       id: "ticket-1",
       column: "review",
       branch: "dev/handoff",
-      prUrl: "https://github.com/acme/forge/pull/17",
+      prUrl: "https://github.com/acme/desk/pull/17",
     });
 
     expect(rpcCalls).toHaveLength(1);
@@ -549,7 +549,7 @@ describe("devBoardService handoff", () => {
       p_ticket_id: "ticket-1",
       p_column_id: "review",
       p_branch: "dev/handoff",
-      p_pr_url: "https://github.com/acme/forge/pull/17",
+      p_pr_url: "https://github.com/acme/desk/pull/17",
     });
   });
 });

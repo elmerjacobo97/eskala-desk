@@ -68,9 +68,7 @@ export function PrototypeTextEditorPane({
     <ScrollArea className="h-full">
       <div className="space-y-4 p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-            Edit text
-          </p>
+          <p className="text-xs font-medium text-muted-foreground">Edit text</p>
           <Button
             type="button"
             size="xs"
@@ -132,9 +130,7 @@ export function PrototypeTextEditorPane({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Changes
-              </span>
+              <span className="text-xs font-medium text-muted-foreground">Changes</span>
               <Badge
                 variant="secondary"
                 className="h-4 px-1.5 font-mono text-[10px]"

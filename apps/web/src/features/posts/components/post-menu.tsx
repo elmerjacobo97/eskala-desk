@@ -1,4 +1,4 @@
-import { postForgeUrl } from "@forge/core";
+import { postDeskUrl } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Calendar03Icon,
@@ -61,7 +61,7 @@ export function PostMenu({ post, className, onEdit, onDelete, onSetScheduled }: 
             Copy description
           </DropdownMenuItem>
         ) : null}
-        <DropdownMenuItem onClick={() => void copyWithToast("Link", postForgeUrl(post))}>
+        <DropdownMenuItem onClick={() => void copyWithToast("Link", postDeskUrl(post))}>
           <HugeiconsIcon
             icon={Link01Icon}
             strokeWidth={2}

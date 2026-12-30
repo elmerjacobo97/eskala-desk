@@ -3,7 +3,7 @@ import { getFlagValue, promptSecret, promptText } from "../flags.js";
 import { writeSession } from "../session.js";
 
 const LOGIN_HELP = `Usage:
-  forge-cli login [--email <email>] [--password <password>]
+  eskala-desk login [--email <email>] [--password <password>]
 
 Options:
   --email <email>         Account email

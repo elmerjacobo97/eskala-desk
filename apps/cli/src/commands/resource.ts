@@ -2,7 +2,7 @@ import {
   parseResourceCreateInput,
   parseResourceUpdateInput,
   RESOURCE_CATEGORIES,
-} from "@forge/core";
+} from "@desk/core";
 import { createAuthedResourcesService } from "../supabase.js";
 import {
   getFlagValue,
@@ -19,8 +19,8 @@ import {
 } from "../format.js";
 
 const RESOURCE_HELP = `Usage:
-  forge-cli resource <command> [options]
-  forge-cli bookmark <command> [options]  Alias for resource
+  eskala-desk resource <command> [options]
+  eskala-desk bookmark <command> [options]  Alias for resource
 
 Commands:
   create    Create a resource
@@ -51,13 +51,13 @@ update options (at least one):
   --tags <a,b,c>
 
 Examples:
-  forge-cli resource create --title "React docs" --url https://react.dev --category docs --description "Official React documentation" --tags react,docs
-  forge-cli resource list
-  forge-cli resource list --json
-  forge-cli resource list --limit 10 --offset 10
-  forge-cli resource get <id> --json
-  forge-cli resource update <id> --title "New title"
-  forge-cli resource delete <id>
+  eskala-desk resource create --title "React docs" --url https://react.dev --category docs --description "Official React documentation" --tags react,docs
+  eskala-desk resource list
+  eskala-desk resource list --json
+  eskala-desk resource list --limit 10 --offset 10
+  eskala-desk resource get <id> --json
+  eskala-desk resource update <id> --title "New title"
+  eskala-desk resource delete <id>
 `;
 
 function fail(message: string, json: boolean): void {
@@ -113,7 +113,7 @@ async function runGet(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing resource id.\n\nUsage: forge-cli resource get <id>", json);
+    fail("Missing resource id.\n\nUsage: eskala-desk resource get <id>", json);
     return;
   }
 
@@ -125,7 +125,7 @@ async function runUpdate(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing resource id.\n\nUsage: forge-cli resource update <id> [--title …]", json);
+    fail("Missing resource id.\n\nUsage: eskala-desk resource update <id> [--title …]", json);
     return;
   }
 
@@ -143,7 +143,7 @@ async function runDelete(args: string[]): Promise<void> {
   const json = hasFlag(args, "--json");
   const [id] = getPositionals(args);
   if (!id) {
-    fail("Missing resource id.\n\nUsage: forge-cli resource delete <id>", json);
+    fail("Missing resource id.\n\nUsage: eskala-desk resource delete <id>", json);
     return;
   }
 

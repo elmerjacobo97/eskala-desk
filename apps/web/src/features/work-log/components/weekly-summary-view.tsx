@@ -114,9 +114,7 @@ export function WeeklySummaryView({
               <CardContent className="space-y-4">
                 {projectTickets.length > 0 ? (
                   <div className="space-y-2">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      Tickets
-                    </h3>
+                    <h3 className="text-xs font-semibold text-muted-foreground">Tickets</h3>
                     <ul className="space-y-1.5 text-sm">
                       {projectTickets.map((ticket) => {
                         const elapsed = formatMsShort(ticket.weekElapsedMs);
@@ -145,7 +143,7 @@ export function WeeklySummaryView({
                       key={kind}
                       className="space-y-2"
                     >
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      <h3 className="text-xs font-semibold text-muted-foreground">
                         {WORK_LOG_KIND_LABELS[kind as WorkLogKind]}
                       </h3>
                       <ul className="space-y-1.5 text-sm">
@@ -190,7 +188,7 @@ export function WeeklySummaryView({
                     key={kind}
                     className="space-y-2"
                   >
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <h3 className="text-xs font-semibold text-muted-foreground">
                       {WORK_LOG_KIND_LABELS[kind as WorkLogKind]}
                     </h3>
                     <ul className="space-y-1.5 text-sm">

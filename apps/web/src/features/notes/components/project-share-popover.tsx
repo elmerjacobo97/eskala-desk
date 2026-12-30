@@ -1,6 +1,6 @@
 "use client";
 
-import { sharedProjectPath } from "@forge/core";
+import { sharedProjectPath } from "@desk/core";
 
 import { disableProjectShareAction, enableProjectShareAction } from "../project-share-actions";
 import type { ProjectShare } from "../types";

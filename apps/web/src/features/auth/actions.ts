@@ -48,7 +48,7 @@ export async function signInWithGitHubAction(redirectTo?: string): Promise<AuthA
   }
 
   const cookieStore = await cookies();
-  cookieStore.set("forge_oauth_redirect", safeRedirectPath(redirectTo), oauthCookieOptions);
+  cookieStore.set("desk_oauth_redirect", safeRedirectPath(redirectTo), oauthCookieOptions);
 
   redirect(data.url);
 }

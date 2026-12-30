@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const coreEntry = fileURLToPath(
-  new URL("../../../packages/forge-core/src/index.ts", import.meta.url),
+  new URL("../../../packages/desk-core/src/index.ts", import.meta.url),
 );
 
 await rm("dist", { recursive: true, force: true });
@@ -17,7 +17,7 @@ await build({
   target: "node20",
   packages: "external",
   alias: {
-    "@forge/core": coreEntry,
+    "@desk/core": coreEntry,
   },
   logLevel: "info",
 });

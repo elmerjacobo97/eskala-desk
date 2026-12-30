@@ -3,10 +3,10 @@ import {
   ACCESS_TOKEN_KEY,
   EXPIRES_AT_KEY,
   REFRESH_TOKEN_KEY,
-  createForgeSession,
+  createDeskSession,
   type RefreshedSession,
   type SessionStore,
-} from "../src/forge-session.js";
+} from "../src/desk-session.js";
 
 function memoryStore(initial: Record<string, string> = {}) {
   const data = new Map(Object.entries(initial));
@@ -22,7 +22,7 @@ function memoryStore(initial: Record<string, string> = {}) {
 
 const config = { url: "https://example.supabase.co", anonKey: "anon" };
 
-describe("createForgeSession", () => {
+describe("createDeskSession", () => {
   it("seeds from the refresh token, caches the access token, and persists the rotated token", async () => {
     const store = memoryStore();
     let currentMs = 1_000_000;
@@ -32,7 +32,7 @@ describe("createForgeSession", () => {
       expiresAt: currentMs + 3_600_000,
     }));
 
-    const session = createForgeSession({
+    const session = createDeskSession({
       config,
       seedRefreshToken: "seed-1",
       store,
@@ -65,7 +65,7 @@ describe("createForgeSession", () => {
       expiresAt: currentMs + 3_600_000,
     }));
 
-    const session = createForgeSession({
+    const session = createDeskSession({
       config,
       seedRefreshToken: "oauth-refresh-1",
       initialAccessToken: "oauth-access-1",
@@ -94,7 +94,7 @@ describe("createForgeSession", () => {
         }),
     );
 
-    const session = createForgeSession({
+    const session = createDeskSession({
       config,
       seedRefreshToken: "seed-1",
       store,
@@ -124,7 +124,7 @@ describe("createForgeSession", () => {
   it("falls back to the seed token when the stored token fails", async () => {
     const store = memoryStore({ [REFRESH_TOKEN_KEY]: "stale" });
     const attempted: string[] = [];
-    const session = createForgeSession({
+    const session = createDeskSession({
       config,
       seedRefreshToken: "seed-1",
       store,
@@ -142,7 +142,7 @@ describe("createForgeSession", () => {
 
   it("throws an actionable re-authentication error when every candidate fails", async () => {
     const store = memoryStore({ [REFRESH_TOKEN_KEY]: "stale" });
-    const session = createForgeSession({
+    const session = createDeskSession({
       config,
       seedRefreshToken: "seed-1",
       store,
@@ -151,6 +151,8 @@ describe("createForgeSession", () => {
       },
     });
 
-    await expect(session.getAccessToken()).rejects.toThrow(/Re-authenticate the Forge MCP server/);
+    await expect(session.getAccessToken()).rejects.toThrow(
+      /Re-authenticate the Eskala Desk MCP server/,
+    );
   });
 });

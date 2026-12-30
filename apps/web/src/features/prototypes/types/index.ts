@@ -18,7 +18,7 @@ export type {
   PrototypeUpdateInput,
   SharedPrototype,
   SharedPrototypeCommentInput,
-} from "@forge/core";
+} from "@desk/core";
 
 export interface PrototypeProject {
   id: string;

@@ -7,7 +7,7 @@ import {
   type DocComment,
   type DocShareOptions,
   type Note,
-} from "@forge/core";
+} from "@desk/core";
 import { z } from "zod";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";

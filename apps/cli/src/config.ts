@@ -1,24 +1,62 @@
-import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
+import { access, chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { ForgeConfig } from "@forge/core";
+import type { DeskConfig } from "@desk/core";
 
-const FORGE_DIR = join(homedir(), ".forge");
-const CONFIG_PATH = join(FORGE_DIR, "config.json");
+const LEGACY_FILES = ["config.json", "session.json"] as const;
 
-export function getForgeDir(): string {
-  return FORGE_DIR;
+export function getDeskDir(): string {
+  return join(homedir(), ".eskala-desk");
+}
+
+/** Directory used while the CLI was published as @codigoconelmer/forge-cli. */
+export function getLegacyDeskDir(): string {
+  return join(homedir(), ".forge");
 }
 
 export function getConfigPath(): string {
-  return CONFIG_PATH;
+  return join(getDeskDir(), "config.json");
+}
+
+function pathExists(path: string): Promise<boolean> {
+  return access(path).then(
+    () => true,
+    () => false,
+  );
+}
+
+/**
+ * Copies legacy config and session files once on first run so existing users stay signed in.
+ * Never modifies or deletes the legacy directory or its files.
+ */
+export async function migrateLegacyConfig(
+  legacyDir = getLegacyDeskDir(),
+  configDir = getDeskDir(),
+): Promise<boolean> {
+  if ((await pathExists(configDir)) || !(await pathExists(legacyDir))) {
+    return false;
+  }
+
+  await mkdir(configDir, { recursive: true, mode: 0o700 });
+  await chmod(configDir, 0o700);
+
+  for (const filename of LEGACY_FILES) {
+    const src = join(legacyDir, filename);
+    if (!(await pathExists(src))) continue;
+    const dest = join(configDir, filename);
+    const content = await readFile(src);
+    await writeFile(dest, content, { mode: 0o600 });
+    await chmod(dest, 0o600);
+  }
+
+  return true;
 }
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function parseConfig(value: unknown): ForgeConfig {
+export function parseConfig(value: unknown): DeskConfig {
   if (typeof value !== "object" || value === null) {
     throw new Error("Invalid config: expected an object.");
   }
@@ -29,7 +67,7 @@ export function parseConfig(value: unknown): ForgeConfig {
 
   if (!isNonEmptyString(url) || !isNonEmptyString(anonKey)) {
     throw new Error(
-      "Invalid config: url and anonKey are required. " + "Run: forge-cli init --from-web-env",
+      "Invalid config: url and anonKey are required. " + "Run: eskala-desk init --from-web-env",
     );
   }
 
@@ -39,14 +77,16 @@ export function parseConfig(value: unknown): ForgeConfig {
   };
 }
 
-export async function ensureForgeDir(): Promise<string> {
-  await mkdir(FORGE_DIR, { recursive: true, mode: 0o700 });
-  return FORGE_DIR;
+export async function ensureDeskDir(): Promise<string> {
+  const dir = getDeskDir();
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  await chmod(dir, 0o700);
+  return dir;
 }
 
-export async function readConfig(): Promise<ForgeConfig | null> {
+export async function readConfig(): Promise<DeskConfig | null> {
   try {
-    const raw = await readFile(CONFIG_PATH, "utf8");
+    const raw = await readFile(getConfigPath(), "utf8");
     return parseConfig(JSON.parse(raw) as unknown);
   } catch (error) {
     if (
@@ -61,13 +101,14 @@ export async function readConfig(): Promise<ForgeConfig | null> {
   }
 }
 
-export async function writeConfig(config: ForgeConfig): Promise<string> {
+export async function writeConfig(config: DeskConfig): Promise<string> {
   const parsed = parseConfig(config);
-  await ensureForgeDir();
-  await writeFile(CONFIG_PATH, `${JSON.stringify(parsed, null, 2)}\n`, {
+  await ensureDeskDir();
+  const configPath = getConfigPath();
+  await writeFile(configPath, `${JSON.stringify(parsed, null, 2)}\n`, {
     encoding: "utf8",
     mode: 0o600,
   });
-  await chmod(CONFIG_PATH, 0o600);
-  return CONFIG_PATH;
+  await chmod(configPath, 0o600);
+  return configPath;
 }

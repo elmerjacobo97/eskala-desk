@@ -159,7 +159,7 @@ describe("prototype-manifest", () => {
     expect(partitioned.orphanedKeys).toEqual(["old.removed"]);
   });
 
-  it("strips author CSP, meta refresh, and base tags (including quoted '>', entities, and comment/script decoys) and injects Forge CSP inside the real <head>", () => {
+  it("strips author CSP, meta refresh, and base tags (including quoted '>', entities, and comment/script decoys) and injects Eskala Desk CSP inside the real <head>", () => {
     const hostile = `<!-- <head> --><!doctype html><html><head>
       <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-eval'">
       <meta http-equiv="Content-Security-Policy-Report-Only" content="default-src *">

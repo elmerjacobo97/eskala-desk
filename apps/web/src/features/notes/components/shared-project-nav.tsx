@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { SharedProject, SharedProjectDoc } from "@forge/core";
+import type { SharedProject, SharedProjectDoc } from "@desk/core";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 

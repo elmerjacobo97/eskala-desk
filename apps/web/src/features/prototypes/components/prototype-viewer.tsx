@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { extractEditableKeys, partitionTextOverrides, type Prototype } from "@forge/core";
+import { extractEditableKeys, partitionTextOverrides, type Prototype } from "@desk/core";
 
 import { ConflictAlert } from "@/components/shared/conflict-alert";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";

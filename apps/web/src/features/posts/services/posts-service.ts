@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createPostsService, mapRowToPost, POST_COLUMNS } from "@forge/core";
+import { createPostsService, mapRowToPost, POST_COLUMNS } from "@desk/core";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { PostFilters } from "../schemas/post-filters";

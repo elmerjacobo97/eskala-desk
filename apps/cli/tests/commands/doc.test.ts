@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { DocComment, Note } from "@forge/core";
+import type { DocComment, Note } from "@desk/core";
 
 const mocks = vi.hoisted(() => ({
   createAuthedNotesService: vi.fn(),
@@ -90,7 +90,7 @@ afterEach(() => {
   process.exitCode = 0;
 });
 
-describe("forge-cli doc", () => {
+describe("eskala-desk doc", () => {
   it("adds a spec with default draft status", async () => {
     await runDoc([
       "add",

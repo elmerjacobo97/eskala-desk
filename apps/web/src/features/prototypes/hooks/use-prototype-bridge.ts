@@ -8,7 +8,7 @@ import {
   type PrototypeHostMessage,
   type PrototypeMode,
   type PrototypeTheme,
-} from "@forge/core";
+} from "@desk/core";
 
 export interface SelectedPrototypeText {
   key: string;
@@ -30,7 +30,7 @@ export interface UsePrototypeBridgeOptions {
 }
 
 /**
- * Isolated postMessage bridge between Forge host and a sandboxed (`allow-scripts` only) iframe.
+ * Isolated postMessage bridge between Eskala Desk host and a sandboxed (`allow-scripts` only) iframe.
  * Validates every incoming message strictly by `event.source === iframe.contentWindow` and Zod.
  * Never sends private user/session/comment data to the iframe.
  */

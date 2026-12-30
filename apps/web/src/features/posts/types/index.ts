@@ -8,4 +8,4 @@ export {
   type PostFormat,
   type PostStatus,
   type PostUpdateInput,
-} from "@forge/core";
+} from "@desk/core";

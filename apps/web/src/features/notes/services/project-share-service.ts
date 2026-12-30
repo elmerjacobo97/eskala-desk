@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createProjectsService } from "@forge/core";
+import { createProjectsService } from "@desk/core";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { ProjectShare } from "../types";

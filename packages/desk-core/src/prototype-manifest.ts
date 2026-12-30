@@ -199,6 +199,7 @@ export const prototypeManifestSchema = prototypeManifestInputSchema.transform(
 );
 
 const SCRIPT_TAG_REGEX = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+// Preserved prototype contract id: saved HTML prototypes embed `#forge-prototype-manifest`.
 const MANIFEST_ID_REGEX = /\bid\s*=\s*(?:"forge-prototype-manifest"|'forge-prototype-manifest')/i;
 const JSON_TYPE_REGEX = /\btype\s*=\s*(?:"application\/json"|'application\/json')/i;
 const HTML_COMMENT_REGEX = /<!--[\s\S]*?(?:-->|$)/g;
@@ -433,7 +434,7 @@ function hasBlockedHttpEquiv(attrSlice: string): boolean {
 }
 
 /**
- * Neutralizes author-provided CSP / refresh / <base> tags and injects Forge's strict CSP
+ * Neutralizes author-provided CSP / refresh / <base> tags and injects Eskala Desk's strict CSP
  * as the first tag inside the real (non-comment, non-rawtext) <head>, ready for
  * `<iframe sandbox="allow-scripts" srcDoc={...}>`.
  */

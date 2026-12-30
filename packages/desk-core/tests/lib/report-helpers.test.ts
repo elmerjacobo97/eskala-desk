@@ -54,7 +54,7 @@ function comment(overrides: Partial<TicketComment> = {}): TicketComment {
 }
 
 const projects = [
-  { id: "p1", name: "Forge" },
+  { id: "p1", name: "Eskala Desk" },
   { id: "p2", name: "Other" },
 ];
 
@@ -106,7 +106,7 @@ describe("groupActivity", () => {
     });
 
     expect(groups.map((group) => group.ticket.id)).toEqual(["t2", "t1"]);
-    expect(groups[1].project).toEqual({ id: "p1", name: "Forge" });
+    expect(groups[1].project).toEqual({ id: "p1", name: "Eskala Desk" });
     expect(groups[0].events).toHaveLength(1);
     expect(groups[1].comments[0].body).toBe("Done");
   });
@@ -213,7 +213,7 @@ describe("enrichWorkLogs & buildActivityReport", () => {
     expect(enriched.map((item) => item.id)).toEqual(["wl-new", "wl-mid", "wl-old"]);
     expect(enriched[0].project).toBeNull();
     expect(enriched[1].project).toEqual({ id: "p2", name: "Other" });
-    expect(enriched[2].project).toEqual({ id: "p1", name: "Forge" });
+    expect(enriched[2].project).toEqual({ id: "p1", name: "Eskala Desk" });
 
     const report = buildActivityReport({ window, tickets: [], workLogs: enriched });
     expect(report.window).toEqual(window);

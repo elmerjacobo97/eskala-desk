@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useTransition } from "react";
-import { sharedPrototypePath } from "@forge/core";
+import { sharedPrototypePath } from "@desk/core";
 import { toast } from "sonner";
 
 import { SharePopover } from "@/components/shared/share-popover";

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { shareTokenSchema, sharedPrototypeCommentCreateSchema } from "@forge/core";
+import { shareTokenSchema, sharedPrototypeCommentCreateSchema } from "@desk/core";
 
 import { sharedPrototypeService } from "./services/shared-prototype-service";
 import type { PrototypeComment } from "./types";

@@ -5,7 +5,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "paths": {
-      "@forge/core": ["../../packages/forge-core/src/index.ts"]
+      "@desk/core": ["../../packages/desk-core/src/index.ts"]
     },
     "types": ["node"],
     "noEmit": true,

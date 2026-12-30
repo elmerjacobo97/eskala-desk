@@ -1,6 +1,6 @@
 "use server";
 
-import { postCreateSchema, postUpdateSchema } from "@forge/core";
+import { postCreateSchema, postUpdateSchema } from "@desk/core";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 

@@ -15,7 +15,7 @@ export function DocToc({
       aria-label="Table of contents"
       className={cn("w-52 shrink-0", className)}
     >
-      <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+      <p className="mb-2 text-xs font-medium text-muted-foreground">
         On this page
       </p>
       <ul className="space-y-1 border-l border-border text-xs">
