@@ -1,19 +1,19 @@
 ---
-name: forge-tickets
-description: "Use when managing Forge Dev Board tickets with forge-cli: create, list, get, update, delete, move, next, comment, work a ticket by id, move a card, pick the next pending ticket, leave handoff comments, list or edit logged time sessions, open a board ticket while a spec is written, or annotate a spec's groups on the board."
+name: desk-tickets
+description: "Use when managing Eskala Desk Dev Board tickets with eskala-desk: create, list, get, update, delete, move, next, comment, work a ticket by id, move a card, pick the next pending ticket, leave handoff comments, list or edit logged time sessions, open a board ticket while a spec is written, or annotate a spec's groups on the board."
 license: MIT
 metadata:
   author: elmerjacobo97
   version: "1.3.0"
 ---
 
-# Forge Dev Board tickets (`forge-cli`)
+# Eskala Desk Dev Board tickets (`eskala-desk`)
 
-Use the global binary **`forge-cli`** (not Laravel Forge’s `forge`):
+Use the global binary **`eskala-desk`** (distinct from Laravel Forge’s `forge`):
 
 ```bash
-npm install -g @codigoconelmer/forge-cli@latest
-forge-cli --version   # requires >= 0.5.0 (comments, next, validation column, --branch, --pr-url, report)
+npm install -g @eskaladev/desk@latest
+eskala-desk --version   # requires >= 0.5.0 (comments, next, validation column, --branch, --pr-url, report)
 # `adjust-time --set-total` requires >= 0.8.0
 # `--responsible` requires >= 0.10.0
 # `--complexity`, `--start-date`, `--due-date` (and their --clear-* flags) require >= 0.11.0
@@ -25,24 +25,24 @@ Tickets sync to the same Supabase tables and transactional RPCs as the web app. 
 
 ## Transport: CLI or MCP
 
-With the Forge MCP connector, use the `forge_*` tools (no `init`/`login`). Without it, use `forge-cli`. The workflow rules are the same.
+With the Eskala Desk MCP connector, use the `desk_*` tools (no `init`/`login`). Without it, use `eskala-desk`. The workflow rules are the same.
 
-MCP `create`/`get`/`update`/`move` and CLI (`--json` `forgeUrl` or `forge:` line) results include the project board URL (`https://forge.elmerjacobo.dev/dev-board/<projectId>`). Always show it to the user.
+MCP `create`/`get`/`update`/`move` and CLI (`--json` `deskUrl` or `desk:` line) results include the project board URL (`https://desk.eskala.dev/dev-board/<projectId>`). Always show it to the user.
 
-| Action         | CLI                                                     | MCP                                                                                                           |
-| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| List           | `ticket list --project-id <id>`                         | `forge_list_tickets`                                                                                          |
-| Next pending   | `ticket next`                                           | `forge_next_ticket`                                                                                           |
-| Read           | `ticket get <id>`                                       | `forge_get_ticket`                                                                                            |
-| Create         | `ticket create`                                         | `forge_create_ticket`                                                                                         |
-| Move / handoff | `ticket move <id> --column ...`                         | `forge_move_ticket`                                                                                           |
-| Edit fields    | `ticket update` (includes title, description, priority) | `forge_update_ticket` (only branch, prUrl, responsible, planning fields; not title, description, or priority) |
-| Comment        | `ticket comment --author agent`                         | `forge_add_ticket_comment` (no `author`; use CLI when the handoff must be signed as agent)                    |
-| Time entries   | `ticket time-entries <id>`                              | `forge_list_ticket_time_entries`                                                                              |
-| Adjust time    | `ticket adjust-time`                                    | `forge_adjust_ticket_time`                                                                                    |
-| Pause / resume | `adjust-time --stop-at now` (pause)                     | `forge_pause_ticket` / `forge_resume_ticket`                                                                  |
-| Delete         | `ticket delete <id>`                                    | `forge_delete_ticket`                                                                                         |
-| Report         | `ticket report`                                         | `forge_activity_report`                                                                                       |
+| Action         | CLI                                                     | MCP                                                                                                          |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| List           | `ticket list --project-id <id>`                         | `desk_list_tickets`                                                                                          |
+| Next pending   | `ticket next`                                           | `desk_next_ticket`                                                                                           |
+| Read           | `ticket get <id>`                                       | `desk_get_ticket`                                                                                            |
+| Create         | `ticket create`                                         | `desk_create_ticket`                                                                                         |
+| Move / handoff | `ticket move <id> --column ...`                         | `desk_move_ticket`                                                                                           |
+| Edit fields    | `ticket update` (includes title, description, priority) | `desk_update_ticket` (only branch, prUrl, responsible, planning fields; not title, description, or priority) |
+| Comment        | `ticket comment --author agent`                         | `desk_add_ticket_comment` (no `author`; use CLI when the handoff must be signed as agent)                    |
+| Time entries   | `ticket time-entries <id>`                              | `desk_list_ticket_time_entries`                                                                              |
+| Adjust time    | `ticket adjust-time`                                    | `desk_adjust_ticket_time`                                                                                    |
+| Pause / resume | `adjust-time --stop-at now` (pause)                     | `desk_pause_ticket` / `desk_resume_ticket`                                                                   |
+| Delete         | `ticket delete <id>`                                    | `desk_delete_ticket`                                                                                         |
+| Report         | `ticket report`                                         | `desk_activity_report`                                                                                       |
 
 `--author` exists only in CLI.
 
@@ -51,27 +51,27 @@ MCP `create`/`get`/`update`/`move` and CLI (`--json` `forgeUrl` or `forge:` line
 One-time config:
 
 ```bash
-# inside the forge monorepo only (reads apps/web/.env.local):
-forge-cli init --from-web-env
+# inside the Eskala Desk monorepo only (reads apps/web/.env.local):
+eskala-desk init --from-web-env
 # from anywhere else, use the interactive prompt or pass flags:
-forge-cli init
-forge-cli init --url <url> --anon-key <key>
+eskala-desk init
+eskala-desk init --url <url> --anon-key <key>
 ```
 
 Then sign in:
 
 ```bash
-forge-cli login --email "<email>"
-# or interactive: forge-cli login
-forge-cli whoami
+eskala-desk login --email "<email>"
+# or interactive: eskala-desk login
+eskala-desk whoami
 ```
 
-Session and config live in `~/.forge/` (`config.json`, `session.json`) with mode `0600`.
+Session and config live in `~/.eskala-desk/` (`config.json`, `session.json`) with mode `0600`.
 
-If you do not have a project id yet, create one first (skill `forge-projects`):
+If you do not have a project id yet, create one first (skill `desk-projects`):
 
 ```bash
-forge-cli project create --name "My board" --json
+eskala-desk project create --name "My board" --json
 # → use the returned id as --project-id
 ```
 
@@ -80,7 +80,7 @@ forge-cli project create --name "My board" --json
 When the user asks to work on a ticket and gives its id — copied from the web board card menu → **Copy ID** — the first action is always to move it to `in_progress`:
 
 ```bash
-forge-cli ticket move <id> --column in_progress
+eskala-desk ticket move <id> --column in_progress
 ```
 
 Do this immediately, before planning, investigating, or reading any code: the timer must be running while you think. Re-running is safe — moving a ticket to the column it is already in is a no-op.
@@ -88,8 +88,8 @@ Do this immediately, before planning, investigating, or reading any code: the ti
 Then load full context:
 
 ```bash
-forge-cli ticket get <id> --json
-forge-cli ticket comments <id> --json
+eskala-desk ticket get <id> --json
+eskala-desk ticket comments <id> --json
 ```
 
 `get` returns the ticket (title, description, column, priority, timer, branch, PR). `comments` returns the append-only thread.
@@ -116,16 +116,16 @@ The ticket time is **not** the AI wall-clock. It is the average time a mid-level
 At handoff, after the move to `validation`, stop the timer logging that estimate:
 
 ```bash
-forge-cli ticket move <id> --column validation --branch dev/handoff
-forge-cli ticket adjust-time <id> --stop-with 2h   # human estimate; leaves the ticket paused
+eskala-desk ticket move <id> --column validation --branch dev/handoff
+eskala-desk ticket adjust-time <id> --stop-with 2h   # human estimate; leaves the ticket paused
 ```
 
-- `validation` starts the timer, so `--stop-with` goes after the move. Needs `forge-cli >= 0.12.0`.
+- `validation` starts the timer, so `--stop-with` goes after the move. Needs `eskala-desk >= 0.12.0`.
 - Spec group tickets: one estimate per group.
 
 ## Spec / OpenSpec-driven tickets
 
-A ticket can be a slice of an approved spec or OpenSpec change. The plan lives in the repo; the ticket fences the scope and tracks state and time. `/spec` and `/spec-impl` do not know Forge. This skill is the only place that creates or moves those tickets, and only when the owner asks.
+A ticket can be a slice of an approved spec or OpenSpec change. The plan lives in the repo; the ticket fences the scope and tracks state and time. `/spec` and `/spec-impl` do not know Eskala Desk. This skill is the only place that creates or moves those tickets, and only when the owner asks.
 
 Reference convention — write it in the description when the tickets are created:
 
@@ -140,7 +140,7 @@ Do not hand a ticket id to `/spec-impl`. That command implements the whole spec.
 When the owner is about to write a spec and wants that time on the board ("voy a armar una spec", "abre el ticket de la spec"), create one ticket before any spec questions:
 
 ```bash
-forge-cli ticket create \
+eskala-desk ticket create \
   --project-id <projectId> \
   --title "SPEC: <one-sentence objective>" \
   --description "Spec: specs/NN-slug.md — diseño" \
@@ -158,7 +158,7 @@ When the owner asks to put the spec's groups on the board ("anota los grupos", "
 - If the design ticket for that spec exists, `ticket update` it into Group 1. Keep its column and its logged time. Do not move it to `validation`.
 
 ```bash
-forge-cli ticket update <designTicketId> \
+eskala-desk ticket update <designTicketId> \
   --title "T1 SPEC NN: <group 1 name>" \
   --description "Spec: specs/NN-slug.md — Group 1"
 ```
@@ -166,7 +166,7 @@ forge-cli ticket update <designTicketId> \
 - Create every other group in `todo`:
 
 ```bash
-forge-cli ticket create --project-id <projectId> \
+eskala-desk ticket create --project-id <projectId> \
   --title "T3 SPEC NN: <group name>" \
   --description "Spec: specs/NN-slug.md — Group N" \
   --column todo \
@@ -195,13 +195,13 @@ When a ticket's title, description, or comments carry a `Spec:` or `Change:` ref
 When the user says something like “add a ticket” / “create a card on the board”:
 
 1. Ask for `project-id` unless the user names the project; never guess it. Also require `title`. Confirm the project name in the reply after create (the MCP result includes `projectName`). Optional: `description`, `priority`, `column`.
-2. Run `forge-cli ticket create` with the flags below.
+2. Run `eskala-desk ticket create` with the flags below.
 3. Confirm success by printing the returned `id` (or use `--json` and read the object).
 
 ```bash
-forge-cli ticket create --project-id <projectId> --title "Ship CLI tickets"
+eskala-desk ticket create --project-id <projectId> --title "Ship CLI tickets"
 
-forge-cli ticket create \
+eskala-desk ticket create \
   --project-id <projectId> \
   --title "WIP: auth fix" \
   --description "Reproduce and fix login edge case" \
@@ -214,8 +214,8 @@ forge-cli ticket create \
 Follow **Annotate the groups** above: one ticket per implementation-plan group (spec flow) or per `tasks.md` section (OpenSpec), not per individual step. The group the owner already tracked while writing the spec becomes Group 1; the rest are created in `todo`. Put the reference in `--description` so the working session knows where the plan lives:
 
 ```bash
-forge-cli ticket create --project-id <projectId> \
-  --title "T3 SPEC 21: CLI forge-cli idea" \
+eskala-desk ticket create --project-id <projectId> \
+  --title "T3 SPEC 21: CLI eskala-desk idea" \
   --description "Spec: specs/21-ideas-tool.md — Group 3" \
   --column todo \
   --priority med
@@ -247,9 +247,9 @@ Invalid input exits non-zero with a clear error — fix flags and retry. Do not 
 Change column with `move` (not `update`). Move appends to the end of the destination column and applies timer/events like the web:
 
 ```bash
-forge-cli ticket move <id> --column in_progress
-forge-cli ticket move <id> --column validation
-forge-cli ticket move <id> --column done --json
+eskala-desk ticket move <id> --column in_progress
+eskala-desk ticket move <id> --column validation
+eskala-desk ticket move <id> --column done --json
 ```
 
 Timer-active columns are `in_progress` and `validation`. Entering either starts the timer, moving between them keeps it running, and leaving both with an active timer writes a time entry. `review` and `done` do not count time.
@@ -261,22 +261,22 @@ Timer-active columns are `in_progress` and `validation`. Entering either starts 
 Fix the logged time of a ticket with exactly one flag:
 
 ```bash
-forge-cli ticket adjust-time <id> --set 1h30m     # rewrite the last closed session
-forge-cli ticket adjust-time <id> --set-total 20m # set the logged total (no time entries yet)
-forge-cli ticket adjust-time <id> --remove-last  # delete the last closed session
-forge-cli ticket adjust-time <id> --stop-at now  # stop the running session (now = pause)
-forge-cli ticket adjust-time <id> --stop-with 3h # stop now, logging 3h even if longer than elapsed
-forge-cli ticket adjust-time <id> --add 45m      # log a manual session ending now
-forge-cli ticket adjust-time <id> --add 2h --date 2026-09-28        # log it on a past day
-forge-cli ticket adjust-time <id> --update-entry <entryId> 1h30m     # rewrite that session
-forge-cli ticket adjust-time <id> --delete-entry <entryId>           # delete that session
+eskala-desk ticket adjust-time <id> --set 1h30m     # rewrite the last closed session
+eskala-desk ticket adjust-time <id> --set-total 20m # set the logged total (no time entries yet)
+eskala-desk ticket adjust-time <id> --remove-last  # delete the last closed session
+eskala-desk ticket adjust-time <id> --stop-at now  # stop the running session (now = pause)
+eskala-desk ticket adjust-time <id> --stop-with 3h # stop now, logging 3h even if longer than elapsed
+eskala-desk ticket adjust-time <id> --add 45m      # log a manual session ending now
+eskala-desk ticket adjust-time <id> --add 2h --date 2026-09-28        # log it on a past day
+eskala-desk ticket adjust-time <id> --update-entry <entryId> 1h30m     # rewrite that session
+eskala-desk ticket adjust-time <id> --delete-entry <entryId>           # delete that session
 ```
 
 - Durations require a unit: `30m`, `90m`, `1h30m`, `2h`; `0m` removes the session.
 - `--set` edits the last **closed** session; with the timer running it edits the previous one. Use `--stop-at` for the current run.
 - `--set-total` sets `total_elapsed_ms` directly and only works when the ticket has no time entries (backfill planning time); later `--set`, `--remove-last` or `--stop-at` recompute the total from entries and drop it.
 - `--stop-at` accepts `now` or an ISO 8601 timestamp and leaves the ticket paused.
-- `--stop-with <duration>` stops the running session now and logs that duration even when it exceeds the elapsed time (the session start moves back). Needs `forge-cli >= 0.12.0`.
+- `--stop-with <duration>` stops the running session now and logs that duration even when it exceeds the elapsed time (the session start moves back). Needs `eskala-desk >= 0.12.0`.
 - `--add <duration>` logs a manual session in any column, even from `0m`. `--date <YYYY-MM-DD>` is optional (local day, never in the future; defaults to today) and the session ends at the end of that day.
 - `--update-entry <entryId> <duration>` rewrites one session by id, and `--delete-entry <entryId>` deletes it. `0m` in `--update-entry` also removes the session.
 - Every duration change writes an audit comment on the ticket (backend RPC).
@@ -286,53 +286,53 @@ forge-cli ticket adjust-time <id> --delete-entry <entryId>           # delete th
 Every session of a ticket, newest first, with its `entryId` (the id `--update-entry` and `--delete-entry` need):
 
 ```bash
-forge-cli ticket time-entries <id>
-forge-cli ticket time-entries <id> --json
+eskala-desk ticket time-entries <id>
+eskala-desk ticket time-entries <id> --json
 ```
 
-MCP: `forge_list_ticket_time_entries({ ticketId })` returns the same list (`id`, `startedAt`, `endedAt`, `durationMs`), and `forge_adjust_ticket_time` takes `add` (+ optional `date` or `endedAt`), `updateEntry: { entryId, duration }`, and `deleteEntry` alongside the older actions.
+MCP: `desk_list_ticket_time_entries({ ticketId })` returns the same list (`id`, `startedAt`, `endedAt`, `durationMs`), and `desk_adjust_ticket_time` takes `add` (+ optional `date` or `endedAt`), `updateEntry: { entryId, duration }`, and `deleteEntry` alongside the older actions.
 
 ## Agent ticket loop
 
-Use this loop when working a ticket end to end as an agent. If the user already gave you a ticket id, skip ranking: move it to `in_progress` first (step 2) — before planning, investigating, or reading code — then load context with `forge-cli ticket get <id> --json` and `forge-cli ticket comments <id> --json`.
+Use this loop when working a ticket end to end as an agent. If the user already gave you a ticket id, skip ranking: move it to `in_progress` first (step 2) — before planning, investigating, or reading code — then load context with `eskala-desk ticket get <id> --json` and `eskala-desk ticket comments <id> --json`.
 
-1. **Pick work**: `forge-cli ticket next --json` returns the best pending `todo` ticket, ranked by priority (`high → med → low`) with ties broken by board position. It also returns the ticket's project, its comments, and any tickets already active in `in_progress` or `validation` (a warning, not a blocker). Always pass `--project-id <id>` to scope both the candidates and the active list to one project. Omit it only when the user asks for work across any project; without it, candidates span all projects.
+1. **Pick work**: `eskala-desk ticket next --json` returns the best pending `todo` ticket, ranked by priority (`high → med → low`) with ties broken by board position. It also returns the ticket's project, its comments, and any tickets already active in `in_progress` or `validation` (a warning, not a blocker). Always pass `--project-id <id>` to scope both the candidates and the active list to one project. Omit it only when the user asks for work across any project; without it, candidates span all projects.
 
    ```bash
-   forge-cli ticket next --project-id <projectId> --json
-   forge-cli ticket next   # all projects; only when the user asks for it
+   eskala-desk ticket next --project-id <projectId> --json
+   eskala-desk ticket next   # all projects; only when the user asks for it
    ```
 
    `next` is read-only: it never moves tickets or writes comments. When there is no `todo` work, the text says `No pending tickets.` and `--json` returns `{ "ticket": null, ... }` (exit code 0).
 
-2. **Start**: `forge-cli ticket move <id> --column in_progress` (starts the timer).
+2. **Start**: `eskala-desk ticket move <id> --column in_progress` (starts the timer).
 3. **Work** the ticket.
 4. **Hand off**: comment first, then move to `validation` with the branch in the same call. This is where the agent's column moves end.
    - `validation` is the owner/agent verification loop: implementation is done but not approved yet. The handoff stops the timer with the human estimate; the owner resumes it if fixes are needed. All adjustments happen here, not after review.
    - `review` and `done` are **owner-only**: never move a ticket there on your own, not even when the owner says "cierra el ticket". The only exception is an explicit order in the current message ("move the ticket to review" / "move it to done"). Otherwise remind the owner to move it manually once verified.
 
    ```bash
-   forge-cli ticket comment <id> --body "Implemented X; tests green" --author agent
-   forge-cli ticket move <id> --column validation --branch dev/handoff
-   forge-cli ticket adjust-time <id> --stop-with 2h   # human estimate, see "Logged time = human estimate"
+   eskala-desk ticket comment <id> --body "Implemented X; tests green" --author agent
+   eskala-desk ticket move <id> --column validation --branch dev/handoff
+   eskala-desk ticket adjust-time <id> --stop-with 2h   # human estimate, see "Logged time = human estimate"
    # only when the current message explicitly orders it:
-   forge-cli ticket move <id> --column review \
-     --pr-url "https://github.com/acme/forge/pull/17"
+   eskala-desk ticket move <id> --column review \
+     --pr-url "https://github.com/acme/desk/pull/17"
    ```
 
 ## Git workflow
 
 Match **intent, not exact wording**. Any phrasing in any language counts. Non-exhaustive examples:
 
-- **Open work:** "trabaja el ticket <id>", "trabaja en el ticket <id>", "trabajemos el ticket <id>", "work ticket <id>", "work on ticket <id>", "let's work on ticket <id> with forge-cli", "pick up ticket <id>", "start ticket <id>".
+- **Open work:** "trabaja el ticket <id>", "trabaja en el ticket <id>", "trabajemos el ticket <id>", "work ticket <id>", "work on ticket <id>", "let's work on ticket <id> with eskala-desk", "pick up ticket <id>", "start ticket <id>".
 - **Close work:** "cierra el ticket <id>", "cierra el ticket", "close the ticket", "finish the ticket", "complete the ticket", "merge and close", "ship it".
 
 If a ticket id appears together with an order to start or finish work — even embedded in another payload (design feedback, bug report, review notes) — treat it as a trigger: load this skill, move the ticket to `in_progress` immediately, and only then plan or touch code.
 
 ### Open work — "trabaja el ticket <id>" / "work on ticket <id>"
 
-1. **Move to `in_progress` first**: `forge-cli ticket move <id> --column in_progress` — before planning, investigating, or any git step. The timer must run while you think. Re-running is safe (same-column move is a no-op).
-2. Load context: `forge-cli ticket get <id> --json` and `forge-cli ticket comments <id> --json`.
+1. **Move to `in_progress` first**: `eskala-desk ticket move <id> --column in_progress` — before planning, investigating, or any git step. The timer must run while you think. Re-running is safe (same-column move is a no-op).
+2. Load context: `eskala-desk ticket get <id> --json` and `eskala-desk ticket comments <id> --json`.
 3. Resolve the default branch (never assume `main`):
    - `git symbolic-ref --short refs/remotes/origin/HEAD` → strip `origin/` (e.g. `main`, `development`).
    - Fallback: `git remote show origin` → "HEAD branch".
@@ -363,10 +363,10 @@ Comments are append-only plain text (1–5000 characters), ordered oldest first.
 **Keep agent comments short (1–3 lines).** State outcome, verification, and blockers only. Do not paste changelogs, file lists, hashes, timings, or a play-by-play — details live in the code, the branch, and the diff. The web dialog renders markdown, so bullet lists are fine, but a one-liner is preferred.
 
 ```bash
-forge-cli ticket comment <id> --body "Handoff notes"        # author defaults to user
-forge-cli ticket comment <id> --body "Done; tests green" --author agent
-forge-cli ticket comments <id>
-forge-cli ticket comments <id> --json
+eskala-desk ticket comment <id> --body "Handoff notes"        # author defaults to user
+eskala-desk ticket comment <id> --body "Done; tests green" --author agent
+eskala-desk ticket comments <id>
+eskala-desk ticket comments <id> --json
 ```
 
 `comment` on a missing or foreign ticket exits non-zero with `Ticket not found.` and creates nothing.
@@ -400,10 +400,10 @@ forge-cli ticket comments <id> --json
 | `--clear-due-date`                 | clear Due Date                                |
 
 ```bash
-forge-cli ticket create --project-id <projectId> --title "Plan release" \
+eskala-desk ticket create --project-id <projectId> --title "Plan release" \
   --complexity high --start-date 2026-09-28T21:29:00-06:00 --due-date 2026-10-02T17:00:00-06:00
-forge-cli ticket update <id> --complexity medium --responsible "Ana"
-forge-cli ticket update <id> --clear-complexity --clear-start-date --clear-due-date
+eskala-desk ticket update <id> --complexity medium --responsible "Ana"
+eskala-desk ticket update <id> --clear-complexity --clear-start-date --clear-due-date
 ```
 
 - Omitting a flag keeps the current value. Clearing needs the explicit `--clear-*` flag.
@@ -415,30 +415,30 @@ forge-cli ticket update <id> --clear-complexity --clear-start-date --clear-due-d
 
 ```bash
 # List (requires --project-id; text by default)
-forge-cli ticket list --project-id <projectId>
-forge-cli ticket list --project-id <projectId> --column todo
+eskala-desk ticket list --project-id <projectId>
+eskala-desk ticket list --project-id <projectId> --column todo
 
 # Machine-readable (agents / scripts)
-forge-cli ticket next --json
-forge-cli ticket list --project-id <projectId> --json
-forge-cli ticket get <id> --json
-forge-cli ticket create --project-id <projectId> ... --json
-forge-cli ticket update <id> --title "New title" --json
-forge-cli ticket move <id> --column review --json
-forge-cli ticket adjust-time <id> --set 1h30m --json
-forge-cli ticket adjust-time <id> --set-total 20m --json
-forge-cli ticket adjust-time <id> --add 45m --date 2026-09-28 --json
-forge-cli ticket adjust-time <id> --update-entry <entryId> 1h30m --json
-forge-cli ticket time-entries <id> --json
-forge-cli ticket comment <id> --body "Notes" --author agent --json
-forge-cli ticket comments <id> --json
-forge-cli ticket report --days 7 --json
-forge-cli ticket delete <id> --json
+eskala-desk ticket next --json
+eskala-desk ticket list --project-id <projectId> --json
+eskala-desk ticket get <id> --json
+eskala-desk ticket create --project-id <projectId> ... --json
+eskala-desk ticket update <id> --title "New title" --json
+eskala-desk ticket move <id> --column review --json
+eskala-desk ticket adjust-time <id> --set 1h30m --json
+eskala-desk ticket adjust-time <id> --set-total 20m --json
+eskala-desk ticket adjust-time <id> --add 45m --date 2026-09-28 --json
+eskala-desk ticket adjust-time <id> --update-entry <entryId> 1h30m --json
+eskala-desk ticket time-entries <id> --json
+eskala-desk ticket comment <id> --body "Notes" --author agent --json
+eskala-desk ticket comments <id> --json
+eskala-desk ticket report --days 7 --json
+eskala-desk ticket delete <id> --json
 
 # Update fields only (not column, not project)
-forge-cli ticket update <id> --description "Updated notes" --priority low
+eskala-desk ticket update <id> --description "Updated notes" --priority low
 
-forge-cli logout
+eskala-desk logout
 ```
 
 `--json` applies to every ticket command, including `delete`. Without it, output is human-readable text (includes `projectId`, branch/PR, and a short timer summary).
@@ -449,8 +449,8 @@ With `--json`, any error prints `{"error":{"message":"..."}}` to stderr and exit
 
 ## Agent checklist
 
-- Show the Forge link (`forgeUrl` from MCP/CLI JSON, or `forge:` line from CLI text) to the user after create/update/move.
-- Use **`forge-cli`**, never bare `forge` (conflicts with Laravel Forge CLI).
+- Show the Eskala Desk link (`deskUrl` from MCP/CLI JSON, or `desk:` line from CLI text) to the user after create/update/move.
+- Use **`eskala-desk`**, never bare `forge` (conflicts with Laravel Forge CLI).
 - Ensure `init` + `login` before ticket mutations. Re-run `init --from-web-env` if Dev Board table IDs are missing from config.
 - Start agent work from `ticket next`; it is read-only.
 - When the owner names a ticket to work on (any phrasing, any language), move it to `in_progress` immediately — before planning, investigating, or touching code. Planning time counts; the timer must be running. Re-running the move is safe (same-column move is a no-op). If the ticket is paused in `in_progress`, move it to `todo` and then to `in_progress` so the timer resumes.
@@ -465,9 +465,9 @@ With `--json`, any error prints `{"error":{"message":"..."}}` to stderr and exit
 - Never commit during open work: no commit for the implementation, the tests, the spec group's checkbox update, or the OpenSpec `tasks.md` checkbox update. Leave the changes in the working tree; commit only when the owner explicitly orders close ("cierra el ticket", Close work).
 - Logged time is the mid-level human-dev estimate, never the AI wall-clock: at handoff run `adjust-time --stop-with <estimate>` after the move to `validation`.
 - Column moves by the agent end at `validation` (owner/agent verification; adjustments happen there). `review` and `done` are owner-only: never move there on your own, not even when the owner says "cierra el ticket". Only an explicit order in the same message ("move it to review/done") authorizes it — otherwise remind the owner to move it manually.
-- Responsible, complexity, Start Date and Due Date are optional and owner-provided. Dates are ISO 8601 with offset, Start Date <= Due Date. Omit a flag to keep a value; use `--clear-*` to clear it. Requires `forge-cli >= 0.11.0` for the planning fields.
+- Responsible, complexity, Start Date and Due Date are optional and owner-provided. Dates are ISO 8601 with offset, Start Date <= Due Date. Omit a flag to keep a value; use `--clear-*` to clear it. Requires `eskala-desk >= 0.11.0` for the planning fields.
 - Columns only: `backlog`, `todo`, `in_progress`, `validation`, `review`, `done`.
 - Priorities only: `low`, `med`, `high`.
 - Do not pause/resume timers via raw `set_dev_board_ticket_timer`, read analytics, reorder with `--position`, move tickets between projects, or cascade-delete events — out of scope for this CLI surface. Time corrections go through `ticket adjust-time` (`--set`, `--set-total`, `--remove-last`, `--stop-at`, `--stop-with`, `--add` + `--date`, `--update-entry`, `--delete-entry`); list session ids with `ticket time-entries <id>`.
-- Projects stay under `forge-cli project` / skill `forge-projects`. Resources stay under `forge-cli resource` / skill `forge-resources`.
-- Weekly activity summaries for the Friday meeting: use skill `forge-weekly` (`forge-cli ticket report`). It is read-only; never mix a report with ticket mutations.
+- Projects stay under `eskala-desk project` / skill `desk-projects`. Resources stay under `eskala-desk resource` / skill `desk-resources`.
+- Weekly activity summaries for the Friday meeting: use skill `desk-weekly` (`eskala-desk ticket report`). It is read-only; never mix a report with ticket mutations.

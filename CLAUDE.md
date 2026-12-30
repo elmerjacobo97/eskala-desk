@@ -10,11 +10,11 @@ See the root `package.json` for workspace scripts. Command scope and single-file
 
 ## Architecture
 
-**Workspace**: pnpm workspace with `apps/web` (Next.js 16), `apps/cli` (`forge-cli`), and `apps/mcp` (remote Cloudflare Worker). They share Supabase backend data. `packages/forge-core` contains shared CLI/MCP services.
+**Workspace**: pnpm workspace with `apps/web` (Next.js 16), `apps/cli` (`eskala-desk`), and `apps/mcp` (remote Cloudflare Worker). They share Supabase backend data. `packages/desk-core` contains shared CLI/MCP services.
 
 **Feature-first structure**: `apps/web/src/features/<feature>/` owns each feature's `components/`, `hooks/`, `services/`, `schemas/`, `types/`, `utils/`, and `actions.ts`. Active features: `today`, `dev-board`, `work-log`, `posts`, `notes` (the Docs tool), `resources`, `search`, `notifications`, and `auth`. Keep feature logic inside its feature folder unless it is genuinely shared.
 
-**Tests**: web tests are colocated with the module they cover (`<module>.test.ts(x)`), with shared setup in `apps/web/src/test/setup.ts`. CLI-only tests live in `apps/cli/tests/`. Schema and service tests live in `packages/forge-core/tests/`. MCP tests live in `apps/mcp/tests/`.
+**Tests**: web tests are colocated with the module they cover (`<module>.test.ts(x)`), with shared setup in `apps/web/src/test/setup.ts`. CLI-only tests live in `apps/cli/tests/`. Schema and service tests live in `packages/desk-core/tests/`. MCP tests live in `apps/mcp/tests/`.
 
 **Routing**: Next.js App Router under `apps/web/src/app/`. `(auth)` holds login, `(authenticated)` performs the server-side session guard, and `s/` serves the public review links. Keep pages thin.
 

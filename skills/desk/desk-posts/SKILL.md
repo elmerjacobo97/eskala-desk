@@ -1,27 +1,27 @@
 ---
-name: forge-posts
-description: "Use when planning, listing, searching, creating, scheduling, rescheduling, updating, or deleting TikTok posts in the Forge content calendar (/posts), or saving a post's title, caption, pinned comment, or file path, via MCP (forge_*_post) or CLI (forge-cli post)."
+name: desk-posts
+description: "Use when planning, listing, searching, creating, scheduling, rescheduling, updating, or deleting TikTok posts in the Eskala Desk content calendar (/posts), or saving a post's title, caption, pinned comment, or file path, via MCP (desk_*_post) or CLI (eskala-desk post)."
 license: MIT
 metadata:
   author: elmerjacobo97
   version: "1.0.0"
 ---
 
-# Forge Posts (`forge_*_post` or `forge-cli post`)
+# Eskala Desk Posts (`desk_*_post` or `eskala-desk post`)
 
-Manage the TikTok content calendar shown in the web `/posts`. Forge stores the plan and the texts to copy; it does not publish to TikTok.
+Manage the TikTok content calendar shown in the web `/posts`. Eskala Desk stores the plan and the texts to copy; it does not publish to TikTok.
 
 ## Transport: MCP or CLI
 
-With the Forge MCP connector, prefer the `forge_*_post` tools. Without it, use `forge-cli post` (requires `forge-cli >= 0.18.0`).
+With the Eskala Desk MCP connector, prefer the `desk_*_post` tools. Without it, use `eskala-desk post` (requires `eskala-desk >= 0.18.0`).
 
 | Action | MCP | CLI |
 | --- | --- | --- |
-| List / search | `forge_list_posts` | `forge-cli post list` |
-| Read one, with every text | `forge_get_post` | `forge-cli post get <id>` |
-| Create | `forge_create_post` | `forge-cli post create` |
-| Update | `forge_update_post` | `forge-cli post update <id>` |
-| Delete | `forge_delete_post` | `forge-cli post delete <id>` |
+| List / search | `desk_list_posts` | `eskala-desk post list` |
+| Read one, with every text | `desk_get_post` | `eskala-desk post get <id>` |
+| Create | `desk_create_post` | `eskala-desk post create` |
+| Update | `desk_update_post` | `eskala-desk post update <id>` |
+| Delete | `desk_delete_post` | `eskala-desk post delete <id>` |
 
 Lists return summaries without the caption and notes. Read the post before you edit one of its texts.
 
@@ -53,16 +53,16 @@ To clear a field: `null` in MCP, `--clear music,time` in the CLI.
 
 ```bash
 # Is the topic already there?
-forge-cli post list --q ripgrep --json
+eskala-desk post list --q ripgrep --json
 
 # What is scheduled this week?
-forge-cli post list --status scheduled --from 2027-01-11 --to 2027-01-17
+eskala-desk post list --status scheduled --from 2027-01-11 --to 2027-01-17
 
 # Create with exact texts: write the JSON file first, then
-forge-cli post create --input post.json --json
+eskala-desk post create --input post.json --json
 
 # Reschedule
-forge-cli post update <id> --date 2027-01-20 --json
+eskala-desk post update <id> --date 2027-01-20 --json
 ```
 
 `post.json` uses the field names of the table:
@@ -85,6 +85,6 @@ forge-cli post update <id> --date 2027-01-20 --json
 - For captions, use MCP or `--input`. With `--caption`, the shell can change `$`, backticks, and line breaks.
 - Mark a post as scheduled only when the user says it is made and scheduled. If unsure, leave it as an idea.
 - Do not invent dates, accounts, or metrics.
-- Always show `forgeUrl` (or the `forge:` line) after create or update.
+- Always show `deskUrl` (or the `desk:` line) after create or update.
 - Delete only when the user explicitly asks; it cannot be undone.
-- Use **`forge-cli`**, never bare `forge`, and `--json` when you parse the output.
+- Use **`eskala-desk`**, and `--json` when you parse the output.

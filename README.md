@@ -1,23 +1,23 @@
-# Forge
+# Eskala Desk
 
-Forge is a personal developer workspace: **Today** (daily home), **Projects** (Kanban, Review Inbox, timers & analytics), **Work Log** (off-ticket work & Weekly Summary), **Posts** (TikTok content calendar), **Docs & Specs** (notes, specs, shareable `/s/[token]` review links), **Prototypes** (isolated HTML screen prototypes with pinned comments, text overrides, and `/s/proto/[token]` share links), and **Resources** (bookmarks). Web, CLI, and MCP share the same Supabase backend.
+Eskala Desk is a personal developer workspace: **Today** (daily home), **Projects** (Kanban, Review Inbox, timers & analytics), **Work Log** (off-ticket work & Weekly Summary), **Posts** (TikTok content calendar), **Docs & Specs** (notes, specs, shareable `/s/[token]` review links), **Prototypes** (isolated HTML screen prototypes with pinned comments, text overrides, and `/s/proto/[token]` share links), and **Resources** (bookmarks). Web, CLI, and MCP share the same Supabase backend.
 
 ## Stack
 
 - **Web:** Next.js 16 (App Router, Server Components, Server Actions) + React 19 + strict TypeScript + Tailwind CSS 4 + shadcn/ui.
 - **Backend:** Supabase (Postgres with RLS, auth, and transactional RPCs).
-- **CLI:** `@codigoconelmer/forge-cli` (`forge-cli` binary) on the same Supabase project.
-- **MCP:** Remote Cloudflare Worker (`apps/mcp`) with GitHub OAuth 2.1 over `@forge/core`.
+- **CLI:** `@eskaladev/desk` (`eskala-desk` binary) on the same Supabase project.
+- **MCP:** Remote Cloudflare Worker (`apps/mcp`) with GitHub OAuth 2.1 over `@desk/core`.
 - **Approach:** browser-first, no Tauri, Rust, or native IPC.
 
 ## Structure
 
 ```
 apps/web              Next.js 16: routes in src/app, features in src/features
-apps/cli              forge-cli: projects, tickets, docs, prototypes, posts, work logs, and resources
+apps/cli              eskala-desk: projects, tickets, docs, prototypes, posts, work logs, and resources
 apps/mcp              Remote MCP: Dev Board, docs/notes, prototypes, posts, work logs, and resources tools
-packages/forge-core   Shared Supabase schemas, services, and helpers (runtime-agnostic)
-skills/forge          Agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity
+packages/desk-core    Shared Supabase schemas, services, and helpers (runtime-agnostic)
+skills/desk           Agent skills for Claude Code, Cursor, Codex, OpenCode, and Antigravity
 supabase/migrations   Supabase schema (tables, RLS, RPCs)
 docs                  Product, setup guides, and coding standards
 specs                 Feature specifications
@@ -40,7 +40,7 @@ pnpm doctor        # React Doctor (web)
 pnpm check         # Build, test, lint, MCP typecheck, and React Doctor
 ```
 
-To run a single web test: `pnpm --filter @forge/web exec vitest run --config tests.config.ts <path>`. For the CLI: `pnpm --filter ./apps/cli exec vitest run tests/<group>/<file>.test.ts`.
+To run a single web test: `pnpm --filter @desk/web exec vitest run --config tests.config.ts <path>`. For the CLI: `pnpm --filter ./apps/cli exec vitest run tests/<group>/<file>.test.ts`.
 
 ## Web tools
 
@@ -55,52 +55,52 @@ To run a single web test: `pnpm --filter @forge/web exec vitest run --config tes
 ## CLI
 
 ```bash
-forge-cli init --from-web-env              # Configure against the Supabase project
-forge-cli login --email "<email>"
-forge-cli project list
-forge-cli ticket list --project-id <id>
-forge-cli ticket report --days 7 --json
-forge-cli log add "Weekly sync" --kind meeting --duration 30m
-forge-cli post list --status scheduled
-forge-cli doc list --q router
-forge-cli prototype list --project-id <id> --json
-forge-cli resource list --json             # alias: bookmark
+eskala-desk init --from-web-env              # Configure against the Supabase project
+eskala-desk login --email "<email>"
+eskala-desk project list
+eskala-desk ticket list --project-id <id>
+eskala-desk ticket report --days 7 --json
+eskala-desk log add "Weekly sync" --kind meeting --duration 30m
+eskala-desk post list --status scheduled
+eskala-desk doc list --q router
+eskala-desk prototype list --project-id <id> --json
+eskala-desk resource list --json             # alias: bookmark
 ```
 
-Session and configuration are stored in `~/.forge/` with `0600` permissions.
+Session and configuration are stored in `~/.eskala-desk/` with `0600` permissions (on first run, existing files in `~/.forge/` are copied automatically without modifying the originals).
 
 ## Agent skills
 
-Forge skills live in `skills/forge/` and work in Claude Code, Cursor, Codex, OpenCode, and Antigravity. Once installed, you do not invoke them manually — just ask your agent in natural language and it loads the matching skill, using MCP when connected or `forge-cli` otherwise.
+Eskala Desk skills live in `skills/desk/` and work in Claude Code, Cursor, Codex, OpenCode, and Antigravity. Once installed, you do not invoke them manually — just ask your agent in natural language and it loads the matching skill, using MCP when connected or `eskala-desk` otherwise.
 
 ### Install
 
 ```bash
-npx skills@latest add elmerjacobo97/forge
+npx skills@latest add elmerjacobo97/eskala-desk
 ```
 
 To install them inside a specific project:
 
 ```bash
-git clone https://github.com/elmerjacobo97/forge.git ~/.forge
+git clone https://github.com/elmerjacobo97/eskala-desk.git ~/.eskala-desk-skills
 cd ~/my-project
-~/.forge/scripts/install-to-agent.sh cursor
+~/.eskala-desk-skills/scripts/install-to-agent.sh cursor
 ```
 
-The argument is `claude`, `cursor`, `codex`, `antigravity`, or `opencode`. Run it from the target project, not from Forge. With `claude` it creates symlinks in the project's `.claude/skills/`; with `codex` and `antigravity` it copies the skills and replaces the previous copy.
+The argument is `claude`, `cursor`, `codex`, `antigravity`, or `opencode`. Run it from the target project, not from Eskala Desk. With `claude` it creates symlinks in the project's `.claude/skills/`; with `codex` and `antigravity` it copies the skills and replaces the previous copy. Re-running the installer in a project that previously installed `forge-*` skills replaces those entries without leaving duplicates or deleting user content.
 
 ### Available skills & use cases
 
-| Skill              | Purpose                                                                                                                                                                                                    | Example prompt                                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `forge-tickets`    | End-to-end Dev Board ticket workflow: start work (`in_progress` + branch), pick next pending ticket, log/adjust human time estimates, hand off to `validation` with agent comments, and track spec groups. | _"Work on ticket `<id>`"_, _"Pick the next pending ticket in Forge"_, _"Add 45m to ticket `<id>` for Tuesday"_ |
-| `forge-projects`   | Create, list, read, rename, or delete empty Dev Board projects.                                                                                                                                            | _"Create a new Forge project called `MyApp`"_                                                                  |
-| `forge-work-log`   | Log, list, update, or delete off-ticket work (meetings, PR reviews, support, milestones) synced with `/today` and `/work-log`.                                                                             | _"Log a 30m meeting with Ana about auth architecture"_, _"Update my last work log to 45m"_                     |
-| `forge-posts`      | Plan, list, create, reschedule, update, or delete TikTok posts of the `/posts` calendar, with the exact title, caption, and pinned comment.                                                                | _"Add this carousel to Forge for Friday at 12:30"_, _"What posts do I have scheduled this week?"_              |
-| `forge-notes`      | Manage Docs & Specs (`note`, `spec`, `meeting`, `decision`), search personal knowledge before answering from memory, manage `/s/[token]` public review links, and resolve client comments.                 | _"Search my Forge docs for GitHub OAuth setup"_, _"Save this spec to Forge and enable a public share link"_    |
-| `forge-prototypes` | Upload, inspect, update, share (`/s/proto/[token]`), and pull pinned review comments and `data-k` text overrides from isolated HTML screen prototypes.                                                     | _"Upload this prototype HTML to Forge for project `<id>`"_, _"Fetch open prototype comments and text edits"_   |
-| `forge-weekly`     | Read-only Friday weekly activity report combining Dev Board tickets and Work Log entries into concise, speakable bullets (no hours or raw IDs).                                                            | _"Build my weekly Forge report for Friday's meeting"_                                                          |
-| `forge-resources`  | Save, list, search, update, or delete categorized developer links (`docs`, `git`, `tool`, `article`, `other`).                                                                                             | _"Save `https://reactbits.dev` as a `docs` resource tagged `react,ui`"_                                        |
+| Skill             | Purpose                                                                                                                                                                                                    | Example prompt                                                                                                          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `desk-tickets`    | End-to-end Dev Board ticket workflow: start work (`in_progress` + branch), pick next pending ticket, log/adjust human time estimates, hand off to `validation` with agent comments, and track spec groups. | _"Work on ticket `<id>`"_, _"Pick the next pending ticket in Eskala Desk"_, _"Add 45m to ticket `<id>` for Tuesday"_    |
+| `desk-projects`   | Create, list, read, rename, or delete empty Dev Board projects.                                                                                                                                            | _"Create a new Eskala Desk project called `MyApp`"_                                                                     |
+| `desk-work-log`   | Log, list, update, or delete off-ticket work (meetings, PR reviews, support, milestones) synced with `/today` and `/work-log`.                                                                             | _"Log a 30m meeting with Ana about auth architecture"_, _"Update my last work log to 45m"_                              |
+| `desk-posts`      | Plan, list, create, reschedule, update, or delete TikTok posts of the `/posts` calendar, with the exact title, caption, and pinned comment.                                                                | _"Add this carousel to Eskala Desk for Friday at 12:30"_, _"What posts do I have scheduled this week?"_                 |
+| `desk-notes`      | Manage Docs & Specs (`note`, `spec`, `meeting`, `decision`), search personal knowledge before answering from memory, manage `/s/[token]` public review links, and resolve client comments.                 | _"Search my Eskala Desk docs for GitHub OAuth setup"_, _"Save this spec to Eskala Desk and enable a public share link"_ |
+| `desk-prototypes` | Upload, inspect, update, share (`/s/proto/[token]`), and pull pinned review comments and `data-k` text overrides from isolated HTML screen prototypes.                                                     | _"Upload this prototype HTML to Eskala Desk for project `<id>`"_, _"Fetch open prototype comments and text edits"_      |
+| `desk-weekly`     | Read-only Friday weekly activity report combining Dev Board tickets and Work Log entries into concise, speakable bullets (no hours or raw IDs).                                                            | _"Build my weekly Eskala Desk report for Friday's meeting"_                                                             |
+| `desk-resources`  | Save, list, search, update, or delete categorized developer links (`docs`, `git`, `tool`, `article`, `other`).                                                                                             | _"Save `https://reactbits.dev` as a `docs` resource tagged `react,ui`"_                                                 |
 
 ## Documentation
 

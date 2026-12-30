@@ -1,10 +1,10 @@
-# Forge
+# Eskala Desk
 
 > Workspace personal para desarrollo, en una sola pestaña.
 
 ## Qué es
 
-Forge es un workspace personal de desarrollo que reúne el día a día, los proyectos, el trabajo fuera de tickets, los posts, los documentos y los enlaces. Web, CLI y MCP comparten datos de Supabase.
+Eskala Desk es un workspace personal de desarrollo que reúne el día a día, los proyectos, el trabajo fuera de tickets, los posts, los documentos y los enlaces. Web, CLI y MCP comparten datos de Supabase.
 
 Hoy el objetivo no es ser un producto SaaS, sino la herramienta diaria del autor: rápida, privada y útil sin fricción.
 
@@ -28,7 +28,7 @@ Hoy el objetivo no es ser un producto SaaS, sino la herramienta diaria del autor
 - **Docs:** notas, specs, reuniones y decisiones en markdown, con tags y proyecto opcional. Un doc o un proyecto se puede compartir con un enlace público de solo lectura, con comentarios opcionales. Usa la tabla `notes`.
 - **Prototypes:** prototipos de pantallas en HTML autocontenido por proyecto, aislados en `iframe` con marcos de dispositivo, tema independiente, vista _All screens_, enlaces públicos de solo lectura (`/s/proto/[token]`), comentarios con pin numerado y edición de textos `data-k` aparte del HTML. Usa `prototypes` y `prototype_comments`.
 
-### CLI (`forge-cli`)
+### CLI (`eskala-desk`)
 
 Opera proyectos, tickets, docs, prototipos, posts, work logs y recursos. `bookmark` queda como alias de `resource`.
 

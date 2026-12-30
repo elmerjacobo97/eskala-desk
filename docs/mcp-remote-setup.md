@@ -1,4 +1,4 @@
-# Configurar el MCP remoto de Forge desde cero
+# Configurar el MCP remoto de Eskala Desk desde cero
 
 Guía para levantar el servidor MCP remoto por primera vez: Cloudflare, login con GitHub, KV y deploy. Las herramientas, la conexión de cada cliente y la operación diaria están en [`apps/mcp/README.md`](../apps/mcp/README.md).
 
@@ -8,10 +8,10 @@ Guía para levantar el servidor MCP remoto por primera vez: Cloudflare, login co
 Claude, Claude Code, opencode, Cursor o MCP Inspector
         │  OAuth 2.1 (GitHub vía Supabase Auth, allowlist)
         ▼
-Worker forge-mcp (Cloudflare)  ──  Durable Object (sesión de Supabase por cliente)
+Worker forge-mcp (Cloudflare, desk-mcp.eskala.dev)  ──  Durable Object (sesión de Supabase por cliente)
         │
         ▼
-@forge/core services  →  Supabase (RLS de tu cuenta)
+@desk/core services  →  Supabase (RLS de tu cuenta)
 ```
 
 ## 1. Requisitos
@@ -25,11 +25,11 @@ Worker forge-mcp (Cloudflare)  ──  Durable Object (sesión de Supabase por c
 1. Crea la cuenta: https://dash.cloudflare.com/sign-up
 2. Autentica Wrangler (abre el navegador):
    ```bash
-   pnpm --filter @forge/mcp exec wrangler login
+   pnpm --filter @desk/mcp exec wrangler login
    ```
 3. Verifica que salgan tu email y el Account ID:
    ```bash
-   pnpm --filter @forge/mcp exec wrangler whoami
+   pnpm --filter @desk/mcp exec wrangler whoami
    ```
 4. Anota tu subdominio workers.dev (dashboard → **Workers & Pages**).
 
@@ -40,6 +40,8 @@ En `apps/mcp/wrangler.jsonc`, ajusta las `vars` (ninguna es secreta):
 - `ALLOWED_GITHUB_LOGIN`: el único usuario de GitHub que puede entrar.
 - `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`: las mismas de la web.
 
+El nombre del Worker (`forge-mcp`), la clase del Durable Object (`ForgeMcp`) y el `id` del KV se conservan para no romper sesiones de clientes ya conectados; el dominio personalizado `desk-mcp.eskala.dev` convive con `workers_dev: true`.
+
 Para desarrollo local, copia `apps/mcp/.dev.vars.example` a `apps/mcp/.dev.vars` (ignorado por git) y completa las dos variables de Supabase.
 
 El Worker no necesita secrets en Cloudflare. `FORGE_REFRESH_TOKEN` es opcional: solo respalda a clientes autorizados antes del login con Supabase.
@@ -47,7 +49,7 @@ El Worker no necesita secrets en Cloudflare. `FORGE_REFRESH_TOKEN` es opcional: 
 ## 4. KV namespace (estado OAuth)
 
 ```bash
-pnpm --filter @forge/mcp exec wrangler kv namespace create OAUTH_KV
+pnpm --filter @desk/mcp exec wrangler kv namespace create OAUTH_KV
 ```
 
 Copia el `id` que imprime en `kv_namespaces`, dentro de `apps/mcp/wrangler.jsonc`.
@@ -56,20 +58,21 @@ Copia el `id` que imprime en `kv_namespaces`, dentro de `apps/mcp/wrangler.jsonc
 
 1. Despliega; el comando imprime la URL del Worker:
    ```bash
-   pnpm --filter @forge/mcp exec wrangler deploy
+   pnpm --filter @desk/mcp exec wrangler deploy
    ```
 2. En **Supabase → Authentication → URL Configuration → Redirect URLs**, agrega:
    ```
+   https://desk-mcp.eskala.dev/callback
    https://forge-mcp.<tu-subdominio>.workers.dev/callback
    http://localhost:8787/callback
    ```
 
-El callback va en Supabase, no en la GitHub OAuth App.
+El callback se construye dinámicamente desde el origen de cada solicitud (`/callback`), así que tanto el dominio personalizado (`desk-mcp.eskala.dev`) como la dirección anterior de `workers.dev` siguen funcionando. El callback va en Supabase, no en la GitHub OAuth App.
 
 ## 6. Verificación sin navegador
 
 ```bash
-B=https://forge-mcp.<tu-subdominio>.workers.dev
+B=https://desk-mcp.eskala.dev
 
 # Sin token debe dar 401 y anunciar el discovery OAuth
 curl -sS -o /dev/null -D - -X POST $B/mcp \
@@ -88,13 +91,15 @@ Sigue **Connecting clients** en [`apps/mcp/README.md`](../apps/mcp/README.md#con
 ## Sesión de cada cliente
 
 - Al autorizar, el Worker guarda una sesión de Supabase propia de ese cliente y la renueva en su Durable Object.
-- Los clientes no comparten sesión entre sí ni con `forge-cli`; volver a hacer `forge-cli login` no los afecta.
+- Los clientes no comparten sesión entre sí ni con `eskala-desk`; volver a hacer `eskala-desk login` no los afecta.
 - Si la sesión vence o se revoca, autoriza de nuevo ese cliente. No hace falta redeploy.
 
 ## Valores de esta instalación
 
-| Dato          | Valor                                          |
-| ------------- | ---------------------------------------------- |
-| Worker        | `https://forge-mcp.ejacobotiniano.workers.dev` |
-| KV `OAUTH_KV` | `cfdedac087224487ba75c3e84e8e92d9`             |
-| Allowlist     | `elmerjacobo97`                                |
+| Dato                  | Valor                                                                  |
+| --------------------- | ---------------------------------------------------------------------- |
+| Endpoint principal    | `https://desk-mcp.eskala.dev/mcp`                                      |
+| Endpoint anterior     | `https://forge-mcp.ejacobotiniano.workers.dev/mcp` (sigue funcionando) |
+| Worker (identidad CF) | `forge-mcp`                                                            |
+| KV `OAUTH_KV`         | `cfdedac087224487ba75c3e84e8e92d9`                                     |
+| Allowlist             | `elmerjacobo97`                                                        |

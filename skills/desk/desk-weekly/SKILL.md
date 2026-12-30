@@ -1,30 +1,30 @@
 ---
-name: forge-weekly
-description: "Use when building a weekly Forge activity report for the Friday meeting, including reporte semanal, actividades de la semana, or weekly report. Reads Forge Dev Board ticket activity and Work Log entries."
+name: desk-weekly
+description: "Use when building a weekly Eskala Desk activity report for the Friday meeting, including reporte semanal, actividades de la semana, or weekly report. Reads Eskala Desk Dev Board ticket activity and Work Log entries."
 license: MIT
 metadata:
   author: elmerjacobo97
   version: "2.2.0"
 ---
 
-# Weekly report (`forge_activity_report` or `forge-cli ticket report`)
+# Weekly report (`desk_activity_report` or `eskala-desk ticket report`)
 
 Summarize what the owner did on Dev Board tickets **and** off-ticket Work Log entries (meetings, reviews, support, milestones) in the last 7 days, for the Friday afternoon meeting. This is **not** a time tracker: no hours, no durations, no timestamps in the narrative.
 
 ## Preconditions
 
-- With the Forge MCP connector, use `forge_activity_report` (and `forge_list_work_logs` / `forge_create_work_log` / `forge_update_work_log` / `forge_delete_work_log` when the user explicitly asks to log or inspect off-ticket work). Without it, use the CLI: `forge-cli ticket report --json` and `forge-cli log`.
-- Auth works (`forge-cli whoami`); if not, run the `forge-tickets` skill login steps first.
+- With the Eskala Desk MCP connector, use `desk_activity_report` (and `desk_list_work_logs` / `desk_create_work_log` / `desk_update_work_log` / `desk_delete_work_log` when the user explicitly asks to log or inspect off-ticket work). Without it, use the CLI: `eskala-desk ticket report --json` and `eskala-desk log`.
+- Auth works (`eskala-desk whoami`); if not, run the `desk-tickets` skill login steps first.
 
 ## Workflow
 
 1. Fetch combined activity (read-only):
 
    ```bash
-   forge-cli ticket report --days 7 --json
+   eskala-desk ticket report --days 7 --json
    ```
 
-   MCP: `forge_activity_report` with `days: 7` (or explicit `since`/`until` and optional `projectId`).
+   MCP: `desk_activity_report` with `days: 7` (or explicit `since`/`until` and optional `projectId`).
 
    The response includes `{ window, summary, tickets, workLogs }`:
    - `tickets`: active/completed Dev Board tickets with events and comments.

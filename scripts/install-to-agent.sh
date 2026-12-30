@@ -21,7 +21,7 @@ agents:
   claude       symlink skills into .claude/skills/ of the current project
   cursor       generate .cursor/rules/<name>.mdc files from each SKILL.md
   codex        append a "## Skills" block to AGENTS.md with skill summaries
-  antigravity  generate .antigravity/skills/<name>.md files
+  antigravity  generate .antigravity/skills/<name>/SKILL.md files
   opencode     generate .opencode/commands/<name>.md files from each SKILL.md
 
 Run this from the target repo, not the skills repo.
@@ -35,8 +35,9 @@ if [ "$TARGET" = "$SKILLS_REPO" ]; then
 fi
 
 skill_dirs() {
-  find "$SKILLS_REPO/skills/forge" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0 |
-    xargs -0 -n1 dirname
+  find "$SKILLS_REPO/skills/desk" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0 |
+    xargs -0 -n1 dirname |
+    sort
 }
 
 # Strip YAML frontmatter from a SKILL.md, returning the body.
@@ -66,12 +67,38 @@ yaml_quote() {
   printf '"%s"' "${v//\"/\\\"}"
 }
 
+# Return the legacy forge-* skill name for a desk-* skill name.
+legacy_skill_name() {
+  local name="$1"
+  if [[ "$name" == desk-* ]]; then
+    printf 'forge-%s' "${name#desk-}"
+  fi
+}
+
+# Remove an installed legacy forge-* skill directory only if its SKILL.md belongs to that legacy skill.
+cleanup_legacy_skill_dir() {
+  local dir="$1"
+  local legacy_name="$2"
+  if [ -d "$dir" ] && [ -f "$dir/SKILL.md" ] && [ "$(fm "$dir/SKILL.md" name)" = "$legacy_name" ]; then
+    rm -rf "$dir"
+    echo "removed legacy $dir"
+  fi
+}
+
 case "$AGENT" in
   claude)
     DEST="$TARGET/.claude/skills"
     mkdir -p "$DEST"
     skill_dirs | while IFS= read -r src; do
       name="$(basename "$src")"
+      legacy="$(legacy_skill_name "$name")"
+      if [ -n "$legacy" ] && [ -L "$DEST/$legacy" ]; then
+        link_target="$(readlink "$DEST/$legacy" || true)"
+        if [[ "$link_target" == *"/skills/forge/$legacy" ]]; then
+          rm "$DEST/$legacy"
+          echo "removed legacy symlink $DEST/$legacy"
+        fi
+      fi
       target="$DEST/$name"
       [ -e "$target" ] && [ ! -L "$target" ] && rm -rf "$target"
       ln -sfn "$src" "$target"
@@ -84,6 +111,13 @@ case "$AGENT" in
     mkdir -p "$DEST"
     skill_dirs | while IFS= read -r src; do
       name="$(basename "$src")"
+      legacy="$(legacy_skill_name "$name")"
+      if [ -n "$legacy" ] && [ -f "$DEST/${legacy}.mdc" ]; then
+        if grep -q '^alwaysApply: false$' "$DEST/${legacy}.mdc" && grep -qE 'forge-cli|forge_' "$DEST/${legacy}.mdc"; then
+          rm "$DEST/${legacy}.mdc"
+          echo "removed legacy $DEST/${legacy}.mdc"
+        fi
+      fi
       desc="$(fm "$src/SKILL.md" description)"
       out="$DEST/${name}.mdc"
       {
@@ -102,15 +136,17 @@ case "$AGENT" in
 
   codex)
     OUT="$TARGET/AGENTS.md"
-    BLOCK_START="<!-- forge-skills:start -->"
-    BLOCK_END="<!-- forge-skills:end -->"
+    BLOCK_START="<!-- desk-skills:start -->"
+    BLOCK_END="<!-- desk-skills:end -->"
+    LEGACY_START="<!-- forge-skills:start -->"
+    LEGACY_END="<!-- forge-skills:end -->"
 
     tmp_block="$(mktemp)"
     {
       echo "$BLOCK_START"
-      echo "## Skills (forge-skills)"
+      echo "## Skills (desk-skills)"
       echo
-      echo "Installed from https://github.com/elmerjacobo97/forge. Each entry is a workflow you can invoke by reading the linked file and following its steps."
+      echo "Installed from https://github.com/elmerjacobo97/eskala-desk. Each entry is a workflow you can invoke by reading the linked file and following its steps."
       echo
       skill_dirs | while IFS= read -r src; do
         name="$(basename "$src")"
@@ -127,16 +163,35 @@ case "$AGENT" in
     mkdir -p "$TARGET/.codex/skills"
     skill_dirs | while IFS= read -r src; do
       name="$(basename "$src")"
+      legacy="$(legacy_skill_name "$name")"
+      if [ -n "$legacy" ]; then
+        cleanup_legacy_skill_dir "$TARGET/.codex/skills/$legacy" "$legacy"
+      fi
       rm -rf "$TARGET/.codex/skills/$name"
       mkdir -p "$TARGET/.codex/skills/$name"
       cp -R "$src/." "$TARGET/.codex/skills/$name/"
     done
 
-    if [ -f "$OUT" ] && grep -q "$BLOCK_START" "$OUT"; then
-      awk -v start="$BLOCK_START" -v end="$BLOCK_END" -v repl="$tmp_block" '
-        BEGIN { while ((getline line < repl) > 0) buf = buf line "\n" }
-        $0 ~ start { skip=1; printf "%s", buf; next }
-        $0 ~ end { skip=0; next }
+    # Replace existing desk-skills or legacy forge-skills blocks in place without leaving duplicates.
+    if [ -f "$OUT" ] && (grep -qF "$BLOCK_START" "$OUT" || grep -qF "$LEGACY_START" "$OUT"); then
+      awk -v start="$BLOCK_START" -v end="$BLOCK_END" -v lstart="$LEGACY_START" -v lend="$LEGACY_END" -v repl="$tmp_block" '
+        BEGIN {
+          while ((getline line < repl) > 0) buf = buf line "\n"
+          inserted = 0
+          skip = 0
+        }
+        $0 == start || $0 == lstart {
+          skip = 1
+          if (!inserted) {
+            printf "%s", buf
+            inserted = 1
+          }
+          next
+        }
+        $0 == end || $0 == lend {
+          skip = 0
+          next
+        }
         !skip { print }
       ' "$OUT" > "$OUT.tmp" && mv "$OUT.tmp" "$OUT"
     else
@@ -152,6 +207,10 @@ case "$AGENT" in
     mkdir -p "$DEST"
     skill_dirs | while IFS= read -r src; do
       name="$(basename "$src")"
+      legacy="$(legacy_skill_name "$name")"
+      if [ -n "$legacy" ]; then
+        cleanup_legacy_skill_dir "$DEST/$legacy" "$legacy"
+      fi
       rm -rf "$DEST/$name"
       mkdir -p "$DEST/$name"
       cp -R "$src/." "$DEST/$name/"
@@ -164,6 +223,13 @@ case "$AGENT" in
     mkdir -p "$DEST"
     skill_dirs | while IFS= read -r src; do
       name="$(basename "$src")"
+      legacy="$(legacy_skill_name "$name")"
+      if [ -n "$legacy" ] && [ -f "$DEST/${legacy}.md" ]; then
+        if head -n 1 "$DEST/${legacy}.md" | grep -q '^---$' && grep -qE 'forge-cli|forge_' "$DEST/${legacy}.md"; then
+          rm "$DEST/${legacy}.md"
+          echo "removed legacy $DEST/${legacy}.md"
+        fi
+      fi
       desc="$(fm "$src/SKILL.md" description)"
       out="$DEST/${name}.md"
       {
