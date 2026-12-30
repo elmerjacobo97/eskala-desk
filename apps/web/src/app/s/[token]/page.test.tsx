@@ -153,7 +153,7 @@ describe("SharedDocPage (/s/[token])", () => {
 
     expect(container.querySelector("script")).toBeNull();
     // The page header has its own logo images; nothing from the document may add one.
-    expect(container.querySelector('img:not([src*="/brand/eskala-desk-logo"])')).toBeNull();
+    expect(container.querySelector('img:not([src*="/brand/desk-logo"])')).toBeNull();
     expect(container.querySelector("[onerror]")).toBeNull();
     expect(screen.getByText('<script>alert("xss")</script>')).toBeTruthy();
     expect(screen.getByText("<b>Attacker</b>")).toBeTruthy();

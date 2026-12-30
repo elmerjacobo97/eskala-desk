@@ -12,16 +12,16 @@ export function DeskLogo({ className }: DeskLogoProps) {
   return (
     <span className={cn("block shrink-0", className)}>
       <Image
-        src="/brand/eskala-desk-logo-dark.svg"
+        src="/brand/desk-logo-dark.svg"
         alt={siteName}
-        width={177}
+        width={86}
         height={28}
         className="hidden max-w-none dark:block"
       />
       <Image
-        src="/brand/eskala-desk-logo-light.svg"
+        src="/brand/desk-logo-light.svg"
         alt={siteName}
-        width={185}
+        width={94}
         height={28}
         className="block max-w-none dark:hidden"
       />
