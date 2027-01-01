@@ -47,7 +47,7 @@ export function PrototypeScreensPane({
                   <span className="min-w-0 flex-1 truncate">{screen.label}</span>
                   <Badge
                     variant="secondary"
-                    className="h-4 px-1.5 font-mono text-[10px]"
+                    className="h-4 px-1.5 text-[10px] tabular-nums"
                   >
                     {screen.states.length}
                   </Badge>

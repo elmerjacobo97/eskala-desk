@@ -35,7 +35,7 @@ export function DocSectionComments({ token, section, comments }: DocSectionComme
             type="button"
             size="sm"
             variant="ghost"
-            className="shrink-0 gap-1 px-2 font-mono text-xs text-muted-foreground"
+            className="shrink-0 gap-1 px-2 text-xs text-muted-foreground tabular-nums"
             aria-label={`Comment on ${section.title}${openCount > 0 ? `, ${openCount} open` : ""}`}
           />
         }

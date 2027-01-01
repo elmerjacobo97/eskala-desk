@@ -91,7 +91,7 @@ export function PrototypeInspectorPane({
               ) : null}
 
               {design.font || design.radius ? (
-                <dl className="space-y-1 px-1 font-mono text-[11px] text-muted-foreground">
+                <dl className="space-y-1 px-1 text-[11px] text-muted-foreground tabular-nums">
                   {design.font ? (
                     <div>
                       <dt className="sr-only">Font</dt>

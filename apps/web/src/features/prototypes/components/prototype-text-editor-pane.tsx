@@ -97,7 +97,7 @@ export function PrototypeTextEditorPane({
                   onChangeText(selectedText.key, event.target.value, selectedText.defaultText)
                 }
                 rows={4}
-                className="min-h-24 font-mono text-xs"
+                className="min-h-24 text-xs"
               />
               <FieldDescription className="text-[11px]">
                 Saved separately from the original HTML.
@@ -120,7 +120,7 @@ export function PrototypeTextEditorPane({
             ) : null}
           </div>
         ) : (
-          <p className="font-mono text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground">
             Click any highlighted text inside the screen to edit it.
           </p>
         )}
@@ -133,7 +133,7 @@ export function PrototypeTextEditorPane({
               <span className="text-xs font-medium text-muted-foreground">Changes</span>
               <Badge
                 variant="secondary"
-                className="h-4 px-1.5 font-mono text-[10px]"
+                className="h-4 px-1.5 text-[10px] tabular-nums"
               >
                 {activeEntries.length}
               </Badge>
@@ -152,7 +152,7 @@ export function PrototypeTextEditorPane({
           </div>
 
           {activeEntries.length === 0 ? (
-            <p className="font-mono text-[11px] text-muted-foreground">0 text(s) changed.</p>
+            <p className="text-[11px] text-muted-foreground tabular-nums">0 text(s) changed.</p>
           ) : (
             <ul className="space-y-1.5">
               {activeEntries.map(([key, value]) => (
@@ -183,9 +183,7 @@ export function PrototypeTextEditorPane({
                       />
                     </Button>
                   </div>
-                  <p className="mt-1 line-clamp-2 font-mono text-[11px] text-muted-foreground">
-                    {value}
-                  </p>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">{value}</p>
                 </li>
               ))}
             </ul>
@@ -226,7 +224,7 @@ export function PrototypeTextEditorPane({
                       Dismiss
                     </Button>
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap font-mono text-[11px] text-muted-foreground">
+                  <p className="mt-1 whitespace-pre-wrap text-[11px] text-muted-foreground">
                     {value}
                   </p>
                 </li>

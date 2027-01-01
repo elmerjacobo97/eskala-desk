@@ -186,7 +186,7 @@ export function NotificationBell({ userId, initialData }: NotificationBellProps)
         {state.unreadCount > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold leading-none text-primary-foreground"
+            className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground tabular-nums"
           >
             {badgeLabel}
           </span>
@@ -203,7 +203,7 @@ export function NotificationBell({ userId, initialData }: NotificationBellProps)
             {state.unreadCount > 0 ? (
               <Badge
                 variant="secondary"
-                className="h-4 px-1.5 font-mono text-[10px]"
+                className="h-4 px-1.5 text-[10px] tabular-nums"
               >
                 {state.unreadCount}
               </Badge>

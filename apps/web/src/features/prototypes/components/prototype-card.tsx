@@ -58,7 +58,7 @@ export function PrototypeCard({ prototype, projectName }: PrototypeCardProps) {
             </CardTitle>
             <Badge
               variant="secondary"
-              className="h-5 shrink-0 px-1.5 font-mono text-[10px]"
+              className="h-5 shrink-0 px-1.5 text-[10px] tabular-nums"
             >
               {prototype.version}
             </Badge>
@@ -95,7 +95,7 @@ export function PrototypeCard({ prototype, projectName }: PrototypeCardProps) {
               </span>
             ) : null}
             {prototype.openCommentCount > 0 ? (
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-foreground">
+              <span className="inline-flex items-center gap-1 text-[11px] text-foreground tabular-nums">
                 <HugeiconsIcon
                   icon={Message01Icon}
                   strokeWidth={2}

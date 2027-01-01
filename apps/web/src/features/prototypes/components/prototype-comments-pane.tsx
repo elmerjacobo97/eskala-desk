@@ -168,7 +168,7 @@ export function PrototypeCommentsPane({
             <span className="text-xs font-medium text-muted-foreground">Comments</span>
             <Badge
               variant="secondary"
-              className="h-4 px-1.5 font-mono text-[10px]"
+              className="h-4 px-1.5 text-[10px] tabular-nums"
             >
               {openCount}
             </Badge>
@@ -191,7 +191,7 @@ export function PrototypeCommentsPane({
             onSubmit={handleSubmit}
             className="space-y-2.5 rounded-lg border border-border bg-background p-2.5"
           >
-            <p className="font-mono text-[11px] text-muted-foreground">
+            <p className="text-[11px] text-muted-foreground tabular-nums">
               New pin ·{" "}
               {getLocationLabel(
                 manifest,
@@ -266,7 +266,7 @@ export function PrototypeCommentsPane({
             </div>
           </form>
         ) : (
-          <p className="px-1 font-mono text-[11px] text-muted-foreground">
+          <p className="px-1 text-[11px] text-muted-foreground">
             Click anywhere on the screen to place a numbered pin.
           </p>
         )}
@@ -295,7 +295,7 @@ export function PrototypeCommentsPane({
                     <div className="mb-1 flex flex-wrap items-center gap-1.5">
                       <Badge
                         variant={isResolved ? "secondary" : "default"}
-                        className="h-4 px-1.5 font-mono text-[10px]"
+                        className="h-4 px-1.5 text-[10px] tabular-nums"
                       >
                         #{comment.pinNumber}
                       </Badge>
@@ -309,7 +309,7 @@ export function PrototypeCommentsPane({
                         </Badge>
                       ) : null}
                     </div>
-                    <p className="mb-1 font-mono text-[10px] text-muted-foreground">
+                    <p className="mb-1 text-[10px] text-muted-foreground">
                       {getLocationLabel(
                         manifest,
                         comment.screenId,

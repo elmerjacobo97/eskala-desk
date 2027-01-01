@@ -262,7 +262,7 @@ export function AnalyticsLeaderboard({ summary }: { summary: AnalyticsSummary })
                 variant="outline"
               >
                 <ItemMedia>
-                  <span className="flex size-6 items-center justify-center rounded-md bg-muted font-mono text-xs tabular-nums">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-muted text-xs tabular-nums">
                     {index + 1}
                   </span>
                 </ItemMedia>
@@ -280,7 +280,7 @@ export function AnalyticsLeaderboard({ summary }: { summary: AnalyticsSummary })
                   />
                 </ItemContent>
                 <ItemActions>
-                  <span className="font-mono text-sm tabular-nums text-muted-foreground">
+                  <span className="text-sm tabular-nums text-muted-foreground">
                     {formatDuration(durationMs)}
                   </span>
                 </ItemActions>

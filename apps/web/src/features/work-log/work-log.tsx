@@ -107,7 +107,7 @@ export function WorkLogView({ userId, bounds, currentWeekStart, filters, data }:
     <div className="flex min-h-0 flex-1 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-pixel text-xl tracking-tight">Work Log</h1>
+          <h1 className="font-pixel text-2xl leading-tight tracking-tight">Work Log</h1>
           <p className="text-xs text-muted-foreground">
             Track off-ticket work and prepare your weekly summary.
           </p>

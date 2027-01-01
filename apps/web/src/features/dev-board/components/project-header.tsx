@@ -28,7 +28,9 @@ export function ProjectHeader({ project, description, badge, actions }: ProjectH
         />
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
-            <h1 className="min-w-0 truncate font-pixel text-xl tracking-tight">{project.name}</h1>
+            <h1 className="min-w-0 truncate font-pixel text-2xl leading-tight tracking-tight">
+              {project.name}
+            </h1>
             {badge}
           </div>
           <p className="text-xs text-muted-foreground">{description}</p>

@@ -69,7 +69,7 @@ export function DocCommentsPanel({
           <h2 className="text-xs font-semibold text-muted-foreground">Comments</h2>
           <Badge
             variant="secondary"
-            className="h-4 px-1.5 font-mono text-[10px]"
+            className="h-4 px-1.5 text-[10px] tabular-nums"
           >
             {comments.length}
           </Badge>

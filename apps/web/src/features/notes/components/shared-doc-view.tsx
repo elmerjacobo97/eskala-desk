@@ -77,7 +77,7 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
           </div>
 
           {doc.tags.length > 0 ? (
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {doc.tags.map((tag) => `#${tag}`).join(" ")}
             </p>
           ) : null}
@@ -99,7 +99,7 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
                   <h2 className="text-sm font-semibold">Comments</h2>
                   <Badge
                     variant="secondary"
-                    className="h-5 px-2 font-mono text-xs"
+                    className="h-5 px-2 text-xs tabular-nums"
                   >
                     {doc.comments.length}
                   </Badge>

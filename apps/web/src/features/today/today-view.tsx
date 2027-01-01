@@ -26,7 +26,7 @@ export function TodayView({ userId, data }: TodayViewProps) {
     <div className="flex min-h-0 flex-1 flex-col gap-6">
       {userId ? <WorkLogRealtimeRefresh userId={userId} /> : null}
       <div>
-        <h1 className="font-pixel text-xl tracking-tight">Today</h1>
+        <h1 className="font-pixel text-2xl leading-tight tracking-tight">Today</h1>
         <p className="text-xs text-muted-foreground">{formatTodayHeaderDate(data.todayDate)}</p>
       </div>
 

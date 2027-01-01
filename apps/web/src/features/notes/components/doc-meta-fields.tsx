@@ -99,7 +99,7 @@ export function DocMetaFields({ draft, onChange }: DocMetaFieldsProps) {
         onChange={(event) => onChange({ tagsString: event.target.value })}
         aria-label="Document tags"
         placeholder="tags, comma, separated"
-        className="h-8 min-w-0 font-mono text-xs sm:w-48"
+        className="h-8 min-w-0 text-xs sm:w-48"
       />
     </div>
   );

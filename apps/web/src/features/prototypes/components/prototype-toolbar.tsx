@@ -205,7 +205,7 @@ export function PrototypeToolbar({
         <span className="max-w-44 truncate text-sm font-medium sm:max-w-60">{prototype.title}</span>
         <Badge
           variant="secondary"
-          className="h-5 shrink-0 px-1.5 font-mono text-[10px]"
+          className="h-5 shrink-0 px-1.5 text-[10px] tabular-nums"
         >
           {prototype.version}
         </Badge>
@@ -276,7 +276,7 @@ export function PrototypeToolbar({
               {item.count && item.count > 0 ? (
                 <Badge
                   variant="secondary"
-                  className="h-4 px-1 font-mono text-[10px]"
+                  className="h-4 px-1 text-[10px] tabular-nums"
                 >
                   {item.count}
                 </Badge>

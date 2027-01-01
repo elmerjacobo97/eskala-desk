@@ -97,10 +97,14 @@ export function PrototypesGallery({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
         <div className="flex items-center gap-2">
-          <h1 className="font-pixel text-lg tracking-tight">Prototypes</h1>
+          {lockedProjectId ? (
+            <h2 className="text-base font-medium tracking-tight">Prototypes</h2>
+          ) : (
+            <h1 className="font-pixel text-2xl leading-tight tracking-tight">Prototypes</h1>
+          )}
           <Badge
             variant="secondary"
-            className="h-5 px-2 font-mono text-xs"
+            className="h-5 px-2 text-xs tabular-nums"
           >
             {prototypes.length}
           </Badge>

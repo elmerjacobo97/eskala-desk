@@ -182,7 +182,7 @@ export function DocWorkspace({ doc, comments, onBackToList, onEditStart }: DocWo
               />
               <span className="sr-only sm:not-sr-only">Comments</span>
               {openCommentCount > 0 ? (
-                <Badge className="h-4 px-1.5 font-mono text-[10px]">{openCommentCount}</Badge>
+                <Badge className="h-4 px-1.5 text-[10px] tabular-nums">{openCommentCount}</Badge>
               ) : null}
             </Button>
 
@@ -218,7 +218,7 @@ export function DocWorkspace({ doc, comments, onBackToList, onEditStart }: DocWo
                 </Badge>
               ) : null}
               {values.tags.length > 0 ? (
-                <span className="font-mono text-[11px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   {values.tags.map((tag) => `#${tag}`).join(" ")}
                 </span>
               ) : null}

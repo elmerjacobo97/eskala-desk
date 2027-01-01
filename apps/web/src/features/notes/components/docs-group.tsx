@@ -133,7 +133,7 @@ function DocKindSection({ section, selectedDocId, onSelectDoc }: DocKindSectionP
           className="size-3 shrink-0 transition-transform group-data-panel-open:rotate-90"
         />
         <span className="min-w-0 flex-1 truncate">{section.label}</span>
-        <span className="font-mono text-[11px] font-normal">{section.docs.length}</span>
+        <span className="text-[11px] font-normal tabular-nums">{section.docs.length}</span>
       </CollapsibleTrigger>
       <CollapsibleContent>
         <SidebarMenuSub className="mr-0 ml-5.5 gap-px pr-0 pl-1.5">
@@ -180,7 +180,7 @@ export function DocsGroup({
           className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-90"
         />
         <span className="min-w-0 flex-1 truncate">{group.label}</span>
-        <span className="font-mono text-[11px] font-normal text-muted-foreground">
+        <span className="text-[11px] font-normal text-muted-foreground tabular-nums">
           {group.docCount}
         </span>
       </CollapsibleTrigger>

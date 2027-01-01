@@ -100,7 +100,7 @@ function TicketTimeEditor({ ticket, open, onAdjusted, onClose }: TicketTimeEdito
           <DialogTitle>Adjust time</DialogTitle>
           <Badge
             variant="secondary"
-            className="font-mono tabular-nums"
+            className="tabular-nums"
           >
             {totalLabel}
           </Badge>

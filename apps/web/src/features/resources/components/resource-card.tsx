@@ -98,7 +98,6 @@ export function ResourceCard({ resource }: { resource: Resource }) {
             <Badge
               key={t}
               variant="secondary"
-              className="font-mono"
             >
               #{t}
             </Badge>

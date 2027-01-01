@@ -181,7 +181,7 @@ export function ProjectList({
     <div className="flex h-full flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 w-full sm:flex-1">
-          <h1 className="font-pixel text-xl tracking-tight">Projects</h1>
+          <h1 className="font-pixel text-2xl leading-tight tracking-tight">Projects</h1>
           <p className="text-xs text-muted-foreground">
             Each project has its own kanban board and analytics.
           </p>

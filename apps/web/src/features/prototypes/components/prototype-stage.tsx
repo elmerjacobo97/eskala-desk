@@ -139,7 +139,7 @@ export function PrototypeStage({
       ) : (
         <div className="flex min-h-full min-w-full w-max items-center justify-center p-5">
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {`${activeScreen.label} / ${activeState.label} · ${deviceDims.width} × ${deviceDims.height} · ${Math.round(scale * 100)}%`}
             </span>
             <PrototypeDeviceFrame

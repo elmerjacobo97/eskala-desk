@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel/square";
+import { GeistSans } from "geist/font/sans";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteDescription, siteName, siteTitle, siteUrl } from "@/lib/site";
@@ -45,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn(GeistPixelSquare.variable, "font-sans")}
+      className={cn(GeistSans.variable, GeistMono.variable, GeistPixelSquare.variable, "font-sans")}
       suppressHydrationWarning
     >
       <body>

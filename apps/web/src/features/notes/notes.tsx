@@ -118,7 +118,7 @@ export function Notes({ docs, selectedDoc, comments }: NotesProps) {
       {!lockedProjectId ? (
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="font-pixel text-xl tracking-tight">Docs</h1>
+            <h1 className="font-pixel text-2xl leading-tight tracking-tight">Docs</h1>
             <p className="text-xs text-muted-foreground">
               Specs, notes, meeting summaries, and decisions with shareable client review.
             </p>

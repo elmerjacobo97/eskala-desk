@@ -120,7 +120,7 @@ export function TicketCardFooter({
           />
           <span
             className={cn(
-              "font-mono text-[11px] tabular-nums text-muted-foreground",
+              "text-[11px] tabular-nums text-muted-foreground",
               timerRunning && "text-primary",
             )}
           >
