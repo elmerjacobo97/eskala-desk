@@ -40,7 +40,7 @@ export function SharedDocView({ doc, token, projectContext }: SharedDocViewProps
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col text-foreground">
       <SharedPageHeader aside={`Updated ${format(new Date(doc.updatedAt), "MMM d, yyyy")}`}>
         {projectContext ? (
           <Link

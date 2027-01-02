@@ -17,7 +17,7 @@ export default function RootError({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-page-grid p-6">
+    <div className="flex min-h-dvh items-center justify-center p-6">
       <Alert
         variant="destructive"
         className="max-w-md"

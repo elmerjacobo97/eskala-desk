@@ -82,7 +82,7 @@ export function AuthenticatedShell({
             activePath={pathname}
             version={version}
           />
-          <SidebarInset className="min-w-0 bg-background text-foreground">
+          <SidebarInset className="min-w-0 bg-transparent text-foreground">
             <Header
               projects={projects}
               initialNotifications={initialNotifications}

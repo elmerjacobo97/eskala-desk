@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-dvh items-center overflow-hidden bg-page-grid px-4 py-16 sm:px-6">
+    <main className="relative flex min-h-dvh items-center overflow-hidden px-4 py-16 sm:px-6">
       <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center">
           <div

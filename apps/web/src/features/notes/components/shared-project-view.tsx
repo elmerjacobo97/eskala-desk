@@ -13,7 +13,7 @@ export function SharedProjectView({ token, project }: SharedProjectContext) {
   const { name, docs } = project;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col text-foreground">
       <SharedPageHeader>Shared project</SharedPageHeader>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">

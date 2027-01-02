@@ -57,7 +57,7 @@
   --opacity-grid-dot: 7%;
 }
 
-/* Page grid for outer screens only (auth, not-found, full-page errors). */
+/* Page grid, painted on `body` so it shows behind every view. */
 @utility bg-page-grid {
   background-color: var(--background);
   /* Only the top-left quadrant of the conic is painted, which makes the dot square. */
@@ -148,7 +148,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page-grid text-foreground;
     overflow: visible !important;
     margin-right: 0 !important;
   }
@@ -157,6 +157,11 @@
     /* Geist Pixel ships one weight; a synthesized bold smears its grid. */
     font-synthesis-weight: none;
     overflow-x: clip;
+  }
+  @media print {
+    body {
+      background-image: none;
+    }
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

@@ -36,7 +36,7 @@ export function SharedPrototypeView({ prototype, token, initialState }: SharedPr
 
   return (
     <TooltipProvider delay={300}>
-      <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <div className="flex min-h-dvh flex-col text-foreground">
         <SharedPageHeader
           fullWidth
           aside={`Updated ${format(new Date(prototype.updatedAt), "MMM d, yyyy")}`}

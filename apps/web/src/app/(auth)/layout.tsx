@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-page-grid p-4">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4">
       <DeskLogo />
       {children}
       <EskalaSignature />
