@@ -50,6 +50,25 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme static {
+  /* Page grid: one square dot per cell, in foreground ink at subtle strength. */
+  --spacing-grid-cell: 24px;
+  --spacing-grid-dot: 2px;
+  --opacity-grid-dot: 7%;
+}
+
+/* Page grid for outer screens only (auth, not-found, full-page errors). */
+@utility bg-page-grid {
+  background-color: var(--background);
+  /* Only the top-left quadrant of the conic is painted, which makes the dot square. */
+  background-image: conic-gradient(
+    at var(--spacing-grid-dot) var(--spacing-grid-dot),
+    transparent 75%,
+    color-mix(in srgb, var(--foreground) var(--opacity-grid-dot), transparent) 0
+  );
+  background-size: var(--spacing-grid-cell) var(--spacing-grid-cell);
+}
+
 /* Near-neutral warm surfaces + Sand accent */
 :root {
   --background: #f6f5f2;
